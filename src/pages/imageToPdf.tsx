@@ -398,8 +398,8 @@ function ImageToPdfConverter() {
 
         <CardContent className="flex-1 min-h-0 p-0">
           <div className="flex flex-col lg:flex-row h-full">
-            {/* 左侧区域：上传和设置 */}
-            <div className="lg:w-1/2 p-4 sm:p-6 flex flex-col gap-4 lg:border-r border-gray-200 overflow-y-auto min-h-0">
+            {/* 左侧区域：上传和设置 — 不滚动 */}
+            <div className="lg:w-1/2 p-4 sm:p-6 flex flex-col gap-4 lg:border-r border-gray-200 flex-shrink-0">
               {/* 上传区域 */}
               <div
                 { ...getRootProps() }
@@ -505,8 +505,8 @@ function ImageToPdfConverter() {
               ) }
             </div>
 
-            {/* 右侧区域：图片预览 */}
-            <div className="lg:w-1/2 p-4 sm:p-6 flex flex-col min-h-0">
+            {/* 右侧区域：图片预览 — 可滚动 */}
+            <div className="max-lg:flex-1 max-lg:min-h-0 lg:w-1/2 p-4 sm:p-6 flex flex-col">
               <div className="flex justify-between items-center mb-4 flex-shrink-0">
                 <h3 className="font-medium text-gray-700 text-sm sm:text-base">
                   图片预览（{ images.length }张）
