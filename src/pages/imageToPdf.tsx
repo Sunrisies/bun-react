@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useState, useCallback, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Trash2, Upload, Download, Grid, Image as ImageIcon, Info } from "lucide-react"
-import { useNavigate } from "@tanstack/react-router"
+import { Trash2, Upload, Download, Grid, Image as ImageIcon, Info } from "lucide-react"
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useDropzone } from "react-dropzone"
@@ -47,7 +46,6 @@ interface PageLayout {
 }
 
 function ImageToPdfConverter() {
-  const navigate = useNavigate()
   const [images, setImages] = useState<ImageFile[]>([])
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null)
   const [pageLayout, setPageLayout] = useState<PageLayout>({
@@ -370,176 +368,156 @@ function ImageToPdfConverter() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 p-4 md:p-6">
-      <Card className="w-full h-full max-w-6xl px-3 py-2 mx-auto shadow-lg dark:bg-gray-800 dark:border-gray-700">
-        <CardHeader className="pb-2 from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border-b dark:border-gray-700">
+    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+      <Card className="w-full max-w-6xl mx-auto h-full flex flex-col rounded-2xl shadow-xl">
+        <CardHeader className="flex-shrink-0">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <CardTitle className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                🖼️ 图片转PDF工具
-                {/* 使用提示 - 悬浮图标 */ }
-                <div className="relative inline-block group">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200 transition-colors">
-                    <Info className="h-6 w-6" />
-                  </div>
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-3 w-80 p-4 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rotate-45 w-4 h-4 bg-white border-l border-t border-gray-200"></div>
-                    <h4 className="font-medium text-gray-800 mb-2">💡 使用提示</h4>
-                    <ul className="text-sm text-gray-700 space-y-1">
-                      <li>• 拖拽图片列表中的图片可以调整生成PDF时的顺序</li>
-                      <li>• 每页可设置显示1-6张图片，系统会自动调整布局</li>
-                      <li>• 生成的PDF会自动保持图片原始比例</li>
-                    </ul>
-                  </div>
-                </div>
+            <div className="flex items-center gap-3">
+              <CardTitle className="text-xl sm:text-2xl font-bold text-gray-800">
+                图片转PDF工具
               </CardTitle>
+              {/* 使用提示 - 悬浮图标 */}
+              <div className="relative inline-block group flex-shrink-0">
+                <div className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200 transition-colors">
+                  <Info className="h-4 w-4 sm:h-5 sm:w-5" />
+                </div>
+                <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-3 w-72 sm:w-80 p-4 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                  <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rotate-45 w-4 h-4 bg-white border-l border-t border-gray-200"></div>
+                  <h4 className="font-medium text-gray-800 mb-2">💡 使用提示</h4>
+                  <ul className="text-sm text-gray-700 space-y-1">
+                    <li>• 拖拽图片可调整生成PDF时的顺序</li>
+                    <li>• 每页可设置显示1-6张图片，自动调整布局</li>
+                    <li>• 生成的PDF会自动保持图片原始比例</li>
+                  </ul>
+                </div>
+              </div>
             </div>
             <BackButton />
-
           </div>
         </CardHeader>
 
-        <CardContent className="p-0 h-full">
+        <CardContent className="flex-1 min-h-0 p-0">
           <div className="flex flex-col lg:flex-row h-full">
-            {/* 左侧区域：上传和设置 */ }
-            <div className="lg:w-1/2 px-6 flex  gap-3 border-r border-gray-200 space-y-6">
-              {/* 上传区域 */ }
-              <div className="w-full flex flex-col gap-2">
-                <div
-                  { ...getRootProps() }
-                  className={ `
-                  border-2 border-dashed rounded-xl px-8 py-3 text-center cursor-pointer
+            {/* 左侧区域：上传和设置 */}
+            <div className="lg:w-1/2 p-4 sm:p-6 flex flex-col gap-4 lg:border-r border-gray-200 overflow-y-auto min-h-0">
+              {/* 上传区域 */}
+              <div
+                { ...getRootProps() }
+                className={ `
+                  border-2 border-dashed rounded-xl p-6 sm:p-8 text-center cursor-pointer
                   transition-all duration-300 ease-in-out
                   ${isDragActive
-                      ? "border-blue-500 bg-blue-50 scale-[1.02] shadow-lg"
-                      : "border-gray-300 hover:border-blue-400 hover:bg-blue-50"
-                    }
+                    ? "border-blue-500 bg-blue-50 scale-[1.02] shadow-lg"
+                    : "border-gray-300 hover:border-blue-400 hover:bg-blue-50"
+                  }
                 `}
-                >
-                  <input { ...getInputProps() } />
-                  <div className="space-y-2">
-                    <Upload className="h-8 w-8 mx-auto text-blue-500" />
-                    <div>
-                      <p className="text-lg font-medium text-gray-700">
-                        { isDragActive ? "松开鼠标上传图片" : "拖放图片到此处或点击上传" }
-                      </p>
-                      <p className="text-sm text-gray-500 mt-2">
-                        支持 JPG, PNG, GIF, WebP, BMP 格式
-                      </p>
-                      <p className="text-xs text-gray-400 mt-1">
-                        最多可上传100张图片，单张图片最大10MB
-                      </p>
-                    </div>
-                    <Button variant="outline" className="">
-                      选择图片
-                    </Button>
+              >
+                <input { ...getInputProps() } />
+                <div className="space-y-3">
+                  <Upload className="h-8 sm:h-10 w-8 sm:w-10 mx-auto text-blue-500" />
+                  <div>
+                    <p className="text-base sm:text-lg font-medium text-gray-700">
+                      { isDragActive ? "松开鼠标上传图片" : "拖放图片到此处或点击上传" }
+                    </p>
+                    <p className="text-xs sm:text-sm text-gray-500 mt-2">
+                      支持 JPG, PNG, GIF, WebP, BMP 格式
+                    </p>
+                    <p className="text-xs text-gray-400 mt-1">
+                      最多可上传100张图片
+                    </p>
                   </div>
+                  <Button variant="outline" size="sm">
+                    选择图片
+                  </Button>
                 </div>
-
-                <div className="gap-4">
-                  {/* 每页图片数量设置 */ }
-                  <div className="space-y-2">
-                    <label htmlFor="images-per-page" className="text-sm text-gray-700 flex items-center gap-1">
-                      <Grid className="h-4 w-4 text-gray-500" />
-                      每页数量:
-                    </label>
-                    <select
-                      id="images-per-page"
-                      value={ pageLayout.imagesPerPage }
-                      onChange={ (e) => handleImagesPerPageChange(e.target.value) }
-                      className="w-full border rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    >
-                      <option value="1">1张（全屏显示）</option>
-                      <option value="2">2张（垂直排列）</option>
-                      <option value="3">3张（垂直均分）</option>
-                      <option value="4">4张（2×2网格）</option>
-                      <option value="5">5张（上2下3布局）</option>
-                      <option value="6">6张（2×3网格）</option>
-                    </select>
-                  </div>
-
-
-
-                </div>
-                {/* 操作按钮 */ }
-                { images.length > 0 && (
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Button
-                      onClick={ generatePdf }
-                      className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md"
-                    >
-                      <Download className="h-4 w-4 mr-2" />
-                      生成PDF文件
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={ () => {
-                        setImages([])
-                        toast.success("已清空所有图片")
-                      } }
-                      className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-                    >
-                      <Trash2 className="h-4 w-4 mr-2" />
-                      清空所有
-                    </Button>
-                  </div>
-                ) }
-                { images.length > 0 && (
-                  <div className=" pt-4 border-t border-gray-200">
-                    <h4 className="text-sm font-medium text-gray-700 mb-2">📐 布局预览</h4>
-                    <div className="space-y-2 text-sm text-gray-600">
-                      <p className="flex justify-between">
-                        <span>每页图片数量:</span>
-                        <span className="font-medium">{ pageLayout.imagesPerPage }张</span>
-                      </p>
-                      <p className="text-xs text-gray-500 mt-3">
-                        { pageLayout.imagesPerPage === 1 && "单张全屏显示" }
-                        { pageLayout.imagesPerPage === 2 && "垂直排列，适合对比展示" }
-                        { pageLayout.imagesPerPage === 3 && "垂直均分，适合连续内容" }
-                        { pageLayout.imagesPerPage === 4 && "2×2网格，均衡布局" }
-                        { pageLayout.imagesPerPage === 5 && "上2下3布局，灵活展示" }
-                        { pageLayout.imagesPerPage === 6 && "2×3网格，紧凑展示" }
-                      </p>
-                    </div>
-                    {/* 图片统计 */ }
-                    <div className="space-y-2">
-                      <label className="text-sm text-gray-700 flex items-center gap-1">
-                        <ImageIcon className="h-4 w-4 text-gray-500" />
-                        图片统计:
-                      </label>
-                      <div className="text-sm text-gray-600 p-2 bg-gray-50 rounded">
-                        { images.length > 0 ? (
-                          <div className="space-y-1">
-                            <p>已选择 <span className="font-bold text-blue-600">{ images.length }</span> 张图片</p>
-                            <p className="text-xs text-gray-500">
-                              预计页数: <span className="font-bold">
-                                { Math.ceil(images.length / pageLayout.imagesPerPage) }
-                              </span> 页
-                            </p>
-                          </div>
-                        ) : (
-                          <p className="text-gray-500">暂无图片</p>
-                        ) }
-                      </div>
-                    </div>
-                  </div>
-                ) }
               </div>
+
+              {/* 每页图片数量设置 */}
+              <div className="space-y-2">
+                <label htmlFor="images-per-page" className="text-sm text-gray-700 flex items-center gap-1">
+                  <Grid className="h-4 w-4 text-gray-500" />
+                  每页数量:
+                </label>
+                <select
+                  id="images-per-page"
+                  value={ pageLayout.imagesPerPage }
+                  onChange={ (e) => handleImagesPerPageChange(e.target.value) }
+                  className="w-full border rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="1">1张（全屏显示）</option>
+                  <option value="2">2张（垂直排列）</option>
+                  <option value="3">3张（垂直均分）</option>
+                  <option value="4">4张（2×2网格）</option>
+                  <option value="5">5张（上2下3布局）</option>
+                  <option value="6">6张（2×3网格）</option>
+                </select>
+              </div>
+
+              {/* 操作按钮 */}
+              { images.length > 0 && (
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button
+                    onClick={ generatePdf }
+                    className="bg-blue-500 hover:bg-blue-600 w-full sm:w-auto"
+                  >
+                    <Download className="h-4 w-4 mr-2" />
+                    生成PDF文件
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={ () => {
+                      setImages([])
+                      toast.success("已清空所有图片")
+                    } }
+                    className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 w-full sm:w-auto"
+                  >
+                    <Trash2 className="h-4 w-4 mr-2" />
+                    清空所有
+                  </Button>
+                </div>
+              ) }
+
+              {/* 布局预览与统计 */}
+              { images.length > 0 && (
+                <div className="pt-4 border-t border-gray-200 space-y-3">
+                  <h4 className="text-sm font-medium text-gray-700">📐 布局预览</h4>
+                  <div className="space-y-2 text-sm text-gray-600">
+                    <p className="flex justify-between">
+                      <span>每页图片数量:</span>
+                      <span className="font-medium">{ pageLayout.imagesPerPage }张</span>
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      { pageLayout.imagesPerPage === 1 && "单张全屏显示" }
+                      { pageLayout.imagesPerPage === 2 && "垂直排列，适合对比展示" }
+                      { pageLayout.imagesPerPage === 3 && "垂直均分，适合连续内容" }
+                      { pageLayout.imagesPerPage === 4 && "2×2网格，均衡布局" }
+                      { pageLayout.imagesPerPage === 5 && "上2下3布局，灵活展示" }
+                      { pageLayout.imagesPerPage === 6 && "2×3网格，紧凑展示" }
+                    </p>
+                  </div>
+                  <div className="text-sm text-gray-600 p-3 bg-gray-50 rounded">
+                    <p>已选择 <span className="font-bold text-blue-600">{ images.length }</span> 张图片</p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      预计页数: <span className="font-bold">{ Math.ceil(images.length / pageLayout.imagesPerPage) }</span> 页
+                    </p>
+                  </div>
+                </div>
+              ) }
             </div>
 
-            {/* 右侧区域：图片预览 */ }
-            <div className="lg:w-1/2 p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="font-medium text-gray-700">图片预览 ({ images.length }张)</h3>
+            {/* 右侧区域：图片预览 */}
+            <div className="lg:w-1/2 p-4 sm:p-6 flex flex-col min-h-0">
+              <div className="flex justify-between items-center mb-4 flex-shrink-0">
+                <h3 className="font-medium text-gray-700 text-sm sm:text-base">
+                  图片预览（{ images.length }张）
+                </h3>
                 { images.length > 0 && (
-                  <p className="text-sm text-gray-500">
-                    拖拽图片调整顺序
-                  </p>
+                  <p className="text-xs sm:text-sm text-gray-500">拖拽图片调整顺序</p>
                 ) }
               </div>
 
               { images.length > 0 ? (
-                <>
+                <div className="flex-1 min-h-0 overflow-y-auto pr-1 sm:pr-2">
                   <DndContext
                     sensors={ sensors }
                     collisionDetection={ closestCenter }
@@ -550,21 +528,23 @@ function ImageToPdfConverter() {
                       items={ images.map(img => img.id) }
                       strategy={ verticalListSortingStrategy }
                     >
-                      <div className="space-y-3 max-h-[calc(100vh-300px)] overflow-y-auto pr-2">
+                      <div className="space-y-3">
                         { images.map((img, index) => (
-                          <div key={ img.id } className="relative">
-                            {/* 序号标记 */ }
-                            <div className="absolute left-[-32px] top-1/2 transform -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full text-xs font-medium z-10">
+                          <div key={ img.id } className="relative flex items-start gap-2 pl-8 sm:pl-9">
+                            {/* 序号标记 */}
+                            <div className="absolute left-0 top-1/2 transform -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
                               { index + 1 }
                             </div>
-                            <SortableImageItem
-                              id={ img.id }
-                              image={ img }
-                              onDelete={ (id) => {
-                                setImages(prev => prev.filter(i => i.id !== id))
-                                toast.success("图片已删除")
-                              } }
-                            />
+                            <div className="flex-1 min-w-0">
+                              <SortableImageItem
+                                id={ img.id }
+                                image={ img }
+                                onDelete={ (id) => {
+                                  setImages(prev => prev.filter(i => i.id !== id))
+                                  toast.success("图片已删除")
+                                } }
+                              />
+                            </div>
                           </div>
                         )) }
                       </div>
@@ -587,32 +567,19 @@ function ImageToPdfConverter() {
                       ) : null }
                     </DragOverlay>
                   </DndContext>
-
-                  {/* 生成按钮（移动端显示） */ }
-                  <div className="lg:hidden mt-6">
-                    <Button
-                      onClick={ generatePdf }
-                      className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md"
-                      size="lg"
-                    >
-                      <Download className="h-5 w-5 mr-2" />
-                      生成PDF文件 ({ images.length }张)
-                    </Button>
-                  </div>
-                </>
+                </div>
               ) : (
                 // 无数据状态
-                <div className="h-full flex flex-col items-center justify-center py-12 text-center">
-                  <div className="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-6">
-                    <ImageIcon className="h-16 w-16 text-gray-400" />
+                <div className="flex-1 flex flex-col items-center justify-center text-center py-12">
+                  <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-6">
+                    <ImageIcon className="h-12 w-12 sm:h-16 sm:w-16 text-gray-400" />
                   </div>
-                  <h3 className="text-xl font-medium text-gray-700 mb-2">
+                  <h3 className="text-lg sm:text-xl font-medium text-gray-700 mb-2">
                     暂无图片
                   </h3>
-                  <p className="text-gray-500 max-w-md mb-6">
-                    上传一些图片来开始创建您的PDF文档。支持JPG、PNG、GIF等多种格式。
+                  <p className="text-sm sm:text-base text-gray-500 max-w-md">
+                    上传一些图片来开始创建您的PDF文档
                   </p>
-
                 </div>
               ) }
             </div>
