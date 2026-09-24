@@ -3,10 +3,9 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { FileUp, Download, Trash2, MoveUp, MoveDown } from "lucide-react"
 import { toast } from "sonner"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { FileToolShell } from "@/components/FileToolShell"
 import { useDropzone } from "react-dropzone"
 import { PDFDocument } from 'pdf-lib'
-import { BackButton } from "@/components/BackButton"
 export const Route = createFileRoute("/pdfMerger")({
   component: PdfMergerComponent,
 })
@@ -80,21 +79,11 @@ function PdfMergerComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
-      <Card className="w-full max-w-3xl mx-auto h-full flex flex-col rounded-2xl shadow-xl">
-        <CardHeader className="flex-shrink-0">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <CardTitle className="text-xl sm:text-2xl font-bold text-gray-800">
-              PDF合并工具
-            </CardTitle>
-            <BackButton />
-          </div>
-        </CardHeader>
-
-        <CardContent className="flex-1 overflow-y-auto min-h-0 space-y-4 sm:space-y-6 p-4 sm:p-6">
+    <FileToolShell title="PDF合并工具" className="max-w-3xl">
+        <div className="space-y-4 sm:space-y-6">
           <div
             { ...getRootProps() }
-            className="border-2 border-dashed rounded-xl p-6 sm:p-8 text-center cursor-pointer transition-all hover:border-blue-300"
+            className="min-h-32 touch-manipulation cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors hover:border-blue-300 sm:min-h-40 sm:p-8"
           >
             <input { ...getInputProps() } />
             <FileUp className="h-10 sm:h-12 w-10 sm:w-12 mx-auto mb-3 sm:mb-4 text-blue-500" />
@@ -110,7 +99,7 @@ function PdfMergerComponent() {
                 { pdfFiles.map((file, index) => (
                   <div
                     key={ index }
-                    className="p-3 sm:p-4 flex items-center justify-between hover:bg-gray-50 gap-2"
+                    className="flex items-center justify-between gap-2 p-3 hover:bg-gray-50 sm:p-4"
                   >
                     <div className="flex-1 min-w-0">
                       <p className="font-medium truncate text-sm sm:text-base">{ file.name }</p>
@@ -122,7 +111,7 @@ function PdfMergerComponent() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 sm:h-9 sm:w-9"
+                        className="h-11 w-11 sm:h-9 sm:w-9"
                         onClick={ () => moveFile(index, 'up') }
                         disabled={ index === 0 }
                       >
@@ -131,7 +120,7 @@ function PdfMergerComponent() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 sm:h-9 sm:w-9"
+                        className="h-11 w-11 sm:h-9 sm:w-9"
                         onClick={ () => moveFile(index, 'down') }
                         disabled={ index === pdfFiles.length - 1 }
                       >
@@ -140,7 +129,7 @@ function PdfMergerComponent() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 sm:h-9 sm:w-9"
+                        className="h-11 w-11 sm:h-9 sm:w-9"
                         onClick={ () => handleRemoveFile(index) }
                       >
                         <Trash2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-red-500" />
@@ -150,7 +139,7 @@ function PdfMergerComponent() {
                 )) }
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-end gap-3">
+              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <Button
                   variant="destructive"
                   className="w-full sm:w-auto"
@@ -159,7 +148,7 @@ function PdfMergerComponent() {
                   清空列表
                 </Button>
                 <Button
-                  className="bg-blue-500 hover:bg-blue-600 w-full sm:w-auto"
+                  className="min-h-11 w-full bg-blue-500 hover:bg-blue-600 sm:w-auto"
                   onClick={ mergePDFs }
                   disabled={ isProcessing }
                 >
@@ -175,8 +164,7 @@ function PdfMergerComponent() {
               </div>
             </div>
           ) }
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+    </FileToolShell>
   )
 }

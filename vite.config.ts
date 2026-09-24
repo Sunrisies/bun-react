@@ -23,6 +23,7 @@ export default defineConfig({
   server: {
     open: true,
     port: 12002,
+    host: "0.0.0.0",
     headers: {
       "Cross-Origin-Opener-Policy": "same-origin",
       "Cross-Origin-Embedder-Policy": "require-corp",

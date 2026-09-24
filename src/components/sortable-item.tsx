@@ -47,7 +47,7 @@ export function SortableImageItem({ id, image, onDelete }: SortableImageItemProp
                 ref={ setNodeRef }
                 style={ style }
                 className={ `
-          flex items-center gap-3 p-3 border rounded-lg
+          flex items-center gap-3 p-3 border rounded-lg border border-red-400 
           ${isDragging
                         ? "border-blue-500 bg-blue-50 shadow-lg z-50"
                         : "border-gray-200 bg-white hover:bg-gray-50"

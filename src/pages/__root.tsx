@@ -56,13 +56,13 @@ function Root() {
 
       <header className="sticky top-0 z-100 flex items-center border-b border-border bg-background shadow-sm px-4">
         <div className="container max-w-[1440px] mx-auto flex justify-between items-center">
-          <h1 className="text-2xl font-bold py-4">sunrise工具库</h1>
-          <div className="flex items-center gap-4">
+          <h1 className="whitespace-nowrap py-3 text-lg font-bold sm:py-4 sm:text-2xl">sunrise工具库</h1>
+          <div className="flex items-center gap-1 sm:gap-4">
             <ModeToggle></ModeToggle>
             <Button
               onClick={ () => navigate({ to: "/about" }) }
               variant="ghost"
-              className="flex items-center gap-2"
+              className="flex items-center gap-1 px-2 text-sm sm:gap-2 sm:px-4 sm:text-base"
             >
               <Info className="h-4 w-4" />
               关于项目

@@ -122,7 +122,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    font-size: 20px;
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   ::view-transition-new(root),
@@ -164,11 +165,12 @@
 }
 
 textarea {
-  font-size: 20px;
+  font-size: 1rem;
 }
 
 #root {
-  height: 100vh;
+  width: 100%;
+  min-height: 100dvh;
 }
 
 

@@ -376,7 +376,7 @@ function ImageToPdfConverter() {
               <CardTitle className="text-xl sm:text-2xl font-bold text-gray-800">
                 图片转PDF工具
               </CardTitle>
-              {/* 使用提示 - 悬浮图标 */}
+              {/* 使用提示 - 悬浮图标 */ }
               <div className="relative inline-block group flex-shrink-0">
                 <div className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200 transition-colors">
                   <Info className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -398,9 +398,9 @@ function ImageToPdfConverter() {
 
         <CardContent className="flex-1 min-h-0 p-0">
           <div className="flex flex-col lg:flex-row h-full">
-            {/* 左侧区域：上传和设置 — 不滚动 */}
+            {/* 左侧区域：上传和设置 — 不滚动 */ }
             <div className="lg:w-1/2 p-4 sm:p-6 flex flex-col gap-4 lg:border-r border-gray-200 lg:flex-shrink-0">
-              {/* 上传区域 */}
+              {/* 上传区域 */ }
               <div
                 { ...getRootProps() }
                 className={ `
@@ -432,7 +432,7 @@ function ImageToPdfConverter() {
                 </div>
               </div>
 
-              {/* 每页图片数量设置 */}
+              {/* 每页图片数量设置 */ }
               <div className="space-y-2">
                 <label htmlFor="images-per-page" className="text-sm text-gray-700 flex items-center gap-1">
                   <Grid className="h-4 w-4 text-gray-500" />
@@ -453,7 +453,7 @@ function ImageToPdfConverter() {
                 </select>
               </div>
 
-              {/* 操作按钮 */}
+              {/* 操作按钮 */ }
               { images.length > 0 && (
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button
@@ -477,7 +477,7 @@ function ImageToPdfConverter() {
                 </div>
               ) }
 
-              {/* 布局预览与统计 — 仅桌面端显示 */}
+              {/* 布局预览与统计 — 仅桌面端显示 */ }
               { images.length > 0 && (
                 <div className="pt-4 border-t border-gray-200 space-y-3 hidden lg:block">
                   <h4 className="text-sm font-medium text-gray-700">📐 布局预览</h4>
@@ -505,7 +505,7 @@ function ImageToPdfConverter() {
               ) }
             </div>
 
-            {/* 右侧区域：图片预览 — 可滚动 */}
+            {/* 右侧区域：图片预览 — 可滚动 */ }
             <div className="flex-1 min-h-0 p-4 sm:p-6 flex flex-col">
               <div className="flex justify-between items-center mb-4 flex-shrink-0">
                 <h3 className="font-medium text-gray-700 text-sm sm:text-base">
@@ -531,7 +531,7 @@ function ImageToPdfConverter() {
                       <div className="space-y-3">
                         { images.map((img, index) => (
                           <div key={ img.id } className="relative flex items-start gap-2 pl-8 sm:pl-9">
-                            {/* 序号标记 */}
+                            {/* 序号标记 */ }
                             <div className="absolute left-0 top-1/2 transform -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
                               { index + 1 }
                             </div>

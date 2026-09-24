@@ -1,10 +1,9 @@
-import { BackButton } from "@/components/BackButton"
+import { FileToolShell } from "@/components/FileToolShell"
 import { Button } from "@/components/ui/button"
-import { CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import JSZip from 'jszip'
-import { ArrowLeft, FileText, FileUp, Loader2, Play, RotateCcw, Trash2 } from "lucide-react"
+import { FileText, FileUp, Loader2, Play, RotateCcw, Trash2 } from "lucide-react"
 import { PDFDocument } from 'pdf-lib'
 import * as pdfjsLib from 'pdfjs-dist'
 import { useEffect, useRef, useState } from "react"
@@ -27,13 +26,11 @@ interface PreviewPage {
 }
 
 function PdfSplitterComponent() {
-  const navigate = useNavigate()
   const [pdfFile, setPdfFile] = useState<File | null>(null)
   const [totalPages, setTotalPages] = useState(0)
   const [isProcessing, setIsProcessing] = useState(false)
   const [previewPages, setPreviewPages] = useState<PreviewPage[]>([])
   const [fixed, setFixed] = useState(1)
-  const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null)
   const workerRef = useRef<Worker | null>(null)
   useEffect(() => {
     workerRef.current = new Worker(
@@ -100,7 +97,6 @@ function PdfSplitterComponent() {
           // 加载 PDF.js 文档用于预览
           const loadingTask = pdfjsLib.getDocument({ data: fileBuffer })
           const pdfJsDoc = await loadingTask.promise
-          setPdfDoc(pdfJsDoc)
 
           // 生成页面预览
           const pages: PreviewPage[] = []
@@ -129,7 +125,7 @@ function PdfSplitterComponent() {
                       canvas.height = viewport.height
 
                       console.log(`页面 ${pageNum} 开始渲染`)
-                      await page.render({ canvasContext: ctx, viewport }).promise
+                      await page.render({ canvas, canvasContext: ctx, viewport }).promise
                       console.log(`页面 ${pageNum} 渲染完成`)
 
                       // 转换为 Blob 并生成 URL
@@ -259,33 +255,23 @@ function PdfSplitterComponent() {
     setPdfFile(null)
     setTotalPages(0)
     setPreviewPages([])
-    setPdfDoc(null)
   }
 
 
   const resetForm = () => {
+    clearFile()
+    setFixed(1)
   }
 
 
 
   return (
-    <div className="h-[calc(100vh-4.04rem)] bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
-      <div className="w-full h-full  rounded-2xl shadow-xl px-4 sm:px-6 py-8">
-        <CardHeader>
-          <div className="flex justify-between items-center">
-            <CardTitle className="text-2xl font-bold text-gray-800">
-              PDF拆分工具
-            </CardTitle>
-            <BackButton />
-
-          </div>
-        </CardHeader>
-
-        <div className="space-y-6 p-6 h-full">
+    <FileToolShell title="PDF拆分工具">
+        <div className="space-y-5">
           { !pdfFile ? (
             <div
               { ...getRootProps() }
-              className="border-2  max-w-4xl mx-auto border-dashed rounded-xl p-8 text-center cursor-pointer transition-all hover:border-blue-300"
+              className="mx-auto min-h-36 max-w-4xl touch-manipulation cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors hover:border-blue-300 sm:min-h-48 sm:p-8"
             >
               <input { ...getInputProps() } />
               <FileUp className="h-12 w-12 mx-auto mb-4 text-blue-500" />
@@ -295,11 +281,11 @@ function PdfSplitterComponent() {
               <p className="text-sm text-gray-500">支持单个PDF文件</p>
             </div>
           ) : (
-            <div className="flex gap-2 h-full">
+            <div className="flex min-h-0 flex-col gap-4 lg:flex-row">
               {/* 拆分预览 */ }
               { previewPages.length > 0 ? (
-                <div className="flex-1 overflow-y-auto max-h-full">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div className="min-h-0 flex-1 overflow-y-auto lg:max-h-[calc(100vh-13rem)]">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-4">
                     { previewPages.map((page) => (
                       <div
                         key={ page.pageNumber }
@@ -325,13 +311,13 @@ function PdfSplitterComponent() {
                 </div>
 
               ) }
-              <div className="w-100 border border-red-400 bg-white/50 dark:bg-gray-800/50 rounded-lg p-6 h-full border border-red-300">
+              <div className="w-full rounded-lg border border-slate-200 bg-white/70 p-4 dark:border-slate-700 dark:bg-gray-800/50 sm:p-6 lg:w-80 lg:flex-shrink-0">
                 {/* 文件信息 */ }
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-900 sm:p-4">
                   <div className="flex items-center gap-3">
                     <FileText className="h-8 w-8 text-blue-500" />
-                    <div>
-                      <p className="font-medium">{ pdfFile?.name }</p>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium" title={pdfFile?.name}>{ pdfFile?.name }</p>
                       <p className="text-sm text-gray-500">
                         {/* { (pdfFile.size / 1024 / 1024).toFixed(2) } MB · 共 { totalPages } 页 */ }
                       </p>
@@ -343,7 +329,7 @@ function PdfSplitterComponent() {
                 </div>
 
                 {/* 页面范围设置 */ }
-                <div className="bg-gradient-to-br from-slate-100 to-slate-200 p-4 md:p-8 font-sans">
+                <div className="mt-4 rounded-lg bg-gradient-to-br from-slate-100 to-slate-200 p-4 font-sans dark:from-slate-800 dark:to-slate-900 sm:p-6">
                   <div className="max-w-4xl mx-auto">
                     { (
                       <div className="animate-fade-in">
@@ -361,7 +347,7 @@ function PdfSplitterComponent() {
                               max={ totalPages }
                               value={ fixed }
                               onChange={ (e) => setFixed(+e.target.value) }
-                              className="w-16 text-center font-medium text-slate-800 bg-transparent "
+                              className="h-11 w-20 bg-transparent text-center font-medium text-slate-800"
                             />
                           </div>
                         ) }
@@ -370,10 +356,10 @@ function PdfSplitterComponent() {
 
 
                     {/* Action Buttons */ }
-                    <div className="flex gap-4 mt-8 pt-6 border-t border-slate-200">
+                    <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:gap-4">
                       <button
                         onClick={ resetForm }
-                        className="px-6 py-3 rounded-lg border-2 border-slate-300 text-slate-600 font-medium hover:bg-slate-50 transition-all hover:border-slate-400"
+                        className="min-h-11 rounded-lg border-2 border-slate-300 px-6 py-3 font-medium text-slate-600 transition-all hover:border-slate-400 hover:bg-slate-50"
                       >
                         <RotateCcw className="w-4 h-4 inline mr-2" />
                         重置
@@ -381,7 +367,7 @@ function PdfSplitterComponent() {
                       <button
                         onClick={ handleSplit }
                         disabled={ isProcessing }
-                        className={ `flex-1 py-3 rounded-lg font-medium flex items-center justify-center gap-2 text-white transition-all duration-300 
+                        className={ `min-h-11 flex-1 rounded-lg py-3 font-medium flex items-center justify-center gap-2 text-white transition-all duration-300 
                            disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:transform-none` }
                       >
                         { isProcessing ? (
@@ -404,7 +390,6 @@ function PdfSplitterComponent() {
 
           ) }
         </div>
-      </div>
-    </div >
+    </FileToolShell>
   )
 }

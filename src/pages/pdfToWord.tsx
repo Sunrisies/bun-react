@@ -1,20 +1,18 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import { useState, useCallback } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Upload, Download, FileText } from "lucide-react"
+import { Upload, Download, FileText } from "lucide-react"
 import { toast } from "sonner"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { FileToolShell } from "@/components/FileToolShell"
 import { useDropzone } from "react-dropzone"
 import { Document, Packer, Paragraph, TextRun } from 'docx'
 import * as pdfjsLib from 'pdfjs-dist'
-import { BackButton } from "@/components/BackButton"
 
 export const Route = createFileRoute("/pdfToWord")({
   component: PdfToWord,
 })
 
 function PdfToWord() {
-  const navigate = useNavigate()
   const [pdfFile, setPdfFile] = useState<File | null>(null)
   const [isConverting, setIsConverting] = useState(false)
   const [convertedUrl, setConvertedUrl] = useState<string>("")
@@ -156,21 +154,13 @@ function PdfToWord() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
-      <Card className="w-full  overflow-hidden">
-        <CardHeader>
-          <div className="flex justify-between items-center">
-            <CardTitle>PDF转Word工具</CardTitle>
-            <BackButton></BackButton>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col lg:flex-row gap-6">
+    <FileToolShell title="PDF转Word工具">
+          <div className="flex flex-col gap-5 lg:flex-row lg:gap-6">
             {/* 左侧控制面板 */ }
-            <div className="lg:w-1/3 space-y-6">
+            <div className="space-y-5 lg:w-1/3">
               <div
                 { ...getRootProps() }
-                className="border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-all hover:border-blue-300"
+                className="min-h-32 touch-manipulation cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors hover:border-blue-300 sm:min-h-40 sm:p-8"
               >
                 <input { ...getInputProps() } />
                 <Upload className="h-10 w-10 mx-auto mb-3 text-blue-500" />
@@ -185,7 +175,7 @@ function PdfToWord() {
               { pdfFile && (
                 <div className="space-y-4">
                   <Button
-                    className="w-full"
+                    className="min-h-11 w-full"
                     onClick={ convertPdfToWord }
                     disabled={ isConverting }
                   >
@@ -199,7 +189,7 @@ function PdfToWord() {
                   <Button
                     onClick={ downloadWord }
                     disabled={ !convertedUrl }
-                    className="w-full"
+                    className="min-h-11 w-full"
                   >
                     <Download className="h-4 w-4 mr-2" />
                     下载Word文档
@@ -209,16 +199,16 @@ function PdfToWord() {
             </div>
 
             {/* 右侧预览区域 */ }
-            <div className="lg:w-2/3 space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="space-y-5 lg:w-2/3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
                 {/* PDF文件信息 */ }
                 <div className="border rounded-lg p-4">
                   <p className="text-sm font-medium mb-2">PDF文件</p>
-                  <div className="h-[300px] flex items-center justify-center">
+                  <div className="flex min-h-48 items-center justify-center p-3 sm:min-h-[300px]">
                     { pdfFile ? (
                       <div className="text-center">
                         <FileText className="h-16 w-16 mx-auto mb-4 text-blue-500" />
-                        <p className="font-medium text-gray-700">{ pdfFile.name }</p>
+                        <p className="max-w-full truncate font-medium text-gray-700" title={pdfFile.name}>{ pdfFile.name }</p>
                         <p className="text-sm text-gray-500 mt-2">大小：{ fileSize }</p>
                       </div>
                     ) : (
@@ -232,7 +222,7 @@ function PdfToWord() {
                 {/* 转换状态 */ }
                 <div className="border rounded-lg p-4">
                   <p className="text-sm font-medium mb-2">转换状态</p>
-                  <div className="h-[300px] flex items-center justify-center">
+                  <div className="flex min-h-48 items-center justify-center p-3 sm:min-h-[300px]">
                     { convertedUrl ? (
                       <div className="text-center">
                         <FileText className="h-16 w-16 mx-auto mb-4 text-green-500" />
@@ -258,8 +248,6 @@ function PdfToWord() {
               </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
-    </div>
+    </FileToolShell>
   )
 }
