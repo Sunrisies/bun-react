@@ -30,7 +30,7 @@ function ScssConverter() {
     try {
       const text = await file.text()
       setInput(text)
-      convertScss()
+      convertScss(text)
     } catch (err) {
       console.error("文件读取失败", err)
       toast.error('文件读取失败')
@@ -40,25 +40,24 @@ function ScssConverter() {
   // 添加压缩选项
   const [compress, setCompress] = useState(false)
 
-  // 修改转换函数
-  const convertScss = async () => {
+  // 官方 sass：完整语法；体积大，按需动态加载
+  const convertScss = async (source: string = input) => {
     try {
-      if (!input.trim()) {
+      if (!source.trim()) {
         setOutput("")
         setError(null)
         return
       }
 
-      // sass 编译器体积很大，按需加载，避免打进首屏
       const { compileStringAsync } = await import("sass")
-      const result = await compileStringAsync(input, {
-        style: compress ? "compressed" : "expanded"
+      const result = await compileStringAsync(source, {
+        style: compress ? "compressed" : "expanded",
       })
       setOutput(result.css)
       setError(null)
     } catch (err) {
       console.error("SCSS 转 CSS 失败", err)
-      setError("SCSS 格式无效，请检查输入")
+      setError(err instanceof Error ? err.message : "SCSS 格式无效，请检查输入")
       setOutput("")
     }
   }
@@ -108,7 +107,7 @@ function ScssConverter() {
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button onClick={ convertScss } size="sm">
+                <Button onClick={ () => convertScss() } size="sm">
                   转换
                 </Button>
                 <Button
@@ -171,7 +170,7 @@ function ScssConverter() {
               ) }
               <div className="p-4 bg-blue-50 rounded-lg">
                 <p className="text-sm text-blue-600">
-                  提示：此工具可以帮助您将 SCSS 代码转换为普通的 CSS 代码。支持复制转换后的结果或下载为文件。
+                  提示：使用官方 Sass 将 SCSS 转为 CSS，支持完整语法，可压缩输出、复制或下载。首次转换会按需加载编译器。
                 </p>
               </div>
             </div>

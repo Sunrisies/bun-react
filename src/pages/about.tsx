@@ -14,35 +14,35 @@ function About() {
   const navigate = useNavigate();
 
   // 从 package.json 中提取依赖信息
+  const deps = packageJson.dependencies as Record<string, string | undefined>;
+  const devDeps = packageJson.devDependencies as Record<string, string | undefined>;
+  const ver = (v: string | undefined, fallback: string) =>
+    v?.replace(/^[\^~]/, "") || fallback;
+
   const techStack = [
     {
-      name: "Bun",
-      version: packageJson.dependencies["@ffmpeg/core"]?.replace("^", "") || "1.0.x",
-      description: "JavaScript 运行时和工具链",
+      name: "Vite",
+      version: ver(devDeps["vite"], "7"),
+      description: "现代前端构建工具",
     },
     {
       name: "React",
-      version: packageJson.dependencies["react"]?.replace("^", "") || "19",
+      version: ver(deps["react"], "19"),
       description: "用于构建用户界面的 JavaScript 库",
     },
     {
       name: "TypeScript",
-      version: packageJson.devDependencies["typescript"]?.replace("~", "") || "5.7.2",
+      version: ver(devDeps["typescript"], "5.7"),
       description: "JavaScript 的超集，添加了类型系统",
     },
     {
-      name: "Vite",
-      version: packageJson.devDependencies["vite"]?.replace("^", "") || "6.2.0",
-      description: "现代前端构建工具",
-    },
-    {
       name: "TanStack Router",
-      version: packageJson.dependencies["@tanstack/react-router"]?.replace("^", "") || "1.114.4",
+      version: ver(deps["@tanstack/react-router"], "1"),
       description: "类型安全的路由解决方案",
     },
     {
       name: "Tailwind CSS",
-      version: packageJson.dependencies["tailwindcss"]?.replace("^", "") || "4.0.11",
+      version: ver(deps["tailwindcss"], "4"),
       description: "实用优先的 CSS 框架",
     },
     {
