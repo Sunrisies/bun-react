@@ -70,7 +70,7 @@ function Root() {
           </div>
         </div>
       </header>
-      <div className="flex-1 overflow-hidden z-10">
+      <div className="relative z-10 flex-1 overflow-x-hidden overflow-y-auto">
         <Outlet />
       </div>
       { import.meta.env.MODE === "development" && <TanStackRouterDevtools /> }

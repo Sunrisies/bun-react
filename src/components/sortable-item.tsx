@@ -4,6 +4,7 @@ import { CSS } from "@dnd-kit/utilities"
 import { Button } from "./ui/button"
 import { GripVertical, Trash2, Eye } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 interface SortableImageItemProps {
     id: string

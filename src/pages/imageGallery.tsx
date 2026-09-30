@@ -8,9 +8,6 @@ import {
   Check,
   Trash2,
   X,
-  Sun,
-  Moon,
-  Info,
   Link2,
   Clock,
   FileImage,
@@ -80,7 +77,7 @@ function ImageGallery() {
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
   const [isDragActive, setIsDragActive] = useState(false)
-  const [theme, setTheme] = useState<"light" | "dark">("light")
+  const [theme] = useState<"light" | "dark">("light")
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [fileToDelete, setFileToDelete] = useState<UploadedFile | null>(null)
   const [showCopyToast, setShowCopyToast] = useState(false)
@@ -306,7 +303,7 @@ function ImageGallery() {
 
   return (
     <TooltipProvider>
-      <div className="h-[calc(100vh-4.04rem)] bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
+      <div className="min-h-[calc(100dvh-4.04rem)] lg:h-[calc(100vh-4.04rem)] bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
         {/* Toast 通知 */ }
         <div
           className={ cn(

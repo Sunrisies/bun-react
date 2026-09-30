@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Upload, Copy, Download } from "lucide-react"
@@ -8,7 +8,7 @@ import { useDropzone } from "react-dropzone"
 import { FFmpeg } from "@ffmpeg/ffmpeg"
 import { toBlobURL } from "@ffmpeg/util"
 
-export const Route = createFileRoute("/SpeechToText")({
+export const Route = createLazyFileRoute("/SpeechToText")({
   component: RouteComponent,
 })
 
@@ -88,7 +88,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-screen-xl mx-auto rounded-2xl shadow-xl h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <CardTitle className="text-3xl font-bold text-gray-800 px-6 pt-6">

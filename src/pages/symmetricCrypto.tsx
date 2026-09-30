@@ -285,7 +285,7 @@ function SymmetricCrypto() {
 					</div>
 				)}
 
-				<div className="flex-1 min-h-0 grid grid-cols-2 gap-4">
+				<div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div className="flex flex-col min-h-0">
 						<Label className="text-sm font-medium mb-2">
 							输入（明文/密文）

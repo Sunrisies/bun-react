@@ -146,7 +146,7 @@ function PasswordGenerator() {
 
 				<div className="space-y-3">
 					<Label className="text-sm font-medium">包含字符</Label>
-					<div className="grid grid-cols-2 gap-3">
+					<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 						{[
 							{
 								label: "大写字母",

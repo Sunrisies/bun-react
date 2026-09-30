@@ -1,7 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
+
 import { useState, useCallback } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Upload, Hash, Copy, CheckCheck } from "lucide-react"
+import { Upload, Hash, Copy, CheckCheck } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useDropzone } from "react-dropzone"
@@ -145,7 +147,6 @@ async function calculateMD5(file: File): Promise<string> {
 }
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const [file, setFile] = useState<File | null>(null)
   const [md5, setMd5] = useState<string>('')
   const [calculating, setCalculating] = useState(false)
@@ -225,7 +226,7 @@ function RouteComponent() {
   })
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-2xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center">

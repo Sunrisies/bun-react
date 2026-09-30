@@ -1,15 +1,14 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createLazyFileRoute, useNavigate } from "@tanstack/react-router"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Copy, Download } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import { compileStringAsync } from 'sass'
 import { Input } from "@/components/ui/input"
 import { copyToClipboard } from "@/lib/utils"
 import { downloadLocalFile } from "sunrise-utils"
-export const Route = createFileRoute("/scssConverter")({
+export const Route = createLazyFileRoute("/scssConverter")({
   component: ScssConverter,
 })
 
@@ -50,6 +49,8 @@ function ScssConverter() {
         return
       }
 
+      // sass 编译器体积很大，按需加载，避免打进首屏
+      const { compileStringAsync } = await import("sass")
       const result = await compileStringAsync(input, {
         style: compress ? "compressed" : "expanded"
       })
@@ -73,7 +74,7 @@ function ScssConverter() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-64px)] ">
+    <div className="flex min-h-[calc(100dvh-64px)] lg:h-[calc(100vh-64px)] ">
       <Card className="w-full max-w-[96%] m-auto flex flex-col h-[96%] p-2 dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="border-b dark:border-gray-700">
           <div className="flex justify-between items-center">
@@ -137,7 +138,7 @@ function ScssConverter() {
             </div>
 
             {/* 编辑区域 - 可滚动 */ }
-            <div className="flex-1 min-h-0 grid grid-cols-2 gap-4 overflow-hidden">
+            <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-4 overflow-hidden">
               {/* 左侧输入 */ }
               <div className="space-y-2 overflow-hidden flex flex-col">
                 <label className="text-sm font-medium flex-shrink-0">输入 SCSS</label>

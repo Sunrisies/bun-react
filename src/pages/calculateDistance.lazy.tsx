@@ -4,7 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
-import { createLazyFileRoute, useNavigate } from '@tanstack/react-router'
+import { createLazyFileRoute } from '@tanstack/react-router'
+
 import { useState } from 'react'
 
 export const Route = createLazyFileRoute('/calculateDistance')({
@@ -12,7 +13,6 @@ export const Route = createLazyFileRoute('/calculateDistance')({
 })
 
 function RouteComponent() {
-  const navigate = useNavigate()
 
   // 统一的状态管理 - 支持多种格式输入
   const [input1, setInput1] = useState('')
@@ -132,7 +132,7 @@ function RouteComponent() {
   return (
     <div className='flex h-full items-center justify-center p-4'>
       <Card className="w-full max-w-2xl">
-        <CardHeader className='flex flex-row justify-between items-center'>
+        <CardHeader className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2'>
           <div>
             <CardTitle className="text-xl">地理距离计算器</CardTitle>
             <CardDescription>
@@ -144,7 +144,7 @@ function RouteComponent() {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>输入模式</Label>
               <Select value={ mode } onValueChange={ setMode }>

@@ -481,7 +481,7 @@ function HashCalculator() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4.2rem)] p-4 md:p-6">
+    <div className="min-min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:p-6">
       <Card className="w-full max-w-4xl mx-auto px-3 py-2 shadow-lg">
         <CardHeader className="flex-shrink-0">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

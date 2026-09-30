@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { useState, useCallback, useRef, useEffect, useMemo, memo } from "react"
+import { useState, useCallback, useRef, memo } from "react"
+
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Upload, RefreshCw, Download, ChevronDown, ChevronUp, FileText, Info } from "lucide-react"
 import { useNavigate } from "@tanstack/react-router"
@@ -208,7 +209,7 @@ function TextDiffTool() {
     }, [])
 
     // 渲染差异行 - 优化性能
-    const renderDiffLine = useCallback((item: DiffItem, index: number) => {
+    const renderDiffLine = useCallback((item: DiffItem, _index: number) => {
         const lines = item.value.split("\n").filter((_, i, arr) => i < arr.length - 1 || item.value[item.value.length - 1] !== "\n")
 
         return lines.map((line, lineIndex) => (
@@ -223,7 +224,7 @@ function TextDiffTool() {
     }, [])
 
     return (
-        <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+        <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
             <style>{ `
         .highlight-flash {
           animation: flash 0.5s ease-in-out 3;

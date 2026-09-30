@@ -1,8 +1,10 @@
 import { BackButton } from "@/components/BackButton"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { ArrowLeft, Info, RotateCcw, Trophy } from "lucide-react"
+import { createFileRoute } from "@tanstack/react-router"
+
+import { Info, RotateCcw, Trophy } from "lucide-react"
+
 import { useCallback, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
@@ -18,7 +20,6 @@ type Cell = 0 | 1 | 2
 type Player = 1 | 2
 
 function Gomoku() {
-	const navigate = useNavigate()
 	const canvasRef = useRef<HTMLCanvasElement>(null)
 
 	const [board, setBoard] = useState<Cell[][]>(() =>
@@ -224,7 +225,7 @@ function Gomoku() {
 	}
 
 	return (
-		<div className="h-[calc(100vh-4.2rem)] p-4">
+		<div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 lg:p-6">
 			<Card className="w-full h-full mx-auto shadow-lg flex flex-col">
 				<CardHeader className="flex-shrink-0 pb-2 border-b">
 					<div className="flex justify-between items-center">

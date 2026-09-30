@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { copyToClipboard } from "@/lib/utils"
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { ArrowLeft, Clock, Copy, RotateCw } from "lucide-react"
+import { createFileRoute } from "@tanstack/react-router"
+
+import { Clock, Copy, RotateCw } from "lucide-react"
+
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -13,7 +15,6 @@ export const Route = createFileRoute("/timestampConverter")({
 })
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const [timestamp, setTimestamp] = useState("")
   const [datetime, setDatetime] = useState("")
   const [unit, setUnit] = useState<"seconds" | "milliseconds">("seconds")
@@ -76,7 +77,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden flex justify-center items-center">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden flex justify-center items-center">
       <Card className="w-full max-w-3xl">
         <CardHeader>
           <div className="flex justify-between items-center">

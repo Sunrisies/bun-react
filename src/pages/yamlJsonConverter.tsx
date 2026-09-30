@@ -109,7 +109,7 @@ hobbies:
 				</>
 			}
 		>
-			<div className="h-full grid grid-cols-2 gap-4">
+			<div className="h-full grid grid-cols-1 md:grid-cols-2 gap-4">
 				{/* 左侧输入 */}
 				<div className="flex flex-col gap-3 min-h-0">
 					<div className="flex items-center justify-between flex-shrink-0">

@@ -128,8 +128,6 @@ const ASCII_CODES: AsciiCode[] = [
 function AsciiTable() {
   const navigate = useNavigate()
   const [searchTerm, setSearchTerm] = useState("")
-  const [inputChar, setInputChar] = useState("")
-  const [convertResult, setConvertResult] = useState<AsciiCode | null>(null)
   const [selectedCategory, setSelectedCategory] = useState("所有")
 
   const categories = ["所有", "控制字符", "空白字符", "标点符号", "数字", "大写字母", "小写字母"]
@@ -146,17 +144,6 @@ function AsciiTable() {
       return matchesSearch && matchesCategory
     })
   }, [searchTerm, selectedCategory])
-
-  const handleCharInput = (value: string) => {
-    setInputChar(value)
-    if (value.length > 0) {
-      const charCode = value.charCodeAt(0)
-      const result = ASCII_CODES.find(code => code.dec === charCode)
-      setConvertResult(result || null)
-    } else {
-      setConvertResult(null)
-    }
-  }
 
   const getCategoryStyle = (category: string) => {
     switch (category) {
@@ -178,7 +165,7 @@ function AsciiTable() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:px-6 py-3">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:px-6 py-3">
       <div className="mx-auto">
         <div className="mb-2">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

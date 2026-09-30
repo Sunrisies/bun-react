@@ -391,7 +391,7 @@ function Index() {
 	];
 
 	return (
-		<main className="px-6 md:px-10 lg:px-20 py-8 min-h-screen relative overflow-hidden">
+		<main className="min-h-screen relative overflow-x-hidden px-4 py-6 sm:px-6 md:px-10 lg:px-20 lg:py-8">
 			<div className="relative ">
 				{/* Hero Section */}
 				<div className="max-w-7xl mx-auto mb-12 text-center animate-on-scroll opacity-0">
@@ -400,7 +400,7 @@ function Index() {
 							🛠️ 全能工具箱
 						</span>
 					</div>
-					<h1 className="text-5xl font-bold bg-gradient-to-r from-gray-800 via-blue-600 to-purple-600 dark:from-gray-100 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent mb-4 tracking-tight">
+					<h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-gray-800 via-blue-600 to-purple-600 dark:from-gray-100 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent mb-4 tracking-tight">
 						Sunrise 工具库
 					</h1>
 					<p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
@@ -408,7 +408,7 @@ function Index() {
 					</p>
 
 					{/* Quick Stats */}
-					<div className="mt-8 flex justify-center gap-6 text-sm text-gray-500 dark:text-gray-400">
+					<div className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-gray-500 dark:text-gray-400 sm:gap-6">
 						<div className="flex items-center gap-2">
 							<span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
 							{categories.reduce((acc, cat) => acc + cat.items.length, 0)}+ 工具

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import { useState, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Upload, Download, FileText } from "lucide-react"
@@ -8,7 +8,7 @@ import { useDropzone } from "react-dropzone"
 import { Document, Packer, Paragraph, TextRun } from 'docx'
 import * as pdfjsLib from 'pdfjs-dist'
 
-export const Route = createFileRoute("/pdfToWord")({
+export const Route = createLazyFileRoute("/pdfToWord")({
   component: PdfToWord,
 })
 

@@ -1,6 +1,7 @@
 import { BackButton } from "@/components/BackButton"
 import { Button } from "@/components/ui/button"
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
+
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -39,7 +40,6 @@ function openDB(): Promise<IDBDatabase> {
 }
 
 function RouteComponent() {
-  const navigate = useNavigate()
 
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([])
   const [isLoading, setIsLoading] = useState(true)

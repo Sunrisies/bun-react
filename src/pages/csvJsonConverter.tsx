@@ -263,7 +263,7 @@ function CsvJsonConverter() {
 	};
 
 	return (
-		<div className="h-[calc(100vh-4.2rem)] p-4 md:p-6">
+		<div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6">
 			<Card className="w-full h-full px-3 py-2 mx-auto shadow-lg">
 				<CardHeader>
 					<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -388,7 +388,7 @@ function CsvJsonConverter() {
 						</div>
 
 						{/* 左右布局的编辑区域 */}
-						<div className="grid grid-cols-2 gap-4">
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 							{/* 左侧输入 */}
 							<div className="space-y-2">
 								<label className="text-sm font-medium">

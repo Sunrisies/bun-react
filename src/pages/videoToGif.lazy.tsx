@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import { useState, useRef, useCallback, useEffect, useMemo } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Trash2, Upload, Download } from "lucide-react"
-import { useNavigate } from "@tanstack/react-router"
+import { Trash2, Upload, Download } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useDropzone } from "react-dropzone"
@@ -11,12 +11,11 @@ import { FFmpeg } from "@ffmpeg/ffmpeg"
 import { fetchFile, toBlobURL } from "@ffmpeg/util"
 import { BackButton } from "@/components/BackButton"
 
-export const Route = createFileRoute("/videoToGif")({
+export const Route = createLazyFileRoute("/videoToGif")({
   component: VideoToGifConverter,
 })
 
 function VideoToGifConverter() {
-  const navigate = useNavigate()
 
   const [videoFile, setVideoFile] = useState<File | null>(null)
   const [gifUrl, setGifUrl] = useState<string | null>(null)
@@ -148,7 +147,7 @@ function VideoToGifConverter() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-screen-xl mx-auto rounded-2xl shadow-xl h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center px-6 pt-6 ">

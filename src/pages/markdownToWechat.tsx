@@ -32,13 +32,13 @@ function MarkdownToWechat() {
         let result = html as string
 
         // 1. 处理代码块 - 转换为引用格式
-        result = result.replace(/<pre><code class="language-[^"]*">([\s\S]*?)<\/code><\/pre>/g, (match, code) => {
+        result = result.replace(/<pre><code class="language-[^"]*">([\s\S]*?)<\/code><\/pre>/g, (_match, code) => {
             const lines = code.trim().split('\n')
             return lines.map((line: string) => `> ${line}`).join('\n')
         })
 
         // 处理没有语言类的代码块
-        result = result.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (match, code) => {
+        result = result.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_match, code) => {
             const lines = code.trim().split('\n')
             return lines.map((line: string) => `> ${line}`).join('\n')
         })
@@ -70,16 +70,16 @@ function MarkdownToWechat() {
         result = result.replace(/<ul>([\s\S]*?)<\/ul>/g, "$1")
 
         // 8. 处理有序列表
-        result = result.replace(/<ol>([\s\S]*?)<\/ol>/g, (match, content) => {
+        result = result.replace(/<ol>([\s\S]*?)<\/ol>/g, (_match, content) => {
             // 将li转换为数字列表
             let index = 1
-            return content.replace(/<li>([^<]*)<\/li>/g, (m: string, item: string) => {
+            return content.replace(/<li>([^<]*)<\/li>/g, (_m: string, item: string) => {
                 return `${index++}. ${item}`
             })
         })
 
         // 9. 处理引用块
-        result = result.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, (match, content) => {
+        result = result.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, (_match, content) => {
             return content.trim().split('\n').map((line: string) => `「${line.trim()}」`).join('\n')
         })
 
@@ -97,7 +97,7 @@ function MarkdownToWechat() {
 
         // 14. 清理多余的空格和换行
         result = result.replace(/\s+$/gm, "")
-        result = result.replace(/(  \n){3,}/g, "  \n  \n") // 限制连续换行
+        result = result.replace(/( {2}\n){3,}/g, "  \n  \n") // 限制连续换行
 
         return result
     }
@@ -134,7 +134,7 @@ function MarkdownToWechat() {
     }
 
     return (
-        <div className="h-[calc(100vh-4.2rem)] flex justify-center p-4 md:p-6 overflow-hidden">
+        <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] flex justify-center p-4 md:p-6 overflow-hidden">
             <Card className="w-full overflow-hidden">
                 <CardHeader>
                     <div className="flex justify-between items-center">
@@ -173,7 +173,7 @@ function MarkdownToWechat() {
                         </div>
 
                         {/* 左右布局的编辑区域 */ }
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* 左侧输入 */ }
                             <div className="space-y-2">
                                 <label className="text-sm font-medium">输入 Markdown</label>

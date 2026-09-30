@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import { useState, useCallback, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Trash2, Upload, Download, Grid, Image as ImageIcon, Info } from "lucide-react"
@@ -25,7 +25,7 @@ import { SortableImageItem } from "@/components/sortable-item"
 import jsPDF from "jspdf"
 import { BackButton } from "@/components/BackButton"
 
-export const Route = createFileRoute("/imageToPdf")({
+export const Route = createLazyFileRoute("/imageToPdf")({
   component: ImageToPdfConverter,
 })
 interface ILayout {
@@ -368,7 +368,7 @@ function ImageToPdfConverter() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-6xl mx-auto h-full flex flex-col rounded-2xl shadow-xl">
         <CardHeader className="flex-shrink-0">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

@@ -1,4 +1,5 @@
-import { createLazyFileRoute, useNavigate } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
+
 import {
   Card,
   CardContent,
@@ -28,7 +29,6 @@ export const Route = createLazyFileRoute("/coordinate")({
 })
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const [sourceCoord, setSourceCoord] = useState("")
   const [targetCoord, setTargetCoord] = useState("")
   const [fromFormat, setFromFormat] = useState("WGS84")
@@ -249,7 +249,7 @@ function RouteComponent() {
     <div className="flex h-full items-center justify-center p-4">
       <Card className="w-full max-w-3xl">
         <CardTitle></CardTitle>
-        <CardHeader className="flex flex-row justify-between items-center">
+        <CardHeader className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div>
             <CardTitle className="text-xl">坐标转换工具</CardTitle>
             <CardDescription>将WGS84/GCJ02坐标转换为其他坐标系</CardDescription>
@@ -264,7 +264,7 @@ function RouteComponent() {
             </TabsList>
 
             <TabsContent value="single" className="space-y-4">
-              <div className="grid grid-cols-5 gap-4 items-end">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-end">
                 <div className="col-span-3 space-y-2">
                   <Label>原始坐标</Label>
                   <Input
@@ -371,7 +371,7 @@ function RouteComponent() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>源格式</Label>
                   <Select value={ fromFormat } onValueChange={ setFromFormat }>
@@ -417,7 +417,7 @@ function RouteComponent() {
                     className="bg-muted"
                     rows={ 6 }
                   />
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <Button
                       onClick={ () => {
                         toast.success("复制成功", {

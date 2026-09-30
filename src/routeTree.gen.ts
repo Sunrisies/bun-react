@@ -15,8 +15,6 @@ import { Route as YamlJsonConverterRouteImport } from './pages/yamlJsonConverter
 import { Route as WordCounterRouteImport } from './pages/wordCounter'
 import { Route as WheelSpinnerRouteImport } from './pages/wheelSpinner'
 import { Route as WebsocketClientRouteImport } from './pages/websocketClient'
-import { Route as WatermarkRouteImport } from './pages/watermark'
-import { Route as VideoToGifRouteImport } from './pages/videoToGif'
 import { Route as UuidGeneratorRouteImport } from './pages/uuidGenerator'
 import { Route as UrlParserRouteImport } from './pages/urlParser'
 import { Route as UnitConverterRouteImport } from './pages/unitConverter'
@@ -24,25 +22,16 @@ import { Route as TimestampConverterRouteImport } from './pages/timestampConvert
 import { Route as TextDiffRouteImport } from './pages/textDiff'
 import { Route as SymmetricCryptoRouteImport } from './pages/symmetricCrypto'
 import { Route as StringEncoderRouteImport } from './pages/stringEncoder'
-import { Route as ScssConverterRouteImport } from './pages/scssConverter'
 import { Route as RsaKeyGeneratorRouteImport } from './pages/rsaKeyGenerator'
 import { Route as RandomGeneratorRouteImport } from './pages/randomGenerator'
-import { Route as QrGeneratorRouteImport } from './pages/qrGenerator'
 import { Route as PortTableRouteImport } from './pages/portTable'
-import { Route as PdfToWordRouteImport } from './pages/pdfToWord'
-import { Route as PdfSplitter_newRouteImport } from './pages/pdfSplitter_new'
-import { Route as PdfSplitterRouteImport } from './pages/pdfSplitter'
-import { Route as PdfMergerRouteImport } from './pages/pdfMerger'
 import { Route as PasswordGeneratorRouteImport } from './pages/passwordGenerator'
 import { Route as MusicPlayerRouteImport } from './pages/musicPlayer'
-import { Route as MqttClientRouteImport } from './pages/mqttClient'
 import { Route as MarkdownToWechatRouteImport } from './pages/markdownToWechat'
-import { Route as LeafletMapRouteImport } from './pages/leafletMap'
 import { Route as JwtGeneratorRouteImport } from './pages/jwtGenerator'
 import { Route as JwtDecoderRouteImport } from './pages/jwtDecoder'
 import { Route as JsonFormatterRouteImport } from './pages/jsonFormatter'
 import { Route as JsFormatterRouteImport } from './pages/jsFormatter'
-import { Route as ImageToPdfRouteImport } from './pages/imageToPdf'
 import { Route as ImageMetadataRouteImport } from './pages/imageMetadata'
 import { Route as ImageGalleryRouteImport } from './pages/imageGallery'
 import { Route as ImageCompressorRouteImport } from './pages/imageCompressor'
@@ -66,24 +55,84 @@ import { Route as Base64ConverterRouteImport } from './pages/base64Converter'
 import { Route as AudioMd5RouteImport } from './pages/audioMd5'
 import { Route as AsciiTableRouteImport } from './pages/asciiTable'
 import { Route as AboutRouteImport } from './pages/about'
-import { Route as SpeechToTextRouteImport } from './pages/SpeechToText'
 import { Route as IndexRouteImport } from './pages/index'
 
+const WatermarkLazyRouteImport = createFileRoute('/watermark')()
+const VideoToGifLazyRouteImport = createFileRoute('/videoToGif')()
 const SignatureLazyRouteImport = createFileRoute('/signature')()
+const ScssConverterLazyRouteImport = createFileRoute('/scssConverter')()
+const QrGeneratorLazyRouteImport = createFileRoute('/qrGenerator')()
+const PdfToWordLazyRouteImport = createFileRoute('/pdfToWord')()
+const PdfSplitterLazyRouteImport = createFileRoute('/pdfSplitter')()
+const PdfMergerLazyRouteImport = createFileRoute('/pdfMerger')()
+const MqttClientLazyRouteImport = createFileRoute('/mqttClient')()
+const LeafletMapLazyRouteImport = createFileRoute('/leafletMap')()
 const JsonToTsLazyRouteImport = createFileRoute('/jsonToTs')()
+const ImageToPdfLazyRouteImport = createFileRoute('/imageToPdf')()
 const CoordinateLazyRouteImport = createFileRoute('/coordinate')()
 const CalculateDistanceLazyRouteImport = createFileRoute('/calculateDistance')()
+const SpeechToTextLazyRouteImport = createFileRoute('/SpeechToText')()
 
+const WatermarkLazyRoute = WatermarkLazyRouteImport.update({
+  id: '/watermark',
+  path: '/watermark',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/watermark.lazy').then((d) => d.Route))
+const VideoToGifLazyRoute = VideoToGifLazyRouteImport.update({
+  id: '/videoToGif',
+  path: '/videoToGif',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/videoToGif.lazy').then((d) => d.Route))
 const SignatureLazyRoute = SignatureLazyRouteImport.update({
   id: '/signature',
   path: '/signature',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./pages/signature.lazy').then((d) => d.Route))
+const ScssConverterLazyRoute = ScssConverterLazyRouteImport.update({
+  id: '/scssConverter',
+  path: '/scssConverter',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/scssConverter.lazy').then((d) => d.Route))
+const QrGeneratorLazyRoute = QrGeneratorLazyRouteImport.update({
+  id: '/qrGenerator',
+  path: '/qrGenerator',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/qrGenerator.lazy').then((d) => d.Route))
+const PdfToWordLazyRoute = PdfToWordLazyRouteImport.update({
+  id: '/pdfToWord',
+  path: '/pdfToWord',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/pdfToWord.lazy').then((d) => d.Route))
+const PdfSplitterLazyRoute = PdfSplitterLazyRouteImport.update({
+  id: '/pdfSplitter',
+  path: '/pdfSplitter',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/pdfSplitter.lazy').then((d) => d.Route))
+const PdfMergerLazyRoute = PdfMergerLazyRouteImport.update({
+  id: '/pdfMerger',
+  path: '/pdfMerger',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/pdfMerger.lazy').then((d) => d.Route))
+const MqttClientLazyRoute = MqttClientLazyRouteImport.update({
+  id: '/mqttClient',
+  path: '/mqttClient',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/mqttClient.lazy').then((d) => d.Route))
+const LeafletMapLazyRoute = LeafletMapLazyRouteImport.update({
+  id: '/leafletMap',
+  path: '/leafletMap',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/leafletMap.lazy').then((d) => d.Route))
 const JsonToTsLazyRoute = JsonToTsLazyRouteImport.update({
   id: '/jsonToTs',
   path: '/jsonToTs',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./pages/jsonToTs.lazy').then((d) => d.Route))
+const ImageToPdfLazyRoute = ImageToPdfLazyRouteImport.update({
+  id: '/imageToPdf',
+  path: '/imageToPdf',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/imageToPdf.lazy').then((d) => d.Route))
 const CoordinateLazyRoute = CoordinateLazyRouteImport.update({
   id: '/coordinate',
   path: '/coordinate',
@@ -96,6 +145,11 @@ const CalculateDistanceLazyRoute = CalculateDistanceLazyRouteImport.update({
 } as any).lazy(() =>
   import('./pages/calculateDistance.lazy').then((d) => d.Route),
 )
+const SpeechToTextLazyRoute = SpeechToTextLazyRouteImport.update({
+  id: '/SpeechToText',
+  path: '/SpeechToText',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./pages/SpeechToText.lazy').then((d) => d.Route))
 const YamlJsonConverterRoute = YamlJsonConverterRouteImport.update({
   id: '/yamlJsonConverter',
   path: '/yamlJsonConverter',
@@ -114,16 +168,6 @@ const WheelSpinnerRoute = WheelSpinnerRouteImport.update({
 const WebsocketClientRoute = WebsocketClientRouteImport.update({
   id: '/websocketClient',
   path: '/websocketClient',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WatermarkRoute = WatermarkRouteImport.update({
-  id: '/watermark',
-  path: '/watermark',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VideoToGifRoute = VideoToGifRouteImport.update({
-  id: '/videoToGif',
-  path: '/videoToGif',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UuidGeneratorRoute = UuidGeneratorRouteImport.update({
@@ -161,11 +205,6 @@ const StringEncoderRoute = StringEncoderRouteImport.update({
   path: '/stringEncoder',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ScssConverterRoute = ScssConverterRouteImport.update({
-  id: '/scssConverter',
-  path: '/scssConverter',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RsaKeyGeneratorRoute = RsaKeyGeneratorRouteImport.update({
   id: '/rsaKeyGenerator',
   path: '/rsaKeyGenerator',
@@ -176,34 +215,9 @@ const RandomGeneratorRoute = RandomGeneratorRouteImport.update({
   path: '/randomGenerator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QrGeneratorRoute = QrGeneratorRouteImport.update({
-  id: '/qrGenerator',
-  path: '/qrGenerator',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PortTableRoute = PortTableRouteImport.update({
   id: '/portTable',
   path: '/portTable',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PdfToWordRoute = PdfToWordRouteImport.update({
-  id: '/pdfToWord',
-  path: '/pdfToWord',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PdfSplitter_newRoute = PdfSplitter_newRouteImport.update({
-  id: '/pdfSplitter_new',
-  path: '/pdfSplitter_new',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PdfSplitterRoute = PdfSplitterRouteImport.update({
-  id: '/pdfSplitter',
-  path: '/pdfSplitter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PdfMergerRoute = PdfMergerRouteImport.update({
-  id: '/pdfMerger',
-  path: '/pdfMerger',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PasswordGeneratorRoute = PasswordGeneratorRouteImport.update({
@@ -216,19 +230,9 @@ const MusicPlayerRoute = MusicPlayerRouteImport.update({
   path: '/musicPlayer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MqttClientRoute = MqttClientRouteImport.update({
-  id: '/mqttClient',
-  path: '/mqttClient',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MarkdownToWechatRoute = MarkdownToWechatRouteImport.update({
   id: '/markdownToWechat',
   path: '/markdownToWechat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LeafletMapRoute = LeafletMapRouteImport.update({
-  id: '/leafletMap',
-  path: '/leafletMap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JwtGeneratorRoute = JwtGeneratorRouteImport.update({
@@ -249,11 +253,6 @@ const JsonFormatterRoute = JsonFormatterRouteImport.update({
 const JsFormatterRoute = JsFormatterRouteImport.update({
   id: '/jsFormatter',
   path: '/jsFormatter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImageToPdfRoute = ImageToPdfRouteImport.update({
-  id: '/imageToPdf',
-  path: '/imageToPdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageMetadataRoute = ImageMetadataRouteImport.update({
@@ -371,11 +370,6 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SpeechToTextRoute = SpeechToTextRouteImport.update({
-  id: '/SpeechToText',
-  path: '/SpeechToText',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -384,7 +378,6 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/SpeechToText': typeof SpeechToTextRoute
   '/about': typeof AboutRoute
   '/asciiTable': typeof AsciiTableRoute
   '/audioMd5': typeof AudioMd5Route
@@ -408,25 +401,16 @@ export interface FileRoutesByFullPath {
   '/imageCompressor': typeof ImageCompressorRoute
   '/imageGallery': typeof ImageGalleryRoute
   '/imageMetadata': typeof ImageMetadataRoute
-  '/imageToPdf': typeof ImageToPdfRoute
   '/jsFormatter': typeof JsFormatterRoute
   '/jsonFormatter': typeof JsonFormatterRoute
   '/jwtDecoder': typeof JwtDecoderRoute
   '/jwtGenerator': typeof JwtGeneratorRoute
-  '/leafletMap': typeof LeafletMapRoute
   '/markdownToWechat': typeof MarkdownToWechatRoute
-  '/mqttClient': typeof MqttClientRoute
   '/musicPlayer': typeof MusicPlayerRoute
   '/passwordGenerator': typeof PasswordGeneratorRoute
-  '/pdfMerger': typeof PdfMergerRoute
-  '/pdfSplitter': typeof PdfSplitterRoute
-  '/pdfSplitter_new': typeof PdfSplitter_newRoute
-  '/pdfToWord': typeof PdfToWordRoute
   '/portTable': typeof PortTableRoute
-  '/qrGenerator': typeof QrGeneratorRoute
   '/randomGenerator': typeof RandomGeneratorRoute
   '/rsaKeyGenerator': typeof RsaKeyGeneratorRoute
-  '/scssConverter': typeof ScssConverterRoute
   '/stringEncoder': typeof StringEncoderRoute
   '/symmetricCrypto': typeof SymmetricCryptoRoute
   '/textDiff': typeof TextDiffRoute
@@ -434,20 +418,28 @@ export interface FileRoutesByFullPath {
   '/unitConverter': typeof UnitConverterRoute
   '/urlParser': typeof UrlParserRoute
   '/uuidGenerator': typeof UuidGeneratorRoute
-  '/videoToGif': typeof VideoToGifRoute
-  '/watermark': typeof WatermarkRoute
   '/websocketClient': typeof WebsocketClientRoute
   '/wheelSpinner': typeof WheelSpinnerRoute
   '/wordCounter': typeof WordCounterRoute
   '/yamlJsonConverter': typeof YamlJsonConverterRoute
+  '/SpeechToText': typeof SpeechToTextLazyRoute
   '/calculateDistance': typeof CalculateDistanceLazyRoute
   '/coordinate': typeof CoordinateLazyRoute
+  '/imageToPdf': typeof ImageToPdfLazyRoute
   '/jsonToTs': typeof JsonToTsLazyRoute
+  '/leafletMap': typeof LeafletMapLazyRoute
+  '/mqttClient': typeof MqttClientLazyRoute
+  '/pdfMerger': typeof PdfMergerLazyRoute
+  '/pdfSplitter': typeof PdfSplitterLazyRoute
+  '/pdfToWord': typeof PdfToWordLazyRoute
+  '/qrGenerator': typeof QrGeneratorLazyRoute
+  '/scssConverter': typeof ScssConverterLazyRoute
   '/signature': typeof SignatureLazyRoute
+  '/videoToGif': typeof VideoToGifLazyRoute
+  '/watermark': typeof WatermarkLazyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/SpeechToText': typeof SpeechToTextRoute
   '/about': typeof AboutRoute
   '/asciiTable': typeof AsciiTableRoute
   '/audioMd5': typeof AudioMd5Route
@@ -471,25 +463,16 @@ export interface FileRoutesByTo {
   '/imageCompressor': typeof ImageCompressorRoute
   '/imageGallery': typeof ImageGalleryRoute
   '/imageMetadata': typeof ImageMetadataRoute
-  '/imageToPdf': typeof ImageToPdfRoute
   '/jsFormatter': typeof JsFormatterRoute
   '/jsonFormatter': typeof JsonFormatterRoute
   '/jwtDecoder': typeof JwtDecoderRoute
   '/jwtGenerator': typeof JwtGeneratorRoute
-  '/leafletMap': typeof LeafletMapRoute
   '/markdownToWechat': typeof MarkdownToWechatRoute
-  '/mqttClient': typeof MqttClientRoute
   '/musicPlayer': typeof MusicPlayerRoute
   '/passwordGenerator': typeof PasswordGeneratorRoute
-  '/pdfMerger': typeof PdfMergerRoute
-  '/pdfSplitter': typeof PdfSplitterRoute
-  '/pdfSplitter_new': typeof PdfSplitter_newRoute
-  '/pdfToWord': typeof PdfToWordRoute
   '/portTable': typeof PortTableRoute
-  '/qrGenerator': typeof QrGeneratorRoute
   '/randomGenerator': typeof RandomGeneratorRoute
   '/rsaKeyGenerator': typeof RsaKeyGeneratorRoute
-  '/scssConverter': typeof ScssConverterRoute
   '/stringEncoder': typeof StringEncoderRoute
   '/symmetricCrypto': typeof SymmetricCryptoRoute
   '/textDiff': typeof TextDiffRoute
@@ -497,21 +480,29 @@ export interface FileRoutesByTo {
   '/unitConverter': typeof UnitConverterRoute
   '/urlParser': typeof UrlParserRoute
   '/uuidGenerator': typeof UuidGeneratorRoute
-  '/videoToGif': typeof VideoToGifRoute
-  '/watermark': typeof WatermarkRoute
   '/websocketClient': typeof WebsocketClientRoute
   '/wheelSpinner': typeof WheelSpinnerRoute
   '/wordCounter': typeof WordCounterRoute
   '/yamlJsonConverter': typeof YamlJsonConverterRoute
+  '/SpeechToText': typeof SpeechToTextLazyRoute
   '/calculateDistance': typeof CalculateDistanceLazyRoute
   '/coordinate': typeof CoordinateLazyRoute
+  '/imageToPdf': typeof ImageToPdfLazyRoute
   '/jsonToTs': typeof JsonToTsLazyRoute
+  '/leafletMap': typeof LeafletMapLazyRoute
+  '/mqttClient': typeof MqttClientLazyRoute
+  '/pdfMerger': typeof PdfMergerLazyRoute
+  '/pdfSplitter': typeof PdfSplitterLazyRoute
+  '/pdfToWord': typeof PdfToWordLazyRoute
+  '/qrGenerator': typeof QrGeneratorLazyRoute
+  '/scssConverter': typeof ScssConverterLazyRoute
   '/signature': typeof SignatureLazyRoute
+  '/videoToGif': typeof VideoToGifLazyRoute
+  '/watermark': typeof WatermarkLazyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/SpeechToText': typeof SpeechToTextRoute
   '/about': typeof AboutRoute
   '/asciiTable': typeof AsciiTableRoute
   '/audioMd5': typeof AudioMd5Route
@@ -535,25 +526,16 @@ export interface FileRoutesById {
   '/imageCompressor': typeof ImageCompressorRoute
   '/imageGallery': typeof ImageGalleryRoute
   '/imageMetadata': typeof ImageMetadataRoute
-  '/imageToPdf': typeof ImageToPdfRoute
   '/jsFormatter': typeof JsFormatterRoute
   '/jsonFormatter': typeof JsonFormatterRoute
   '/jwtDecoder': typeof JwtDecoderRoute
   '/jwtGenerator': typeof JwtGeneratorRoute
-  '/leafletMap': typeof LeafletMapRoute
   '/markdownToWechat': typeof MarkdownToWechatRoute
-  '/mqttClient': typeof MqttClientRoute
   '/musicPlayer': typeof MusicPlayerRoute
   '/passwordGenerator': typeof PasswordGeneratorRoute
-  '/pdfMerger': typeof PdfMergerRoute
-  '/pdfSplitter': typeof PdfSplitterRoute
-  '/pdfSplitter_new': typeof PdfSplitter_newRoute
-  '/pdfToWord': typeof PdfToWordRoute
   '/portTable': typeof PortTableRoute
-  '/qrGenerator': typeof QrGeneratorRoute
   '/randomGenerator': typeof RandomGeneratorRoute
   '/rsaKeyGenerator': typeof RsaKeyGeneratorRoute
-  '/scssConverter': typeof ScssConverterRoute
   '/stringEncoder': typeof StringEncoderRoute
   '/symmetricCrypto': typeof SymmetricCryptoRoute
   '/textDiff': typeof TextDiffRoute
@@ -561,22 +543,30 @@ export interface FileRoutesById {
   '/unitConverter': typeof UnitConverterRoute
   '/urlParser': typeof UrlParserRoute
   '/uuidGenerator': typeof UuidGeneratorRoute
-  '/videoToGif': typeof VideoToGifRoute
-  '/watermark': typeof WatermarkRoute
   '/websocketClient': typeof WebsocketClientRoute
   '/wheelSpinner': typeof WheelSpinnerRoute
   '/wordCounter': typeof WordCounterRoute
   '/yamlJsonConverter': typeof YamlJsonConverterRoute
+  '/SpeechToText': typeof SpeechToTextLazyRoute
   '/calculateDistance': typeof CalculateDistanceLazyRoute
   '/coordinate': typeof CoordinateLazyRoute
+  '/imageToPdf': typeof ImageToPdfLazyRoute
   '/jsonToTs': typeof JsonToTsLazyRoute
+  '/leafletMap': typeof LeafletMapLazyRoute
+  '/mqttClient': typeof MqttClientLazyRoute
+  '/pdfMerger': typeof PdfMergerLazyRoute
+  '/pdfSplitter': typeof PdfSplitterLazyRoute
+  '/pdfToWord': typeof PdfToWordLazyRoute
+  '/qrGenerator': typeof QrGeneratorLazyRoute
+  '/scssConverter': typeof ScssConverterLazyRoute
   '/signature': typeof SignatureLazyRoute
+  '/videoToGif': typeof VideoToGifLazyRoute
+  '/watermark': typeof WatermarkLazyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/SpeechToText'
     | '/about'
     | '/asciiTable'
     | '/audioMd5'
@@ -600,25 +590,16 @@ export interface FileRouteTypes {
     | '/imageCompressor'
     | '/imageGallery'
     | '/imageMetadata'
-    | '/imageToPdf'
     | '/jsFormatter'
     | '/jsonFormatter'
     | '/jwtDecoder'
     | '/jwtGenerator'
-    | '/leafletMap'
     | '/markdownToWechat'
-    | '/mqttClient'
     | '/musicPlayer'
     | '/passwordGenerator'
-    | '/pdfMerger'
-    | '/pdfSplitter'
-    | '/pdfSplitter_new'
-    | '/pdfToWord'
     | '/portTable'
-    | '/qrGenerator'
     | '/randomGenerator'
     | '/rsaKeyGenerator'
-    | '/scssConverter'
     | '/stringEncoder'
     | '/symmetricCrypto'
     | '/textDiff'
@@ -626,20 +607,28 @@ export interface FileRouteTypes {
     | '/unitConverter'
     | '/urlParser'
     | '/uuidGenerator'
-    | '/videoToGif'
-    | '/watermark'
     | '/websocketClient'
     | '/wheelSpinner'
     | '/wordCounter'
     | '/yamlJsonConverter'
+    | '/SpeechToText'
     | '/calculateDistance'
     | '/coordinate'
+    | '/imageToPdf'
     | '/jsonToTs'
+    | '/leafletMap'
+    | '/mqttClient'
+    | '/pdfMerger'
+    | '/pdfSplitter'
+    | '/pdfToWord'
+    | '/qrGenerator'
+    | '/scssConverter'
     | '/signature'
+    | '/videoToGif'
+    | '/watermark'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/SpeechToText'
     | '/about'
     | '/asciiTable'
     | '/audioMd5'
@@ -663,25 +652,16 @@ export interface FileRouteTypes {
     | '/imageCompressor'
     | '/imageGallery'
     | '/imageMetadata'
-    | '/imageToPdf'
     | '/jsFormatter'
     | '/jsonFormatter'
     | '/jwtDecoder'
     | '/jwtGenerator'
-    | '/leafletMap'
     | '/markdownToWechat'
-    | '/mqttClient'
     | '/musicPlayer'
     | '/passwordGenerator'
-    | '/pdfMerger'
-    | '/pdfSplitter'
-    | '/pdfSplitter_new'
-    | '/pdfToWord'
     | '/portTable'
-    | '/qrGenerator'
     | '/randomGenerator'
     | '/rsaKeyGenerator'
-    | '/scssConverter'
     | '/stringEncoder'
     | '/symmetricCrypto'
     | '/textDiff'
@@ -689,20 +669,28 @@ export interface FileRouteTypes {
     | '/unitConverter'
     | '/urlParser'
     | '/uuidGenerator'
-    | '/videoToGif'
-    | '/watermark'
     | '/websocketClient'
     | '/wheelSpinner'
     | '/wordCounter'
     | '/yamlJsonConverter'
+    | '/SpeechToText'
     | '/calculateDistance'
     | '/coordinate'
+    | '/imageToPdf'
     | '/jsonToTs'
+    | '/leafletMap'
+    | '/mqttClient'
+    | '/pdfMerger'
+    | '/pdfSplitter'
+    | '/pdfToWord'
+    | '/qrGenerator'
+    | '/scssConverter'
     | '/signature'
+    | '/videoToGif'
+    | '/watermark'
   id:
     | '__root__'
     | '/'
-    | '/SpeechToText'
     | '/about'
     | '/asciiTable'
     | '/audioMd5'
@@ -726,25 +714,16 @@ export interface FileRouteTypes {
     | '/imageCompressor'
     | '/imageGallery'
     | '/imageMetadata'
-    | '/imageToPdf'
     | '/jsFormatter'
     | '/jsonFormatter'
     | '/jwtDecoder'
     | '/jwtGenerator'
-    | '/leafletMap'
     | '/markdownToWechat'
-    | '/mqttClient'
     | '/musicPlayer'
     | '/passwordGenerator'
-    | '/pdfMerger'
-    | '/pdfSplitter'
-    | '/pdfSplitter_new'
-    | '/pdfToWord'
     | '/portTable'
-    | '/qrGenerator'
     | '/randomGenerator'
     | '/rsaKeyGenerator'
-    | '/scssConverter'
     | '/stringEncoder'
     | '/symmetricCrypto'
     | '/textDiff'
@@ -752,21 +731,29 @@ export interface FileRouteTypes {
     | '/unitConverter'
     | '/urlParser'
     | '/uuidGenerator'
-    | '/videoToGif'
-    | '/watermark'
     | '/websocketClient'
     | '/wheelSpinner'
     | '/wordCounter'
     | '/yamlJsonConverter'
+    | '/SpeechToText'
     | '/calculateDistance'
     | '/coordinate'
+    | '/imageToPdf'
     | '/jsonToTs'
+    | '/leafletMap'
+    | '/mqttClient'
+    | '/pdfMerger'
+    | '/pdfSplitter'
+    | '/pdfToWord'
+    | '/qrGenerator'
+    | '/scssConverter'
     | '/signature'
+    | '/videoToGif'
+    | '/watermark'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SpeechToTextRoute: typeof SpeechToTextRoute
   AboutRoute: typeof AboutRoute
   AsciiTableRoute: typeof AsciiTableRoute
   AudioMd5Route: typeof AudioMd5Route
@@ -790,25 +777,16 @@ export interface RootRouteChildren {
   ImageCompressorRoute: typeof ImageCompressorRoute
   ImageGalleryRoute: typeof ImageGalleryRoute
   ImageMetadataRoute: typeof ImageMetadataRoute
-  ImageToPdfRoute: typeof ImageToPdfRoute
   JsFormatterRoute: typeof JsFormatterRoute
   JsonFormatterRoute: typeof JsonFormatterRoute
   JwtDecoderRoute: typeof JwtDecoderRoute
   JwtGeneratorRoute: typeof JwtGeneratorRoute
-  LeafletMapRoute: typeof LeafletMapRoute
   MarkdownToWechatRoute: typeof MarkdownToWechatRoute
-  MqttClientRoute: typeof MqttClientRoute
   MusicPlayerRoute: typeof MusicPlayerRoute
   PasswordGeneratorRoute: typeof PasswordGeneratorRoute
-  PdfMergerRoute: typeof PdfMergerRoute
-  PdfSplitterRoute: typeof PdfSplitterRoute
-  PdfSplitter_newRoute: typeof PdfSplitter_newRoute
-  PdfToWordRoute: typeof PdfToWordRoute
   PortTableRoute: typeof PortTableRoute
-  QrGeneratorRoute: typeof QrGeneratorRoute
   RandomGeneratorRoute: typeof RandomGeneratorRoute
   RsaKeyGeneratorRoute: typeof RsaKeyGeneratorRoute
-  ScssConverterRoute: typeof ScssConverterRoute
   StringEncoderRoute: typeof StringEncoderRoute
   SymmetricCryptoRoute: typeof SymmetricCryptoRoute
   TextDiffRoute: typeof TextDiffRoute
@@ -816,20 +794,43 @@ export interface RootRouteChildren {
   UnitConverterRoute: typeof UnitConverterRoute
   UrlParserRoute: typeof UrlParserRoute
   UuidGeneratorRoute: typeof UuidGeneratorRoute
-  VideoToGifRoute: typeof VideoToGifRoute
-  WatermarkRoute: typeof WatermarkRoute
   WebsocketClientRoute: typeof WebsocketClientRoute
   WheelSpinnerRoute: typeof WheelSpinnerRoute
   WordCounterRoute: typeof WordCounterRoute
   YamlJsonConverterRoute: typeof YamlJsonConverterRoute
+  SpeechToTextLazyRoute: typeof SpeechToTextLazyRoute
   CalculateDistanceLazyRoute: typeof CalculateDistanceLazyRoute
   CoordinateLazyRoute: typeof CoordinateLazyRoute
+  ImageToPdfLazyRoute: typeof ImageToPdfLazyRoute
   JsonToTsLazyRoute: typeof JsonToTsLazyRoute
+  LeafletMapLazyRoute: typeof LeafletMapLazyRoute
+  MqttClientLazyRoute: typeof MqttClientLazyRoute
+  PdfMergerLazyRoute: typeof PdfMergerLazyRoute
+  PdfSplitterLazyRoute: typeof PdfSplitterLazyRoute
+  PdfToWordLazyRoute: typeof PdfToWordLazyRoute
+  QrGeneratorLazyRoute: typeof QrGeneratorLazyRoute
+  ScssConverterLazyRoute: typeof ScssConverterLazyRoute
   SignatureLazyRoute: typeof SignatureLazyRoute
+  VideoToGifLazyRoute: typeof VideoToGifLazyRoute
+  WatermarkLazyRoute: typeof WatermarkLazyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/watermark': {
+      id: '/watermark'
+      path: '/watermark'
+      fullPath: '/watermark'
+      preLoaderRoute: typeof WatermarkLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videoToGif': {
+      id: '/videoToGif'
+      path: '/videoToGif'
+      fullPath: '/videoToGif'
+      preLoaderRoute: typeof VideoToGifLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signature': {
       id: '/signature'
       path: '/signature'
@@ -837,11 +838,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignatureLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scssConverter': {
+      id: '/scssConverter'
+      path: '/scssConverter'
+      fullPath: '/scssConverter'
+      preLoaderRoute: typeof ScssConverterLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qrGenerator': {
+      id: '/qrGenerator'
+      path: '/qrGenerator'
+      fullPath: '/qrGenerator'
+      preLoaderRoute: typeof QrGeneratorLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pdfToWord': {
+      id: '/pdfToWord'
+      path: '/pdfToWord'
+      fullPath: '/pdfToWord'
+      preLoaderRoute: typeof PdfToWordLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pdfSplitter': {
+      id: '/pdfSplitter'
+      path: '/pdfSplitter'
+      fullPath: '/pdfSplitter'
+      preLoaderRoute: typeof PdfSplitterLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pdfMerger': {
+      id: '/pdfMerger'
+      path: '/pdfMerger'
+      fullPath: '/pdfMerger'
+      preLoaderRoute: typeof PdfMergerLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mqttClient': {
+      id: '/mqttClient'
+      path: '/mqttClient'
+      fullPath: '/mqttClient'
+      preLoaderRoute: typeof MqttClientLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leafletMap': {
+      id: '/leafletMap'
+      path: '/leafletMap'
+      fullPath: '/leafletMap'
+      preLoaderRoute: typeof LeafletMapLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jsonToTs': {
       id: '/jsonToTs'
       path: '/jsonToTs'
       fullPath: '/jsonToTs'
       preLoaderRoute: typeof JsonToTsLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imageToPdf': {
+      id: '/imageToPdf'
+      path: '/imageToPdf'
+      fullPath: '/imageToPdf'
+      preLoaderRoute: typeof ImageToPdfLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coordinate': {
@@ -856,6 +913,13 @@ declare module '@tanstack/react-router' {
       path: '/calculateDistance'
       fullPath: '/calculateDistance'
       preLoaderRoute: typeof CalculateDistanceLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/SpeechToText': {
+      id: '/SpeechToText'
+      path: '/SpeechToText'
+      fullPath: '/SpeechToText'
+      preLoaderRoute: typeof SpeechToTextLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/yamlJsonConverter': {
@@ -884,20 +948,6 @@ declare module '@tanstack/react-router' {
       path: '/websocketClient'
       fullPath: '/websocketClient'
       preLoaderRoute: typeof WebsocketClientRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/watermark': {
-      id: '/watermark'
-      path: '/watermark'
-      fullPath: '/watermark'
-      preLoaderRoute: typeof WatermarkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/videoToGif': {
-      id: '/videoToGif'
-      path: '/videoToGif'
-      fullPath: '/videoToGif'
-      preLoaderRoute: typeof VideoToGifRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/uuidGenerator': {
@@ -949,13 +999,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StringEncoderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/scssConverter': {
-      id: '/scssConverter'
-      path: '/scssConverter'
-      fullPath: '/scssConverter'
-      preLoaderRoute: typeof ScssConverterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/rsaKeyGenerator': {
       id: '/rsaKeyGenerator'
       path: '/rsaKeyGenerator'
@@ -970,46 +1013,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RandomGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/qrGenerator': {
-      id: '/qrGenerator'
-      path: '/qrGenerator'
-      fullPath: '/qrGenerator'
-      preLoaderRoute: typeof QrGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/portTable': {
       id: '/portTable'
       path: '/portTable'
       fullPath: '/portTable'
       preLoaderRoute: typeof PortTableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pdfToWord': {
-      id: '/pdfToWord'
-      path: '/pdfToWord'
-      fullPath: '/pdfToWord'
-      preLoaderRoute: typeof PdfToWordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pdfSplitter_new': {
-      id: '/pdfSplitter_new'
-      path: '/pdfSplitter_new'
-      fullPath: '/pdfSplitter_new'
-      preLoaderRoute: typeof PdfSplitter_newRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pdfSplitter': {
-      id: '/pdfSplitter'
-      path: '/pdfSplitter'
-      fullPath: '/pdfSplitter'
-      preLoaderRoute: typeof PdfSplitterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pdfMerger': {
-      id: '/pdfMerger'
-      path: '/pdfMerger'
-      fullPath: '/pdfMerger'
-      preLoaderRoute: typeof PdfMergerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/passwordGenerator': {
@@ -1026,25 +1034,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MusicPlayerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mqttClient': {
-      id: '/mqttClient'
-      path: '/mqttClient'
-      fullPath: '/mqttClient'
-      preLoaderRoute: typeof MqttClientRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/markdownToWechat': {
       id: '/markdownToWechat'
       path: '/markdownToWechat'
       fullPath: '/markdownToWechat'
       preLoaderRoute: typeof MarkdownToWechatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/leafletMap': {
-      id: '/leafletMap'
-      path: '/leafletMap'
-      fullPath: '/leafletMap'
-      preLoaderRoute: typeof LeafletMapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jwtGenerator': {
@@ -1073,13 +1067,6 @@ declare module '@tanstack/react-router' {
       path: '/jsFormatter'
       fullPath: '/jsFormatter'
       preLoaderRoute: typeof JsFormatterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/imageToPdf': {
-      id: '/imageToPdf'
-      path: '/imageToPdf'
-      fullPath: '/imageToPdf'
-      preLoaderRoute: typeof ImageToPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/imageMetadata': {
@@ -1243,13 +1230,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/SpeechToText': {
-      id: '/SpeechToText'
-      path: '/SpeechToText'
-      fullPath: '/SpeechToText'
-      preLoaderRoute: typeof SpeechToTextRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -1262,7 +1242,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SpeechToTextRoute: SpeechToTextRoute,
   AboutRoute: AboutRoute,
   AsciiTableRoute: AsciiTableRoute,
   AudioMd5Route: AudioMd5Route,
@@ -1286,25 +1265,16 @@ const rootRouteChildren: RootRouteChildren = {
   ImageCompressorRoute: ImageCompressorRoute,
   ImageGalleryRoute: ImageGalleryRoute,
   ImageMetadataRoute: ImageMetadataRoute,
-  ImageToPdfRoute: ImageToPdfRoute,
   JsFormatterRoute: JsFormatterRoute,
   JsonFormatterRoute: JsonFormatterRoute,
   JwtDecoderRoute: JwtDecoderRoute,
   JwtGeneratorRoute: JwtGeneratorRoute,
-  LeafletMapRoute: LeafletMapRoute,
   MarkdownToWechatRoute: MarkdownToWechatRoute,
-  MqttClientRoute: MqttClientRoute,
   MusicPlayerRoute: MusicPlayerRoute,
   PasswordGeneratorRoute: PasswordGeneratorRoute,
-  PdfMergerRoute: PdfMergerRoute,
-  PdfSplitterRoute: PdfSplitterRoute,
-  PdfSplitter_newRoute: PdfSplitter_newRoute,
-  PdfToWordRoute: PdfToWordRoute,
   PortTableRoute: PortTableRoute,
-  QrGeneratorRoute: QrGeneratorRoute,
   RandomGeneratorRoute: RandomGeneratorRoute,
   RsaKeyGeneratorRoute: RsaKeyGeneratorRoute,
-  ScssConverterRoute: ScssConverterRoute,
   StringEncoderRoute: StringEncoderRoute,
   SymmetricCryptoRoute: SymmetricCryptoRoute,
   TextDiffRoute: TextDiffRoute,
@@ -1312,16 +1282,25 @@ const rootRouteChildren: RootRouteChildren = {
   UnitConverterRoute: UnitConverterRoute,
   UrlParserRoute: UrlParserRoute,
   UuidGeneratorRoute: UuidGeneratorRoute,
-  VideoToGifRoute: VideoToGifRoute,
-  WatermarkRoute: WatermarkRoute,
   WebsocketClientRoute: WebsocketClientRoute,
   WheelSpinnerRoute: WheelSpinnerRoute,
   WordCounterRoute: WordCounterRoute,
   YamlJsonConverterRoute: YamlJsonConverterRoute,
+  SpeechToTextLazyRoute: SpeechToTextLazyRoute,
   CalculateDistanceLazyRoute: CalculateDistanceLazyRoute,
   CoordinateLazyRoute: CoordinateLazyRoute,
+  ImageToPdfLazyRoute: ImageToPdfLazyRoute,
   JsonToTsLazyRoute: JsonToTsLazyRoute,
+  LeafletMapLazyRoute: LeafletMapLazyRoute,
+  MqttClientLazyRoute: MqttClientLazyRoute,
+  PdfMergerLazyRoute: PdfMergerLazyRoute,
+  PdfSplitterLazyRoute: PdfSplitterLazyRoute,
+  PdfToWordLazyRoute: PdfToWordLazyRoute,
+  QrGeneratorLazyRoute: QrGeneratorLazyRoute,
+  ScssConverterLazyRoute: ScssConverterLazyRoute,
   SignatureLazyRoute: SignatureLazyRoute,
+  VideoToGifLazyRoute: VideoToGifLazyRoute,
+  WatermarkLazyRoute: WatermarkLazyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

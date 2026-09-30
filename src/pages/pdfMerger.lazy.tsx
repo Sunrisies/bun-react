@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { FileUp, Download, Trash2, MoveUp, MoveDown } from "lucide-react"
@@ -6,7 +6,7 @@ import { toast } from "sonner"
 import { FileToolShell } from "@/components/FileToolShell"
 import { useDropzone } from "react-dropzone"
 import { PDFDocument } from 'pdf-lib'
-export const Route = createFileRoute("/pdfMerger")({
+export const Route = createLazyFileRoute("/pdfMerger")({
   component: PdfMergerComponent,
 })
 

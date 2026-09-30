@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useState, useCallback, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Upload, Copy, File, Link, CheckCheck } from "lucide-react"
-import { useNavigate } from "@tanstack/react-router"
+import { Upload, Copy, File, Link, CheckCheck } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useDropzone } from "react-dropzone"
@@ -13,7 +13,6 @@ export const Route = createFileRoute("/fileUploader")({
 })
 
 function FileUploaderComponent() {
-  const navigate = useNavigate()
   const [files, setFiles] = useState<Array<{ file: File; url?: string }>>([]) // 修改状态结构
   const [uploading, setUploading] = useState(false)
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
@@ -175,7 +174,7 @@ function FileUploaderComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-3xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center">

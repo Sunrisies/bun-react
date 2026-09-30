@@ -1,7 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
+
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Copy, Upload, Image, Download, ArrowLeft } from "lucide-react"
+import { Copy, Upload, Image, Download } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useDropzone } from "react-dropzone"
@@ -12,7 +14,6 @@ export const Route = createFileRoute("/base64Converter")({
 })
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const [base64String, setBase64String] = useState("")
   const [previewUrl, setPreviewUrl] = useState("")
   const [isConverting, setIsConverting] = useState(false)
@@ -58,7 +59,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-screen-xl mx-auto rounded-2xl shadow-xl h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center">

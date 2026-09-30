@@ -58,7 +58,7 @@ function RandomGenerator() {
 			maxWidth="max-w-2xl"
 		>
 			<div className="h-full flex flex-col justify-center gap-6">
-				<div className="grid grid-cols-2 gap-4">
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div className="space-y-2">
 						<Label className="text-sm font-medium">最小值</Label>
 						<Input

@@ -133,7 +133,7 @@ function StringEncoder() {
 						className="h-20 resize-none font-mono text-sm"
 					/>
 				</div>
-				<div className="flex-1 min-h-0 grid grid-cols-2 gap-3 overflow-y-auto">
+				<div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-3 overflow-y-auto">
 					{formats.map((fmt) => (
 						<div
 							key={fmt.type}

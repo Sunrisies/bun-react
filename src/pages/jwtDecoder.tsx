@@ -102,7 +102,7 @@ function JwtDecoder() {
 	];
 
 	return (
-		<div className="h-[calc(100vh-4.2rem)] p-4">
+		<div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 lg:p-6">
 			<Card className="w-full h-full max-w-5xl mx-auto shadow-lg flex flex-col">
 				<CardHeader className="flex-shrink-0 pb-2 border-b">
 					<div className="flex justify-between items-center">
@@ -114,7 +114,7 @@ function JwtDecoder() {
 					</div>
 				</CardHeader>
 				<CardContent className="flex-1 min-h-0 p-4">
-					<div className="h-full grid grid-cols-2 gap-4">
+					<div className="h-full grid grid-cols-1 md:grid-cols-2 gap-4">
 						{/* 左侧：输入 */}
 						<div className="flex flex-col gap-3">
 							<div className="flex gap-3 items-start">
@@ -146,7 +146,7 @@ function JwtDecoder() {
 									<p className="text-xs text-red-600">{error}</p>
 								</div>
 							)}
-							<div className="flex-1 min-h-0 grid grid-cols-2 gap-4">
+							<div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-4">
 								{/* Header */}
 								<div className="border rounded-lg overflow-hidden flex flex-col">
 									<div className="flex items-center justify-between px-3 py-1.5 bg-red-50 border-b">

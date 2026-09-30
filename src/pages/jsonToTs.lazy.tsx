@@ -31,7 +31,7 @@ function JsonToTs() {
 	}
 
 	function getType(
-		value: any,
+		value: unknown,
 		key: string,
 		parentTypeName: string,
 		nestedTypes: string[],
@@ -45,7 +45,7 @@ function JsonToTs() {
 			} else {
 				const nestedTypeName = `I${capitalize(key)}`
 				const { typeDefinition, nestedTypes: childNestedTypes } =
-					generateTypeDefinition(value, nestedTypeName)
+					generateTypeDefinition(value as Record<string, unknown>, nestedTypeName)
 				nestedTypes.push(typeDefinition, ...childNestedTypes)
 				return nestedTypeName
 			}
@@ -54,7 +54,7 @@ function JsonToTs() {
 	}
 
 	function generateTypeDefinition(
-		obj: any,
+		obj: Record<string, unknown>,
 		typeName: string,
 	): { typeDefinition: string; nestedTypes: string[] } {
 		const typeProperties: string[] = []
@@ -71,14 +71,14 @@ function JsonToTs() {
 		jsonString: string,
 		typeName: string = "RootObject",
 	): string {
-		let jsonObject: any
+		let jsonObject: unknown
 		try {
 			jsonObject = JSON.parse(jsonString)
 		} catch {
 			throw new Error("无效的 JSON 格式")
 		}
 		const { typeDefinition, nestedTypes } = generateTypeDefinition(
-			jsonObject,
+			jsonObject as Record<string, unknown>,
 			typeName,
 		)
 		return [...nestedTypes, typeDefinition].join("\n\n")
@@ -132,7 +132,7 @@ function JsonToTs() {
 				</>
 			}
 		>
-			<div className="h-full grid grid-cols-2 gap-4">
+			<div className="h-full grid grid-cols-1 md:grid-cols-2 gap-4">
 				{/* 左侧输入 */ }
 				<div className="flex flex-col gap-3 min-h-0">
 					<div className="flex items-center justify-between flex-shrink-0">

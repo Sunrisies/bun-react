@@ -4,13 +4,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
+
 import JSZip from 'jszip'
-import { ArrowLeft, Download, Eye, Trash2, Upload, X } from "lucide-react"
+import { Download, Eye, Trash2, Upload, X } from "lucide-react"
+
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { downloadLocalFile } from "sunrise-utils"
-export const Route = createFileRoute("/watermark")({
+export const Route = createLazyFileRoute("/watermark")({
   component: Watermark,
 })
 
@@ -23,7 +25,6 @@ interface ImageItem {
 }
 
 function Watermark() {
-  const navigate = useNavigate()
   const [images, setImages] = useState<ImageItem[]>([])
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0)
   const [watermarkText, setWatermarkText] = useState<string>("原创保护")
@@ -441,7 +442,7 @@ function Watermark() {
     )
   }
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 p-4 md:p-6">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:p-6 p-4 md:p-6">
       <Card className="w-full h-full mx-auto shadow-lg p-0 dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="p-0 m-0 px-4 py-2 from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border-b dark:border-gray-700">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -590,7 +591,7 @@ function Watermark() {
 
                   {/* 操作按钮 */ }
                   <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <Button
                         onClick={ addWatermarkToCurrent }
                         className="bg-blue-600 hover:bg-blue-700"
@@ -605,7 +606,7 @@ function Watermark() {
                       </Button>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <Button
                         onClick={ downloadCurrent }
                         variant="outline"

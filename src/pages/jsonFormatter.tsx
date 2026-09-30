@@ -56,7 +56,7 @@ function JsonFormatter() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] flex justify-center p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] flex justify-center p-4 md:p-6 overflow-hidden">
       <Card className="w-full overflow-hidden">
         <CardHeader>
           <div className="flex justify-between items-center">
@@ -95,7 +95,7 @@ function JsonFormatter() {
             </div>
 
             {/* 左右布局的编辑区域 */ }
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* 左侧输入 */ }
               <div className="space-y-2">
                 <label className="text-sm font-medium">输入 JSON</label>

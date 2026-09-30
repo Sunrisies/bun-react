@@ -118,7 +118,7 @@ function RsaKeyGenerator() {
 	}
 
 	return (
-		<div className="h-[calc(100vh-4.2rem)] p-4">
+		<div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 lg:p-6">
 			<Card className="w-full h-full  mx-auto shadow-lg flex flex-col">
 				<CardHeader className="flex-shrink-0 pb-2 border-b">
 					<div className="flex justify-between items-center">
@@ -226,7 +226,7 @@ function RsaKeyGenerator() {
 						</div>
 
 						{/* 右侧：密钥显示 */ }
-						<div className="grid grid-cols-2 gap-3 min-h-0">
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-3 min-h-0">
 							{/* 公钥 */ }
 							<div className="flex flex-col min-h-0">
 								<div className="flex items-center justify-between mb-2">

@@ -92,7 +92,7 @@ function UrlParser() {
 				</div>
 
 				{parsed ? (
-					<div className="flex-1 min-h-0 grid grid-cols-2 gap-4">
+					<div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div className="flex flex-col gap-2 min-h-0 overflow-y-auto pr-1">
 							{parts.map((part) => {
 								const value = parsed[part.key as keyof typeof parsed] as string;

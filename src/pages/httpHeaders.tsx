@@ -407,7 +407,7 @@ function HttpHeaders() {
   const commonList = HTTP_HEADERS.filter((h) => COMMON_HEADERS.includes(h.name))
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:px-6 py-3">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:px-6 py-3">
       <div className="mx-auto">
         <div className="mb-2">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

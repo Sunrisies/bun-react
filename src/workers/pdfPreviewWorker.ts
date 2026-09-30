@@ -7,10 +7,6 @@ import * as pdfjsLib from "pdfjs-dist";
 //   import.meta.url,
 // ).toString();
 pdfjsLib.GlobalWorkerOptions.workerSrc = "";
-interface PreviewPage {
-  pageNumber: number;
-  thumbnail: string;
-}
 
 //   ctx: CanvasRenderingContext2D;
 //   canvas: HTMLCanvasElement;
@@ -25,14 +21,15 @@ self.onmessage = async (event: MessageEvent) => {
     const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
     const pageCount = pdf.numPages;
 
-    const pages: PreviewPage[] = [];
-
     for (let i = 0; i < pageCount; i++) {
       try {
         const page = await pdf.getPage(i + 1);
         const viewport = page.getViewport({ scale });
         const canvas = new OffscreenCanvas(viewport.width, viewport.height);
         const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          throw new Error("无法获取 2d 上下文");
+        }
         canvas.width = viewport.width;
         canvas.height = viewport.height;
 
@@ -42,8 +39,10 @@ self.onmessage = async (event: MessageEvent) => {
         );
 
         // 添加错误处理
+        // pdfjs-dist 类型仍按 DOM Canvas 描述，Worker 里实际是 OffscreenCanvas
         const renderTask = page.render({
-          canvasContext: ctx,
+          canvas: canvas as unknown as HTMLCanvasElement,
+          canvasContext: ctx as unknown as CanvasRenderingContext2D,
           viewport,
         });
 

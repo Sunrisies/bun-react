@@ -1,7 +1,7 @@
 import { FileToolShell } from "@/components/FileToolShell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import JSZip from 'jszip'
 import { FileText, FileUp, Loader2, Play, RotateCcw, Trash2 } from "lucide-react"
 import { PDFDocument } from 'pdf-lib'
@@ -10,13 +10,15 @@ import { useEffect, useRef, useState } from "react"
 import { useDropzone } from "react-dropzone"
 import { toast } from "sonner"
 
-// 设置 PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url
-).toString()
+// 配置 PDF.js worker（惰性，避免把 pdfjs 拖进路由 stub / 首屏）
+function ensurePdfWorker() {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+    'pdfjs-dist/build/pdf.worker.min.mjs',
+    import.meta.url
+  ).toString()
+}
 
-export const Route = createFileRoute("/pdfSplitter")({
+export const Route = createLazyFileRoute("/pdfSplitter")({
   component: PdfSplitterComponent,
 })
 
@@ -95,6 +97,7 @@ function PdfSplitterComponent() {
           setTotalPages(pageCount)
 
           // 加载 PDF.js 文档用于预览
+          ensurePdfWorker()
           const loadingTask = pdfjsLib.getDocument({ data: fileBuffer })
           const pdfJsDoc = await loadingTask.promise
 

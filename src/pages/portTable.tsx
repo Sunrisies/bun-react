@@ -98,7 +98,7 @@ function PortTable() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 w-full overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:p-6 w-full overflow-hidden">
       <Card className="w-full overflow-hidden">
         <CardHeader>
           <div className="flex justify-between items-center">

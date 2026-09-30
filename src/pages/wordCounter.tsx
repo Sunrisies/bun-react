@@ -52,7 +52,7 @@ function WordCounter() {
 			(text.match(/[。！？.!?]/g) || []).length || (text.trim() ? 1 : 0);
 		const punctuation = (
 			text.match(
-				/[，。！？、；：""''（）《》【】\s,\.!?;:"'()\[\]{}<>@#$%^&*+=\-\/\\|~`]/g,
+				/[，。！？、；：""''（）《》【】\s,.!?;:"'()[\]{}<>@#$%^&*+=\-/\\|~`]/g,
 			) || []
 		).length;
 

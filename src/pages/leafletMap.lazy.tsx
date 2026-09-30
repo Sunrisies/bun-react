@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createLazyFileRoute } from "@tanstack/react-router"
 import { useState, useRef, useEffect, ChangeEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,7 +12,7 @@ import { toast } from "sonner"
 import 'leaflet/dist/leaflet.css'
 import { addMap } from "@/utils/map"
 // import "leaflet.chinatmsproviders"
-export const Route = createFileRoute("/leafletMap")({
+export const Route = createLazyFileRoute("/leafletMap")({
     component: LeafletMapComponent,
 })
 
@@ -31,8 +31,8 @@ function LeafletMapComponent() {
     const [nameInput, setNameInput] = useState("")
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
 
-    const mapRef = useRef<any>(null)
-    const markersRef = useRef<any[]>([])
+    const mapRef = useRef<import("leaflet").Map | null>(null)
+    const markersRef = useRef<import("leaflet").Marker[]>([])
     const mapContainerRef = useRef<HTMLDivElement>(null)
 
     // 动态加载Leaflet并初始化地图
@@ -51,7 +51,7 @@ function LeafletMapComponent() {
                 }
 
                 // 动态加载Leaflet
-                let L: any = window.L
+                let L = window.L
                 if (!L) {
                     const leaflet = await import('leaflet')
                     L = leaflet
@@ -176,7 +176,9 @@ function LeafletMapComponent() {
 
     // 更新地图标记
     useEffect(() => {
-        if (!mapRef.current || status !== "ready" || !window.L) return
+        const map = mapRef.current
+        const L = window.L
+        if (!map || status !== "ready" || !L) return
 
         try {
             // 清除现有标记
@@ -189,8 +191,8 @@ function LeafletMapComponent() {
 
             // 添加新标记
             coordinates.forEach(coord => {
-                const marker = window.L.marker([coord.lat, coord.lng])
-                    .addTo(mapRef.current)
+                const marker = L.marker([coord.lat, coord.lng])
+                    .addTo(map)
                     .bindPopup(`
                         <div style="text-align: center; padding: 8px;">
                             <strong style="font-size: 14px;">${coord.name || '未命名'}</strong><br/>
@@ -204,8 +206,8 @@ function LeafletMapComponent() {
 
             // 如果有坐标，调整视图
             if (coordinates.length > 0 && markersRef.current.length > 0) {
-                const group = window.L.featureGroup(markersRef.current)
-                mapRef.current.fitBounds(group.getBounds().pad(0.1))
+                const group = L.featureGroup(markersRef.current)
+                map.fitBounds(group.getBounds().pad(0.1))
             }
         } catch (error) {
             console.error("更新标记失败:", error)
@@ -319,7 +321,7 @@ function LeafletMapComponent() {
     }
 
     return (
-        <div className="h-[calc(100vh-4.2rem)] flex flex-col md:p-6 overflow-hidden">
+        <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] flex flex-col md:p-6 overflow-hidden">
             <Card className="w-full h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
                 <CardHeader className="border-b dark:border-gray-700">
                     <div className="flex justify-between items-center">
@@ -524,6 +526,6 @@ function LeafletMapComponent() {
 // 扩展 window 接口以支持 Leaflet
 declare global {
     interface Window {
-        L: any
+        L?: typeof import("leaflet")
     }
 }

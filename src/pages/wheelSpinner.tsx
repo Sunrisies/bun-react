@@ -211,7 +211,7 @@ function WheelSpinner() {
 	};
 
 	return (
-		<div className="h-[calc(100vh-4.2rem)] p-4">
+		<div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 lg:p-6">
 			<Card className="w-full h-full mx-auto shadow-lg flex flex-col">
 				<CardHeader className="flex-shrink-0 pb-2 border-b">
 					<div className="flex justify-between items-center">

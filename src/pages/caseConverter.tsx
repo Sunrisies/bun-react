@@ -132,7 +132,7 @@ function CaseConverter() {
 			title="大小写转换"
 			description="支持 UPPERCASE、lowercase、camelCase、PascalCase、snake_case、kebab-case 等多种格式转换。"
 		>
-			<div className="h-full grid grid-cols-2 gap-4">
+			<div className="h-full grid grid-cols-1 md:grid-cols-2 gap-4">
 				<div className="flex flex-col gap-3 min-h-0">
 					<span className="text-sm font-medium text-gray-700 flex-shrink-0">
 						输入文本

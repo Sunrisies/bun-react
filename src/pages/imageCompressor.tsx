@@ -1,7 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
+
 import { useState, useCallback } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Upload, Download } from "lucide-react"
+import { Upload, Download } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -21,7 +23,6 @@ export const Route = createFileRoute("/imageCompressor")({
 })
 
 function ImageCompressor() {
-  const navigate = useNavigate()
   const [imageFile, setImageFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string>("")
   const [compressedUrl, setCompressedUrl] = useState<string>("")
@@ -149,7 +150,7 @@ function ImageCompressor() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-[90%] mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center">

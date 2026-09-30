@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Plug, PlugZap, Send, Trash2, Copy, Check, Info, MessageCircle, History, X } from "lucide-react"
-import { useNavigate } from "@tanstack/react-router"
+import { Plug, PlugZap, Send, Trash2, Copy, Check, Info, MessageCircle, History, X } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -24,7 +24,6 @@ interface Message {
 }
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const [isConnected, setIsConnected] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [messageInput, setMessageInput] = useState("")
@@ -268,7 +267,7 @@ function RouteComponent() {
         },
       ])
       setMessageInput("")
-    } catch (error: any) {
+    } catch {
       toast.error("消息发送失败")
       addSystemMessage("✗ 消息发送失败")
     }
@@ -302,7 +301,7 @@ function RouteComponent() {
       case !isConnected:
         return { color: "bg-red-500", text: "未连接", badge: "default" as const }
       case isConnected:
-        return { color: "bg-green-500 animate-pulse", text: "已连接", badge: "success" as const }
+        return { color: "bg-green-500 animate-pulse", text: "已连接", badge: "default" as const }
       default:
         return { color: "bg-gray-500", text: "未知", badge: "secondary" as const }
     }
@@ -311,7 +310,7 @@ function RouteComponent() {
   const status = getStatusDisplay()
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] flex justify-center p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] flex justify-center p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-9xl dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="border-b dark:border-gray-700">
           <div className="flex justify-between items-center">
@@ -320,7 +319,7 @@ function RouteComponent() {
                 <Plug className="h-5 w-5" />
                 WebSocket调试工具
               </CardTitle>
-              <Badge variant={ status.badge as any } className="flex items-center gap-1">
+              <Badge variant={ status.badge } className="flex items-center gap-1">
                 <div className={ `w-2 h-2 rounded-full ${status.color}` }></div>
                 { status.text }
               </Badge>
@@ -330,9 +329,9 @@ function RouteComponent() {
         </CardHeader>
 
         <CardContent className="p-0">
-          <div className="flex h-[calc(100vh-12rem)]">
+          <div className="flex min-h-[calc(100dvh-12rem)] flex-col lg:h-[calc(100vh-12rem)] lg:flex-row">
             {/* 左侧控制面板 */ }
-            <div className="w-1/2 p-6 border-r dark:border-gray-700 overflow-y-auto">
+            <div className="w-full overflow-y-auto border-b p-4 dark:border-gray-700 sm:p-6 lg:w-1/2 lg:border-b-0 lg:border-r">
               <div className="space-y-6">
                 {/* 连接配置区 */ }
                 <div className="space-y-3">
@@ -513,7 +512,7 @@ function RouteComponent() {
                 </div>
 
                 {/* 心跳配置 */ }
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label>心跳消息</Label>
                     <Input
@@ -538,7 +537,7 @@ function RouteComponent() {
             </div>
 
             {/* 右侧消息记录区 */ }
-            <div className="w-1/2 p-6 overflow-y-auto">
+            <div className="w-full overflow-y-auto p-4 sm:p-6 lg:w-1/2">
               <div className="space-y-4 h-full">
                 <div className="flex justify-between items-center">
                   <Label className="flex items-center gap-2">
@@ -559,7 +558,7 @@ function RouteComponent() {
                 </div>
 
                 <div className="border rounded-lg overflow-hidden flex-1">
-                  <div className="h-[calc(100vh-18rem)] overflow-y-auto bg-gray-50 dark:bg-gray-900 p-2 space-y-1">
+                  <div className="min-h-[calc(100dvh-18rem)] lg:h-[calc(100vh-18rem)] overflow-y-auto bg-gray-50 dark:bg-gray-900 p-2 space-y-1">
                     { messages.length === 0 ? (
                       <div className="flex flex-col items-center justify-center h-full text-gray-400 space-y-2">
                         <div className="text-4xl">📭</div>

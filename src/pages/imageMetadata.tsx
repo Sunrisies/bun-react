@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft } from "lucide-react"
-import { useNavigate } from "@tanstack/react-router"
+
 import { toast } from "sonner"
 // import * as EXIF from "exif-js";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -29,7 +28,6 @@ interface Metadata {
 }
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [previewUrl, setPreviewUrl] = useState<string>("")
   const [metadata, setMetadata] = useState<Metadata | null>(null)
@@ -95,7 +93,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-6xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center">

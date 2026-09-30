@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Copy, RotateCw } from "lucide-react"
-import { useNavigate } from "@tanstack/react-router"
+import { Copy, RotateCw } from "lucide-react"
+
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -23,7 +23,6 @@ type EncodingType = "utf8" | "unicode"
 type FormatType = "compact" | "spaced"
 
 function RouteComponent() {
-  const navigate = useNavigate()
   const [input, setInput] = useState("")
   const [output, setOutput] = useState("")
   const [encoding, setEncoding] = useState<EncodingType>("utf8")
@@ -121,7 +120,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.2rem)] p-4 md:p-6 overflow-hidden">
+    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
       <Card className="w-full max-w-3xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
           <div className="flex justify-between items-center">

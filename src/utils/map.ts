@@ -1,14 +1,21 @@
-export function addMap(L: any) {
+type TileCoords = { x: number; y: number; z: number };
+type TileUrlData = Record<string, string | number>;
+
+// leaflet 插件扩展对象，运行时挂在 L 上
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type LeafletWithPlugins = any;
+
+export function addMap(L: LeafletWithPlugins) {
   if (L.Proj) {
     L.CRS.Baidu = new L.Proj.CRS(
       "EPSG:900913",
       "+proj=merc +a=6378206 +b=6356584.314245179 +lat_ts=0.0 +lon_0=0.0 +x_0=0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext  +no_defs",
       {
         resolutions: (function () {
-          var level = 19;
-          var res = [];
+          const level = 19;
+          const res: number[] = [];
           res[0] = Math.pow(2, 18);
-          for (var i = 1; i < level; i++) {
+          for (let i = 1; i < level; i++) {
             res[i] = Math.pow(2, 18 - i);
           }
           return res;
@@ -20,19 +27,19 @@ export function addMap(L: any) {
   }
 
   L.TileLayer.ChinaProvider = L.TileLayer.extend({
-    initialize: function (type, options) {
+    initialize: function (type: string, options: Record<string, unknown>) {
       // (type, Object)
-      var providers = L.TileLayer.ChinaProvider.providers;
+      const providers = L.TileLayer.ChinaProvider.providers;
 
       options = options || {};
 
-      var parts = type.split(".");
+      const parts = type.split(".");
 
-      var providerName = parts[0];
-      var mapName = parts[1];
-      var mapType = parts[2];
+      const providerName = parts[0];
+      const mapName = parts[1];
+      const mapType = parts[2];
 
-      var url = providers[providerName][mapName][mapType];
+      const url = providers[providerName][mapName][mapType];
       options.subdomains = providers[providerName].Subdomains;
       options.key = options.key || providers[providerName].key;
 
@@ -43,23 +50,23 @@ export function addMap(L: any) {
       L.TileLayer.prototype.initialize.call(this, url, options);
     },
 
-    getTileUrl: function (coords) {
-      var data = {
+    getTileUrl: function (coords: TileCoords) {
+      const data: TileUrlData = {
         s: this._getSubdomain(coords),
         x: coords.x,
         y: coords.y,
         z: this._getZoomForUrl(),
       };
       if (this._map && !this._map.options.crs.infinite) {
-        var invertedY = this._globalTileRange.max.y - coords.y;
+        const invertedY = this._globalTileRange.max.y - coords.y;
         if (this.options.tms) {
           data["y"] = invertedY;
         }
         data["-y"] = invertedY;
       }
 
-      data.sx = data.x >> 4;
-      data.sy = ((1 << data.z) - data.y) >> 4;
+      data.sx = Number(data.x) >> 4;
+      data.sy = ((1 << Number(data.z)) - Number(data.y)) >> 4;
 
       return L.Util.template(this._url, L.Util.extend(data, this.options));
     },
@@ -158,7 +165,7 @@ export function addMap(L: any) {
     },
   };
 
-  L.tileLayer.chinaProvider = function (type, options) {
+  L.tileLayer.chinaProvider = function (type: string, options: Record<string, unknown>) {
     return new L.TileLayer.ChinaProvider(type, options);
   };
   return L;

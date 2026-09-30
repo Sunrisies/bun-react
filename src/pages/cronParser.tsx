@@ -2,13 +2,6 @@ import { ToolPage } from "@/components/tool-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
 import { useCopy } from "@/hooks";
 import { createFileRoute } from "@tanstack/react-router";
 import { Copy, RefreshCw } from "lucide-react";
@@ -229,7 +222,7 @@ function CronParser() {
 				</Button>
 			}
 		>
-			<div className="h-full grid grid-cols-2 gap-4">
+			<div className="h-full grid grid-cols-1 md:grid-cols-2 gap-4">
 				{/* 左侧：解析 */}
 				<div className="flex flex-col gap-4 min-h-0 overflow-y-auto">
 					<div className="space-y-2">

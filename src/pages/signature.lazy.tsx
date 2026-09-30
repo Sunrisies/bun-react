@@ -2,7 +2,8 @@ import { BackButton } from '@/components/BackButton'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { createLazyFileRoute, useNavigate } from '@tanstack/react-router'
+import { createLazyFileRoute } from '@tanstack/react-router'
+
 import { useRef, useState } from 'react'
 
 export const Route = createLazyFileRoute('/signature')({
@@ -69,7 +70,6 @@ function RouteComponent() {
             ])
         }
     }
-    const navigate = useNavigate()
 
     const handleExport = () => {
         if (!svgRef.current) return
@@ -97,7 +97,7 @@ function RouteComponent() {
 
     return (
         <Card className="max-w-2xl mx-auto my-8">
-            <CardHeader className="text-2xl font-bold flex flex-row justify-between">
+            <CardHeader className="text-xl sm:text-2xl font-bold flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <span>签名生成器</span>
                 <BackButton />
             </CardHeader>

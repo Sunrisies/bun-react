@@ -105,7 +105,7 @@ document.getElementById('container').innerHTML = \`${cleanHtml}\`;`
   }
 
   return (
-    <div className="flex h-[calc(100vh-64px)]">
+    <div className="flex min-h-[calc(100dvh-4.2rem)] p-2 sm:p-4 lg:h-[calc(100vh-4.2rem)] lg:p-6">
       <Card className="w-full max-w-[90%] m-auto flex flex-col h-[90%] dark:bg-gray-800 dark:border-gray-700">
         <CardHeader className="border-b dark:border-gray-700">
           <div className="flex justify-between items-center">
@@ -159,7 +159,7 @@ document.getElementById('container').innerHTML = \`${cleanHtml}\`;`
             </div>
 
             {/* 左右布局的编辑区域 */ }
-            <div className="flex-1 min-h-0 grid grid-cols-2 gap-6 overflow-hidden">
+            <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-6 overflow-hidden">
               <div className="space-y-2 overflow-hidden flex flex-col">
                 <label className="text-sm font-medium flex-shrink-0">输入 HTML</label>
                 <Textarea

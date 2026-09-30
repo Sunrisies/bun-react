@@ -177,7 +177,7 @@ function JwtGenerator() {
 	};
 
 	return (
-		<div className="h-[calc(100vh-4.2rem)] p-4">
+		<div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 lg:p-6">
 			<Card className="w-full h-full max-w-5xl mx-auto shadow-lg flex flex-col">
 				<CardHeader className="flex-shrink-0 pb-2 border-b">
 					<div className="flex justify-between items-center">
@@ -214,7 +214,7 @@ function JwtGenerator() {
 					</div>
 				</CardHeader>
 				<CardContent className="flex-1 min-h-0 p-4">
-					<div className="h-full grid grid-cols-2 gap-4">
+					<div className="h-full grid grid-cols-1 md:grid-cols-2 gap-4">
 						{/* 左侧：配置 */}
 						<div className="flex flex-col gap-4 min-h-0 overflow-y-auto">
 							{/* 算法选择 */}
