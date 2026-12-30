@@ -289,12 +289,7 @@ function md5(input: string): string {
     d = addUnsigned(d, DD)
   }
 
-  return (
-    wordToHex(a) +
-    wordToHex(b) +
-    wordToHex(c) +
-    wordToHex(d)
-  ).toLowerCase()
+  return (wordToHex(a) + wordToHex(b) + wordToHex(c) + wordToHex(d)).toLowerCase()
 }
 
 // 将十六进制字符串转换为 Uint8Array
@@ -356,9 +351,7 @@ async function calculateFileHash(
         } else {
           const hashBuffer = await crypto.subtle.digest(algorithm, uint8Array)
           const hashArray = Array.from(new Uint8Array(hashBuffer))
-          const hex = hashArray
-            .map((b) => b.toString(16).padStart(2, "0"))
-            .join("")
+          const hex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("")
           const base64 = bytesToBase64(new Uint8Array(hashBuffer))
           resolve({ hex, base64 })
         }
@@ -400,13 +393,7 @@ function HashCalculator() {
         return
       }
 
-      const algorithms: HashAlgorithm[] = [
-        "MD5",
-        "SHA-1",
-        "SHA-256",
-        "SHA-384",
-        "SHA-512",
-      ]
+      const algorithms: HashAlgorithm[] = ["MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512"]
       const newResults: HashResult[] = []
 
       if (activeTab === "text") {
@@ -481,171 +468,113 @@ function HashCalculator() {
   }
 
   return (
-    <div className="min-min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-4 md:p-6">
-      <Card className="w-full max-w-4xl mx-auto px-3 py-2 shadow-lg">
+    <div className="min-min-h-[calc(100dvh-4.2rem)] p-4 md:p-6 lg:h-[calc(100vh-4.2rem)]">
+      <Card className="mx-auto w-full max-w-4xl px-3 py-2 shadow-lg">
         <CardHeader className="flex-shrink-0">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <CardTitle className="text-2xl font-bold text-gray-800 flex items-center gap-3">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <CardTitle className="flex items-center gap-3 text-2xl font-bold text-gray-800">
               Hash 计算器
               <Dialog>
                 <DialogTrigger asChild>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-8 gap-1 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                    className="h-8 gap-1 text-blue-600 hover:bg-blue-50 hover:text-blue-700"
                   >
                     <BookOpen className="h-4 w-4" />
                     <span className="text-xs">算法说明</span>
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle>Hash 算法对比与使用场景</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-6 pt-4">
-                    {/* 算法对比表 */ }
+                    {/* 算法对比表 */}
                     <div>
-                      <h3 className="font-semibold mb-3 text-gray-800">
-                        算法对比
-                      </h3>
+                      <h3 className="mb-3 font-semibold text-gray-800">算法对比</h3>
                       <div className="overflow-x-auto">
-                        <table className="w-full text-sm border-collapse border border-gray-200">
+                        <table className="w-full border-collapse border border-gray-200 text-sm">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="border border-gray-200 p-2 text-left">
-                                算法
-                              </th>
-                              <th className="border border-gray-200 p-2 text-left">
-                                输出长度
-                              </th>
-                              <th className="border border-gray-200 p-2 text-left">
-                                安全性
-                              </th>
-                              <th className="border border-gray-200 p-2 text-left">
-                                速度
-                              </th>
+                              <th className="border border-gray-200 p-2 text-left">算法</th>
+                              <th className="border border-gray-200 p-2 text-left">输出长度</th>
+                              <th className="border border-gray-200 p-2 text-left">安全性</th>
+                              <th className="border border-gray-200 p-2 text-left">速度</th>
                             </tr>
                           </thead>
                           <tbody>
                             <tr>
-                              <td className="border border-gray-200 p-2 font-mono">
-                                MD5
-                              </td>
+                              <td className="border border-gray-200 p-2 font-mono">MD5</td>
+                              <td className="border border-gray-200 p-2">128位 (32字符)</td>
                               <td className="border border-gray-200 p-2">
-                                128位 (32字符)
+                                <span className="font-medium text-red-600">已不安全</span>
                               </td>
-                              <td className="border border-gray-200 p-2">
-                                <span className="text-red-600 font-medium">
-                                  已不安全
-                                </span>
-                              </td>
-                              <td className="border border-gray-200 p-2">
-                                极快
-                              </td>
+                              <td className="border border-gray-200 p-2">极快</td>
                             </tr>
                             <tr className="bg-gray-50">
-                              <td className="border border-gray-200 p-2 font-mono">
-                                SHA-1
-                              </td>
+                              <td className="border border-gray-200 p-2 font-mono">SHA-1</td>
+                              <td className="border border-gray-200 p-2">160位 (40字符)</td>
                               <td className="border border-gray-200 p-2">
-                                160位 (40字符)
-                              </td>
-                              <td className="border border-gray-200 p-2">
-                                <span className="text-orange-600 font-medium">
-                                  不推荐
-                                </span>
+                                <span className="font-medium text-orange-600">不推荐</span>
                               </td>
                               <td className="border border-gray-200 p-2">快</td>
                             </tr>
                             <tr>
-                              <td className="border border-gray-200 p-2 font-mono">
-                                SHA-256
-                              </td>
+                              <td className="border border-gray-200 p-2 font-mono">SHA-256</td>
+                              <td className="border border-gray-200 p-2">256位 (64字符)</td>
                               <td className="border border-gray-200 p-2">
-                                256位 (64字符)
+                                <span className="font-medium text-green-600">安全</span>
                               </td>
-                              <td className="border border-gray-200 p-2">
-                                <span className="text-green-600 font-medium">
-                                  安全
-                                </span>
-                              </td>
-                              <td className="border border-gray-200 p-2">
-                                较快
-                              </td>
+                              <td className="border border-gray-200 p-2">较快</td>
                             </tr>
                             <tr className="bg-gray-50">
-                              <td className="border border-gray-200 p-2 font-mono">
-                                SHA-384
-                              </td>
+                              <td className="border border-gray-200 p-2 font-mono">SHA-384</td>
+                              <td className="border border-gray-200 p-2">384位 (96字符)</td>
                               <td className="border border-gray-200 p-2">
-                                384位 (96字符)
+                                <span className="font-medium text-green-600">安全</span>
                               </td>
-                              <td className="border border-gray-200 p-2">
-                                <span className="text-green-600 font-medium">
-                                  安全
-                                </span>
-                              </td>
-                              <td className="border border-gray-200 p-2">
-                                中等
-                              </td>
+                              <td className="border border-gray-200 p-2">中等</td>
                             </tr>
                             <tr>
-                              <td className="border border-gray-200 p-2 font-mono">
-                                SHA-512
-                              </td>
+                              <td className="border border-gray-200 p-2 font-mono">SHA-512</td>
+                              <td className="border border-gray-200 p-2">512位 (128字符)</td>
                               <td className="border border-gray-200 p-2">
-                                512位 (128字符)
+                                <span className="font-medium text-green-600">安全</span>
                               </td>
-                              <td className="border border-gray-200 p-2">
-                                <span className="text-green-600 font-medium">
-                                  安全
-                                </span>
-                              </td>
-                              <td className="border border-gray-200 p-2">
-                                中等
-                              </td>
+                              <td className="border border-gray-200 p-2">中等</td>
                             </tr>
                           </tbody>
                         </table>
                       </div>
                     </div>
 
-                    {/* 使用场景 */ }
+                    {/* 使用场景 */}
                     <div>
-                      <h3 className="font-semibold mb-3 text-gray-800">
-                        使用场景
-                      </h3>
+                      <h3 className="mb-3 font-semibold text-gray-800">使用场景</h3>
                       <div className="space-y-3 text-sm">
-                        <div className="p-3 bg-gray-50 rounded-lg">
-                          <div className="font-medium text-gray-800 mb-1">
-                            MD5
-                          </div>
-                          <ul className="list-disc list-inside text-gray-600 space-y-1">
+                        <div className="rounded-lg bg-gray-50 p-3">
+                          <div className="mb-1 font-medium text-gray-800">MD5</div>
+                          <ul className="list-inside list-disc space-y-1 text-gray-600">
                             <li>文件完整性校验（非安全场景）</li>
                             <li>生成简单的唯一标识符</li>
                             <li>缓存键值生成</li>
-                            <li className="text-red-600">
-                              ⚠️ 不要用于密码存储或数字签名
-                            </li>
+                            <li className="text-red-600">⚠️ 不要用于密码存储或数字签名</li>
                           </ul>
                         </div>
-                        <div className="p-3 bg-gray-50 rounded-lg">
-                          <div className="font-medium text-gray-800 mb-1">
-                            SHA-1
-                          </div>
-                          <ul className="list-disc list-inside text-gray-600 space-y-1">
+                        <div className="rounded-lg bg-gray-50 p-3">
+                          <div className="mb-1 font-medium text-gray-800">SHA-1</div>
+                          <ul className="list-inside list-disc space-y-1 text-gray-600">
                             <li>Git 版本控制的提交哈希</li>
                             <li>旧系统的兼容性需求</li>
-                            <li className="text-orange-600">
-                              ⚠️ 不推荐用于新项目
-                            </li>
+                            <li className="text-orange-600">⚠️ 不推荐用于新项目</li>
                           </ul>
                         </div>
-                        <div className="p-3 bg-gray-50 rounded-lg">
-                          <div className="font-medium text-gray-800 mb-1">
+                        <div className="rounded-lg bg-gray-50 p-3">
+                          <div className="mb-1 font-medium text-gray-800">
                             SHA-256 / SHA-384 / SHA-512
                           </div>
-                          <ul className="list-disc list-inside text-gray-600 space-y-1">
+                          <ul className="list-inside list-disc space-y-1 text-gray-600">
                             <li>数字签名和证书</li>
                             <li>区块链和加密货币</li>
                             <li>安全的密码存储（需加盐）</li>
@@ -656,39 +585,26 @@ function HashCalculator() {
                       </div>
                     </div>
 
-                    {/* Hex 与 Base64 说明 */ }
+                    {/* Hex 与 Base64 说明 */}
                     <div>
-                      <h3 className="font-semibold mb-3 text-gray-800">
-                        Hex 与 Base64 格式
-                      </h3>
-                      <div className="p-3 bg-gray-50 rounded-lg text-sm space-y-2">
+                      <h3 className="mb-3 font-semibold text-gray-800">Hex 与 Base64 格式</h3>
+                      <div className="space-y-2 rounded-lg bg-gray-50 p-3 text-sm">
                         <p className="text-gray-600">
-                          <span className="font-medium text-gray-800">
-                            Hex (十六进制):
-                          </span>{ " " }
-                          使用 0-9 和 a-f 表示，每字节需要2个字符
+                          <span className="font-medium text-gray-800">Hex (十六进制):</span> 使用
+                          0-9 和 a-f 表示，每字节需要2个字符
                         </p>
                         <p className="text-gray-600">
-                          <span className="font-medium text-gray-800">
-                            Base64:
-                          </span>{ " " }
-                          使用 A-Z, a-z, 0-9, +, / 表示，比 Hex 更紧凑
+                          <span className="font-medium text-gray-800">Base64:</span> 使用 A-Z, a-z,
+                          0-9, +, / 表示，比 Hex 更紧凑
                         </p>
-                        <div className="mt-2 p-2 bg-white rounded border text-xs font-mono">
-                          <div className="text-gray-500 mb-1">
-                            示例 ("Hello" 的 MD5):
+                        <div className="mt-2 rounded border bg-white p-2 font-mono text-xs">
+                          <div className="mb-1 text-gray-500">示例 ("Hello" 的 MD5):</div>
+                          <div>
+                            Hex:{" "}
+                            <span className="text-blue-600">8b1a9953c4611296a827abf8c47804d7</span>
                           </div>
                           <div>
-                            Hex:{ " " }
-                            <span className="text-blue-600">
-                              8b1a9953c4611296a827abf8c47804d7
-                            </span>
-                          </div>
-                          <div>
-                            Base64:{ " " }
-                            <span className="text-green-600">
-                              ixqVU8RhEaCoJ6v0x3gE1w==
-                            </span>
+                            Base64: <span className="text-green-600">ixqVU8RhEaCoJ6v0x3gE1w==</span>
                           </div>
                         </div>
                       </div>
@@ -699,23 +615,20 @@ function HashCalculator() {
             </CardTitle>
 
             <Button
-              onClick={ () => navigate({ to: "/" }) }
+              onClick={() => navigate({ to: "/" })}
               variant="ghost"
               className="dark:hover:bg-gray-700"
             >
-              <ArrowLeft className="h-4 w-4 mr-2" />
+              <ArrowLeft className="mr-2 h-4 w-4" />
               返回首页
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
-            {/* 输入类型选择 */ }
-            <Tabs
-              value={ activeTab }
-              onValueChange={ (v) => setActiveTab(v as "text" | "file") }
-            >
-              <TabsList className="grid w-full grid-cols-2 max-w-md">
+            {/* 输入类型选择 */}
+            <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "text" | "file")}>
+              <TabsList className="grid w-full max-w-md grid-cols-2">
                 <TabsTrigger value="text" className="flex items-center gap-2">
                   <Type className="h-4 w-4" />
                   文本输入
@@ -728,24 +641,20 @@ function HashCalculator() {
 
               <TabsContent value="text" className="mt-4">
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center">
+                  <div className="flex items-center justify-between">
                     <Label>输入文本</Label>
-                    <Button
-                      onClick={ loadSampleData }
-                      variant="outline"
-                      size="sm"
-                    >
+                    <Button onClick={loadSampleData} variant="outline" size="sm">
                       加载示例
                     </Button>
                   </div>
                   <Textarea
                     placeholder="请输入要计算 Hash 的文本..."
-                    value={ inputText }
-                    onChange={ (e) => {
+                    value={inputText}
+                    onChange={(e) => {
                       setInputText(e.target.value)
                       setError(null)
-                    } }
-                    className="h-24 font-mono resize-none"
+                    }}
+                    className="h-24 resize-none font-mono"
                   />
                 </div>
               </TabsContent>
@@ -754,30 +663,22 @@ function HashCalculator() {
                 <div className="space-y-2">
                   <Label>选择文件</Label>
                   <div className="flex items-center gap-4">
-                    <Input
-                      type="file"
-                      onChange={ handleFileChange }
-                      className="flex-1"
-                    />
-                    { selectedFile && (
-                      <span className="text-sm text-gray-500 whitespace-nowrap">
-                        { selectedFile.name } (
-                        { (selectedFile.size / 1024).toFixed(2) } KB)
+                    <Input type="file" onChange={handleFileChange} className="flex-1" />
+                    {selectedFile && (
+                      <span className="text-sm whitespace-nowrap text-gray-500">
+                        {selectedFile.name} ({(selectedFile.size / 1024).toFixed(2)} KB)
                       </span>
-                    ) }
+                    )}
                   </div>
                 </div>
               </TabsContent>
             </Tabs>
 
-            {/* 算法选择与操作 */ }
+            {/* 算法选择与操作 */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <Label>算法</Label>
-                <Select
-                  value={ algorithm }
-                  onValueChange={ (v) => setAlgorithm(v as HashAlgorithm) }
-                >
+                <Select value={algorithm} onValueChange={(v) => setAlgorithm(v as HashAlgorithm)}>
                   <SelectTrigger className="w-28">
                     <SelectValue />
                   </SelectTrigger>
@@ -791,76 +692,65 @@ function HashCalculator() {
                 </Select>
               </div>
 
-              <Button
-                onClick={ calculateSingleAlgorithm }
-                disabled={ isCalculating }
-                size="sm"
-              >
-                计算 { algorithm }
+              <Button onClick={calculateSingleAlgorithm} disabled={isCalculating} size="sm">
+                计算 {algorithm}
               </Button>
               <Button
-                onClick={ calculateAllAlgorithms }
+                onClick={calculateAllAlgorithms}
                 variant="outline"
-                disabled={ isCalculating }
+                disabled={isCalculating}
                 size="sm"
               >
                 计算所有算法
               </Button>
             </div>
 
-            {/* 错误提示 */ }
-            { error && (
-              <div className="p-3 bg-red-50 rounded-lg">
-                <p className="text-sm text-red-600">{ error }</p>
+            {/* 错误提示 */}
+            {error && (
+              <div className="rounded-lg bg-red-50 p-3">
+                <p className="text-sm text-red-600">{error}</p>
               </div>
-            ) }
+            )}
 
-            {/* 结果显示 */ }
-            { results.length > 0 && (
+            {/* 结果显示 */}
+            {results.length > 0 && (
               <div className="space-y-4">
                 <Label className="text-base font-semibold">计算结果</Label>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm border-collapse">
+                  <table className="w-full border-collapse text-sm">
                     <thead>
                       <tr className="border-b bg-gray-50">
-                        <th className="text-left p-2 font-semibold">算法</th>
-                        <th className="text-left p-2 font-semibold">
-                          Hex (十六进制)
-                        </th>
-                        <th className="text-left p-2 font-semibold">Base64</th>
-                        <th className="text-center p-2 font-semibold w-20">
-                          操作
-                        </th>
+                        <th className="p-2 text-left font-semibold">算法</th>
+                        <th className="p-2 text-left font-semibold">Hex (十六进制)</th>
+                        <th className="p-2 text-left font-semibold">Base64</th>
+                        <th className="w-20 p-2 text-center font-semibold">操作</th>
                       </tr>
                     </thead>
                     <tbody>
-                      { results.map((result) => (
-                        <tr
-                          key={ result.algorithm }
-                          className="border-b hover:bg-gray-50"
-                        >
+                      {results.map((result) => (
+                        <tr key={result.algorithm} className="border-b hover:bg-gray-50">
                           <td className="p-2">
-                            <span className="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-1 rounded">
-                              { result.algorithm }
+                            <span className="rounded bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-600">
+                              {result.algorithm}
                             </span>
                           </td>
                           <td className="p-2">
-                            <code className="text-xs font-mono break-all text-gray-700">
-                              { result.hex }
+                            <code className="font-mono text-xs break-all text-gray-700">
+                              {result.hex}
                             </code>
                           </td>
                           <td className="p-2">
-                            <code className="text-xs font-mono break-all text-gray-700">
-                              { result.base64 }
+                            <code className="font-mono text-xs break-all text-gray-700">
+                              {result.base64}
                             </code>
                           </td>
                           <td className="p-2 text-center">
-                            <div className="flex gap-1 justify-center">
+                            <div className="flex justify-center gap-1">
                               <Button
                                 size="sm"
                                 variant="ghost"
                                 className="h-7 w-7 p-0"
-                                onClick={ () => copyToClipboard(result.hex) }
+                                onClick={() => copyToClipboard(result.hex)}
                                 title="复制 Hex"
                               >
                                 <Copy className="h-3 w-3" />
@@ -869,7 +759,7 @@ function HashCalculator() {
                                 size="sm"
                                 variant="ghost"
                                 className="h-7 w-7 p-0"
-                                onClick={ () => copyToClipboard(result.base64) }
+                                onClick={() => copyToClipboard(result.base64)}
                                 title="复制 Base64"
                               >
                                 <span className="text-xs font-bold">64</span>
@@ -877,12 +767,12 @@ function HashCalculator() {
                             </div>
                           </td>
                         </tr>
-                      )) }
+                      ))}
                     </tbody>
                   </table>
                 </div>
               </div>
-            ) }
+            )}
           </div>
         </CardContent>
       </Card>

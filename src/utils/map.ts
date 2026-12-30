@@ -1,9 +1,9 @@
-type TileCoords = { x: number; y: number; z: number };
-type TileUrlData = Record<string, string | number>;
+type TileCoords = { x: number; y: number; z: number }
+type TileUrlData = Record<string, string | number>
 
 // leaflet 插件扩展对象，运行时挂在 L 上
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type LeafletWithPlugins = any;
+type LeafletWithPlugins = any
 
 export function addMap(L: LeafletWithPlugins) {
   if (L.Proj) {
@@ -12,42 +12,42 @@ export function addMap(L: LeafletWithPlugins) {
       "+proj=merc +a=6378206 +b=6356584.314245179 +lat_ts=0.0 +lon_0=0.0 +x_0=0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext  +no_defs",
       {
         resolutions: (function () {
-          const level = 19;
-          const res: number[] = [];
-          res[0] = Math.pow(2, 18);
+          const level = 19
+          const res: number[] = []
+          res[0] = Math.pow(2, 18)
           for (let i = 1; i < level; i++) {
-            res[i] = Math.pow(2, 18 - i);
+            res[i] = Math.pow(2, 18 - i)
           }
-          return res;
+          return res
         })(),
         origin: [0, 0],
         bounds: L.bounds([20037508.342789244, 0], [0, 20037508.342789244]),
-      }
-    );
+      },
+    )
   }
 
   L.TileLayer.ChinaProvider = L.TileLayer.extend({
     initialize: function (type: string, options: Record<string, unknown>) {
       // (type, Object)
-      const providers = L.TileLayer.ChinaProvider.providers;
+      const providers = L.TileLayer.ChinaProvider.providers
 
-      options = options || {};
+      options = options || {}
 
-      const parts = type.split(".");
+      const parts = type.split(".")
 
-      const providerName = parts[0];
-      const mapName = parts[1];
-      const mapType = parts[2];
+      const providerName = parts[0]
+      const mapName = parts[1]
+      const mapType = parts[2]
 
-      const url = providers[providerName][mapName][mapType];
-      options.subdomains = providers[providerName].Subdomains;
-      options.key = options.key || providers[providerName].key;
+      const url = providers[providerName][mapName][mapType]
+      options.subdomains = providers[providerName].Subdomains
+      options.key = options.key || providers[providerName].key
 
       if ("tms" in providers[providerName]) {
-        options.tms = providers[providerName]["tms"];
+        options.tms = providers[providerName]["tms"]
       }
 
-      L.TileLayer.prototype.initialize.call(this, url, options);
+      L.TileLayer.prototype.initialize.call(this, url, options)
     },
 
     getTileUrl: function (coords: TileCoords) {
@@ -56,38 +56,35 @@ export function addMap(L: LeafletWithPlugins) {
         x: coords.x,
         y: coords.y,
         z: this._getZoomForUrl(),
-      };
+      }
       if (this._map && !this._map.options.crs.infinite) {
-        const invertedY = this._globalTileRange.max.y - coords.y;
+        const invertedY = this._globalTileRange.max.y - coords.y
         if (this.options.tms) {
-          data["y"] = invertedY;
+          data["y"] = invertedY
         }
-        data["-y"] = invertedY;
+        data["-y"] = invertedY
       }
 
-      data.sx = Number(data.x) >> 4;
-      data.sy = ((1 << Number(data.z)) - Number(data.y)) >> 4;
+      data.sx = Number(data.x) >> 4
+      data.sy = ((1 << Number(data.z)) - Number(data.y)) >> 4
 
-      return L.Util.template(this._url, L.Util.extend(data, this.options));
+      return L.Util.template(this._url, L.Util.extend(data, this.options))
     },
-  });
+  })
 
   L.TileLayer.ChinaProvider.providers = {
     TianDiTu: {
       Normal: {
         Map: "https://t{s}.tianditu.gov.cn/DataServer?T=vec_w&X={x}&Y={y}&L={z}&tk={key}",
-        Annotion:
-          "https://t{s}.tianditu.gov.cn/DataServer?T=cva_w&X={x}&Y={y}&L={z}&tk={key}",
+        Annotion: "https://t{s}.tianditu.gov.cn/DataServer?T=cva_w&X={x}&Y={y}&L={z}&tk={key}",
       },
       Satellite: {
         Map: "https://t{s}.tianditu.gov.cn/DataServer?T=img_w&X={x}&Y={y}&L={z}&tk={key}",
-        Annotion:
-          "https://t{s}.tianditu.gov.cn/DataServer?T=cia_w&X={x}&Y={y}&L={z}&tk={key}",
+        Annotion: "https://t{s}.tianditu.gov.cn/DataServer?T=cia_w&X={x}&Y={y}&L={z}&tk={key}",
       },
       Terrain: {
         Map: "https://t{s}.tianditu.gov.cn/DataServer?T=ter_w&X={x}&Y={y}&L={z}&tk={key}",
-        Annotion:
-          "https://t{s}.tianditu.gov.cn/DataServer?T=cta_w&X={x}&Y={y}&L={z}&tk={key}",
+        Annotion: "https://t{s}.tianditu.gov.cn/DataServer?T=cta_w&X={x}&Y={y}&L={z}&tk={key}",
       },
       Subdomains: ["0", "1", "2", "3", "4", "5", "6", "7"],
       key: "174705aebfe31b79b3587279e211cb9a",
@@ -99,8 +96,7 @@ export function addMap(L: LeafletWithPlugins) {
       },
       Satellite: {
         Map: "//webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
-        Annotion:
-          "//webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
+        Annotion: "//webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
       },
       Subdomains: ["1", "2", "3", "4"],
     },
@@ -144,8 +140,7 @@ export function addMap(L: LeafletWithPlugins) {
       },
       Satellite: {
         Map: "//shangetu{s}.map.bdimg.com/it/u=x={x};y={y};z={z};v=009;type=sate&fm=46",
-        Annotion:
-          "//online{s}.map.bdimg.com/tile/?qt=tile&x={x}&y={y}&z={z}&styles=sl&v=020",
+        Annotion: "//online{s}.map.bdimg.com/tile/?qt=tile&x={x}&y={y}&z={z}&styles=sl&v=020",
       },
       Subdomains: "0123456789",
       tms: true,
@@ -163,10 +158,10 @@ export function addMap(L: LeafletWithPlugins) {
       },
       Subdomains: "0123",
     },
-  };
+  }
 
   L.tileLayer.chinaProvider = function (type: string, options: Record<string, unknown>) {
-    return new L.TileLayer.ChinaProvider(type, options);
-  };
-  return L;
+    return new L.TileLayer.ChinaProvider(type, options)
+  }
+  return L
 }

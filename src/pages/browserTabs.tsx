@@ -40,7 +40,6 @@ function openDB(): Promise<IDBDatabase> {
 }
 
 function RouteComponent() {
-
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([])
   const [isLoading, setIsLoading] = useState(true)
   // 初始化加载数据
@@ -135,8 +134,7 @@ function RouteComponent() {
         }
       } catch (error) {
         toast.error("文件解析失败", {
-          description:
-            error instanceof Error ? error.message : "无效的书签文件格式",
+          description: error instanceof Error ? error.message : "无效的书签文件格式",
         })
       }
     }
@@ -148,13 +146,13 @@ function RouteComponent() {
   }
   return (
     <div className="p-10">
-      <div className="flex gap-4 mb-6 items-start">
+      <div className="mb-6 flex items-start gap-4">
         <div className="flex-1"></div>
         <input
           type="file"
           id="bookmarkFile"
           accept=".html"
-          onChange={ handleFileUpload }
+          onChange={handleFileUpload}
           className="hidden"
         />
         <div className="flex flex-col">
@@ -163,65 +161,55 @@ function RouteComponent() {
               导入书签文件
             </label>
           </Button>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-muted-foreground text-sm">
             支持Chrome/Firefox导出的书签HTML文件
           </span>
         </div>
-        <Button onClick={ () => saveBookmarks(bookmarks) }>同步</Button>
+        <Button onClick={() => saveBookmarks(bookmarks)}>同步</Button>
         <BackButton />
       </div>
-      <div className="w-full ">
-        { bookmarks.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            { bookmarks.map((bookmark, index) => (
+      <div className="w-full">
+        {bookmarks.length > 0 && (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {bookmarks.map((bookmark, index) => (
               <div
-                key={ index }
-                className="bg-card rounded-lg border shadow-sm hover:shadow-md transition-shadow p-4"
+                key={index}
+                className="bg-card rounded-lg border p-4 shadow-sm transition-shadow hover:shadow-md"
               >
                 <div className="flex items-start gap-3">
-                  { bookmark.icon && (
-                    <img
-                      src={ bookmark.icon }
-                      alt="favicon"
-                      className="w-6 h-6 mt-1 rounded"
-                    />
-                  ) }
+                  {bookmark.icon && (
+                    <img src={bookmark.icon} alt="favicon" className="mt-1 h-6 w-6 rounded" />
+                  )}
                   <div className="flex-1">
-                    <h3 className="font-medium line-clamp-2">
-                      { bookmark.text }
-                    </h3>
+                    <h3 className="line-clamp-2 font-medium">{bookmark.text}</h3>
                     <a
-                      href={ bookmark.href }
+                      href={bookmark.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary line-clamp-1"
-                      title={ bookmark.href }
+                      className="text-muted-foreground hover:text-primary line-clamp-1 text-sm"
+                      title={bookmark.href}
                     >
-                      { new URL(bookmark.href).hostname }
+                      {new URL(bookmark.href).hostname}
                     </a>
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 border-t flex justify-between text-sm">
+                <div className="mt-3 flex justify-between border-t pt-2 text-sm">
                   <div className="text-muted-foreground">
-                    <span className="mr-2">层级{ bookmark.level + 1 }</span>
+                    <span className="mr-2">层级{bookmark.level + 1}</span>
                     <span>·</span>
                     <time
                       className="ml-2"
-                      title={ new Date(
-                        parseInt(bookmark.add_date) * 1000
-                      ).toLocaleString() }
+                      title={new Date(parseInt(bookmark.add_date) * 1000).toLocaleString()}
                     >
-                      { new Date(
-                        parseInt(bookmark.add_date) * 1000
-                      ).toLocaleDateString() }
+                      {new Date(parseInt(bookmark.add_date) * 1000).toLocaleDateString()}
                     </time>
                   </div>
                 </div>
               </div>
-            )) }
+            ))}
           </div>
-        ) }
+        )}
       </div>
     </div>
   )

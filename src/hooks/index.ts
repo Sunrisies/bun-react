@@ -1,1 +1,1 @@
-export { useCopy, usePageNav, useSample, useClear } from "./useToolPage";
+export { useCopy, usePageNav, useSample, useClear } from "./useToolPage"

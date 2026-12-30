@@ -1,30 +1,35 @@
-import { BackButton } from '@/components/BackButton'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
-import { createLazyFileRoute } from '@tanstack/react-router'
+import { BackButton } from "@/components/BackButton"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select"
+import { createLazyFileRoute } from "@tanstack/react-router"
 
-import { useState } from 'react'
+import { useState } from "react"
 
-export const Route = createLazyFileRoute('/calculateDistance')({
+export const Route = createLazyFileRoute("/calculateDistance")({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-
   // 统一的状态管理 - 支持多种格式输入
-  const [input1, setInput1] = useState('')
-  const [input2, setInput2] = useState('')
+  const [input1, setInput1] = useState("")
+  const [input2, setInput2] = useState("")
 
-  const [unit, setUnit] = useState('m')
-  const [distance, setDistance] = useState('')
-  const [mode, setMode] = useState('separate') // separate 或 combined
+  const [unit, setUnit] = useState("m")
+  const [distance, setDistance] = useState("")
+  const [mode, setMode] = useState("separate") // separate 或 combined
 
   // 增强的坐标解析函数，支持多种格式
   const parseCoordinates = (str: string) => {
-    if (!str || str.trim() === '') return null
+    if (!str || str.trim() === "") return null
 
     // 去除首尾空格
     str = str.trim()
@@ -69,20 +74,9 @@ function RouteComponent() {
 
   // 从输入框获取坐标数据
   const getCoordinates = () => {
-    let coord1: { lng: number; lat: number } | null = null
-    let coord2: { lng: number; lat: number } | null = null
-
-    if (mode === 'separate') {
-      // 分开输入模式 - 每个输入框只能接受一个坐标点
-      // 需要4个输入框，但我们只有2个，所以需要改变策略
-      // 将输入框改为支持粘贴完整坐标
-      coord1 = parseCoordinates(input1)
-      coord2 = parseCoordinates(input2)
-    } else {
-      // 合并输入模式 - 支持多种格式
-      coord1 = parseCoordinates(input1)
-      coord2 = parseCoordinates(input2)
-    }
+    // 两种模式均复用同一解析入口，差异由输入格式本身决定
+    const coord1 = parseCoordinates(input1)
+    const coord2 = parseCoordinates(input2)
 
     return { coord1, coord2 }
   }
@@ -91,13 +85,19 @@ function RouteComponent() {
     const { coord1, coord2 } = getCoordinates()
 
     if (!coord1 || !coord2) {
-      alert("请输入有效的坐标点。\n\n支持格式：\n• 经度,纬度 (如: 119.420778,32.223851)\n• 纬度,经度 (如: 32.223851,119.420778)\n• 带标签的格式\n• 空格分隔")
+      alert(
+        "请输入有效的坐标点。\n\n支持格式：\n• 经度,纬度 (如: 119.420778,32.223851)\n• 纬度,经度 (如: 32.223851,119.420778)\n• 带标签的格式\n• 空格分隔",
+      )
       return
     }
 
     // 验证经纬度范围
-    if (Math.abs(coord1.lat) > 90 || Math.abs(coord2.lat) > 90 ||
-      Math.abs(coord1.lng) > 180 || Math.abs(coord2.lng) > 180) {
+    if (
+      Math.abs(coord1.lat) > 90 ||
+      Math.abs(coord2.lat) > 90 ||
+      Math.abs(coord1.lng) > 180 ||
+      Math.abs(coord2.lng) > 180
+    ) {
       alert("经纬度数值超出有效范围\n纬度: -90 到 90\n经度: -180 到 180")
       return
     }
@@ -106,48 +106,51 @@ function RouteComponent() {
     const R = {
       km: 6371,
       m: 6371000,
-      mi: 3956
+      mi: 3956,
     }[unit]
 
-    const dLat = (coord2.lat - coord1.lat) * Math.PI / 180
-    const dLon = (coord2.lng - coord1.lng) * Math.PI / 180
+    const dLat = ((coord2.lat - coord1.lat) * Math.PI) / 180
+    const dLon = ((coord2.lng - coord1.lng) * Math.PI) / 180
 
     const a =
       Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(coord1.lat * Math.PI / 180) *
-      Math.cos(coord2.lat * Math.PI / 180) *
-      Math.sin(dLon / 2) * Math.sin(dLon / 2)
+      Math.cos((coord1.lat * Math.PI) / 180) *
+        Math.cos((coord2.lat * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2)
 
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
     const rawDistance = R! * c
 
     // 格式化输出
-    const formatted = new Intl.NumberFormat('en-US', {
-      maximumFractionDigits: 2
+    const formatted = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 2,
     }).format(rawDistance)
 
     setDistance(`${formatted} ${unit}`)
   }
 
   return (
-    <div className='flex h-full items-center justify-center p-4'>
+    <div className="flex h-full items-center justify-center p-4">
       <Card className="w-full max-w-2xl">
-        <CardHeader className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2'>
+        <CardHeader className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <CardTitle className="text-xl">地理距离计算器</CardTitle>
             <CardDescription>
               输入两个地理坐标点计算距离，支持多种格式粘贴
-              { mode === 'separate' ? ' (每个输入框粘贴一个完整坐标)' : ' (每个输入框粘贴一个完整坐标)' }
+              {mode === "separate"
+                ? " (每个输入框粘贴一个完整坐标)"
+                : " (每个输入框粘贴一个完整坐标)"}
             </CardDescription>
           </div>
           <BackButton />
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label>输入模式</Label>
-              <Select value={ mode } onValueChange={ setMode }>
+              <Select value={mode} onValueChange={setMode}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -160,7 +163,7 @@ function RouteComponent() {
 
             <div className="space-y-2">
               <Label>计算单位</Label>
-              <Select value={ unit } onValueChange={ setUnit }>
+              <Select value={unit} onValueChange={setUnit}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -178,10 +181,10 @@ function RouteComponent() {
               <Label>第一个点（支持复制粘贴）</Label>
               <Input
                 placeholder="例如: 32.223851,119.420778 或 119.420778,32.223851"
-                value={ input1 }
-                onChange={ e => setInput1(e.target.value) }
+                value={input1}
+                onChange={(e) => setInput1(e.target.value)}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 支持格式: 经度,纬度 | 纬度,经度 | 带标签 | 空格分隔
               </p>
             </div>
@@ -190,33 +193,26 @@ function RouteComponent() {
               <Label>第二个点（支持复制粘贴）</Label>
               <Input
                 placeholder="例如: 32.223851,119.420778 或 119.420778,32.223851"
-                value={ input2 }
-                onChange={ e => setInput2(e.target.value) }
+                value={input2}
+                onChange={(e) => setInput2(e.target.value)}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 支持格式: 经度,纬度 | 纬度,经度 | 带标签 | 空格分隔
               </p>
             </div>
           </div>
 
           <div className="flex flex-col items-center gap-4">
-            <Button
-              className="w-full max-w-xs"
-              onClick={ calculateDistance }
-            >
+            <Button className="w-full max-w-xs" onClick={calculateDistance}>
               计算距离
             </Button>
 
-            { distance && (
-              <div className="text-2xl font-semibold text-primary">
-                { distance }
-              </div>
-            ) }
+            {distance && <div className="text-primary text-2xl font-semibold">{distance}</div>}
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg text-sm space-y-2">
+          <div className="space-y-2 rounded-lg bg-slate-50 p-4 text-sm dark:bg-slate-800">
             <p className="font-semibold">支持的粘贴格式示例：</p>
-            <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+            <ul className="text-muted-foreground list-inside list-disc space-y-1">
               <li>32.223851,119.420778</li>
               <li>119.420778,32.223851</li>
               <li>经度: 119.420778, 纬度: 32.223851</li>

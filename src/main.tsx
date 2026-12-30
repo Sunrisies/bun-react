@@ -1,10 +1,10 @@
-import { router } from '@/plugins/router'
+import { router } from "@/plugins/router"
 import { RouterProvider } from "@tanstack/react-router"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { Toaster } from "sonner"
 import "./index.css"
-import { ThemeProvider } from '@/components/theme-provider'
+import { ThemeProvider } from "@/components/theme-provider"
 
 const rootElement = document.getElementById("root")!
 if (!rootElement.innerHTML) {
@@ -13,10 +13,8 @@ if (!rootElement.innerHTML) {
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <StrictMode>
         <Toaster position="top-center" />
-        <RouterProvider router={ router } />
+        <RouterProvider router={router} />
       </StrictMode>
-    </ThemeProvider>
-
+    </ThemeProvider>,
   )
 }
-

@@ -1,0 +1,8 @@
+dist
+node_modules
+public/fonts
+stats.html
+reports
+package-lock.json
+*.lockb
+.qoder

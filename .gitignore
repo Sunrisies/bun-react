@@ -23,5 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 stats.html
+reports/
+/tmp/pdfs/
+/output/pdf/
 *.zip
 *.html

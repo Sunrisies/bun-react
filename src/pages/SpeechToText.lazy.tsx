@@ -26,14 +26,8 @@ function RouteComponent() {
       const ffmpeg = ffmpegRef.current
 
       await ffmpeg.load({
-        coreURL: await toBlobURL(
-          `${baseURL}/ffmpeg-core.js`,
-          "text/javascript"
-        ),
-        wasmURL: await toBlobURL(
-          `${baseURL}/ffmpeg-core.wasm`,
-          "application/wasm"
-        ),
+        coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
+        wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm"),
       })
       //   setLoaded(true);
     }
@@ -57,28 +51,18 @@ function RouteComponent() {
     try {
       setIsProcessing(true)
       const ffmpeg = ffmpegRef.current
-      ffmpeg.on("progress", ({ progress }) =>
-        setProgress(Math.round(progress * 100))
-      )
+      ffmpeg.on("progress", ({ progress }) => setProgress(Math.round(progress * 100)))
       console.log("开始转换")
       console.log(await mediaFile.arrayBuffer()) // 这里的mediaFile是File类型，但是没有type属性，需要自己添加
       // 转换音频为wav格式
       // await ffmpeg.writeFile("input", await mediaFile.arrayBuffer());
-      await ffmpeg.exec([
-        "-i",
-        "input",
-        "-ar",
-        "16000",
-        "-ac",
-        "1",
-        "output.wav",
-      ])
+      await ffmpeg.exec(["-i", "input", "-ar", "16000", "-ac", "1", "output.wav"])
 
       // 调用语音识别API（示例使用伪代码）
       const wavData = await ffmpeg.readFile("output.wav")
       // const result = await callSpeechToTextAPI(wavData); // 需要实际集成STT服务
-      console.log(wavData, 'wavData')
-      setTextResult('===')
+      console.log(wavData, "wavData")
+      setTextResult("===")
     } catch (error) {
       console.log(error) // 这里的error是unknow
       toast.error("转换失败: " + (error as Error).message)
@@ -88,90 +72,79 @@ function RouteComponent() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
-      <Card className="w-full max-w-screen-xl mx-auto rounded-2xl shadow-xl h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
+    <div className="min-h-[calc(100dvh-4.2rem)] overflow-hidden p-2 sm:p-4 md:p-6 lg:h-[calc(100vh-4.2rem)]">
+      <Card className="mx-auto flex h-full w-full max-w-screen-xl flex-col rounded-2xl shadow-xl dark:border-gray-700 dark:bg-gray-800">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
-          <CardTitle className="text-3xl font-bold text-gray-800 px-6 pt-6">
+          <CardTitle className="px-6 pt-6 text-3xl font-bold text-gray-800">
             音视频文字提取工具
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="grid md:grid-cols-2 gap-8 p-8 flex-1 overflow-y-auto min-h-0">
-          {/* 左侧上传区域 */ }
+        <CardContent className="grid min-h-0 flex-1 gap-8 overflow-y-auto p-8 md:grid-cols-2">
+          {/* 左侧上传区域 */}
           <div className="space-y-6">
             <div
-              { ...getRootProps() }
-              className={ `border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all 
-                ${isDragActive ? "border-blue-500 bg-blue-50/50" : "border-gray-300 hover:border-blue-300"}` }
+              {...getRootProps()}
+              className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition-all ${isDragActive ? "border-blue-500 bg-blue-50/50" : "border-gray-300 hover:border-blue-300"}`}
             >
-              <input { ...getInputProps() } />
-              <Upload className="h-12 w-12 mx-auto mb-4 text-blue-500" />
-              <p className="text-xl font-medium text-gray-700 mb-2">
-                拖放音视频文件或点击选择
-              </p>
-              <p className="text-sm text-gray-500">
-                支持MP4, AVI, MP3, WAV格式
-              </p>
+              <input {...getInputProps()} />
+              <Upload className="mx-auto mb-4 h-12 w-12 text-blue-500" />
+              <p className="mb-2 text-xl font-medium text-gray-700">拖放音视频文件或点击选择</p>
+              <p className="text-sm text-gray-500">支持MP4, AVI, MP3, WAV格式</p>
             </div>
 
-            { mediaFile && (
+            {mediaFile && (
               <div className="space-y-4">
-                <p className="text-sm text-gray-600">
-                  已选择文件: { mediaFile.name }
-                </p>
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={ () => setMediaFile(null) }
-                >
+                <p className="text-sm text-gray-600">已选择文件: {mediaFile.name}</p>
+                <Button variant="outline" className="w-full" onClick={() => setMediaFile(null)}>
                   重新选择文件
                 </Button>
               </div>
-            ) }
+            )}
           </div>
 
-          {/* 右侧处理区域 */ }
+          {/* 右侧处理区域 */}
           <div className="space-y-6">
             <div className="space-y-4">
-              { progress > 0 && (
-                <div className="h-2 bg-gray-200 rounded-full">
+              {progress > 0 && (
+                <div className="h-2 rounded-full bg-gray-200">
                   <div
-                    className="h-full bg-blue-500 rounded-full"
-                    style={ { width: `${progress}%` } }
+                    className="h-full rounded-full bg-blue-500"
+                    style={{ width: `${progress}%` }}
                   />
                 </div>
-              ) }
+              )}
 
               <Button
-                className="w-full py-6 text-base bg-blue-500 hover:bg-blue-600"
-                onClick={ extractText }
-                disabled={ !mediaFile || isProcessing }
+                className="w-full bg-blue-500 py-6 text-base hover:bg-blue-600"
+                onClick={extractText}
+                disabled={!mediaFile || isProcessing}
               >
-                { isProcessing ? "处理中..." : "开始提取文字" }
+                {isProcessing ? "处理中..." : "开始提取文字"}
               </Button>
 
-              { textResult && (
-                <div className="border rounded-2xl p-4 space-y-4">
+              {textResult && (
+                <div className="space-y-4 rounded-2xl border p-4">
                   <div className="relative">
                     <textarea
-                      value={ textResult }
+                      value={textResult}
                       readOnly
-                      className="w-full h-48 p-3 border rounded-lg bg-gray-50"
+                      className="h-48 w-full rounded-lg border bg-gray-50 p-3"
                     />
                     <Button
                       variant="ghost"
                       className="absolute top-2 right-2"
-                      onClick={ () => {
+                      onClick={() => {
                         navigator.clipboard.writeText(textResult)
                         toast.success("已复制到剪贴板")
-                      } }
+                      }}
                     >
                       <Copy className="h-5 w-5" />
                     </Button>
                   </div>
                   <Button
                     className="w-full bg-green-500 hover:bg-green-600"
-                    onClick={ () => {
+                    onClick={() => {
                       const blob = new Blob([textResult], {
                         type: "text/plain",
                       })
@@ -180,13 +153,13 @@ function RouteComponent() {
                       link.href = url
                       link.download = "transcription.txt"
                       link.click()
-                    } }
+                    }}
                   >
-                    <Download className="h-5 w-5 mr-2" />
+                    <Download className="mr-2 h-5 w-5" />
                     下载文字稿
                   </Button>
                 </div>
-              ) }
+              )}
             </div>
           </div>
         </CardContent>

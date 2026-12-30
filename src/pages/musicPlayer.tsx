@@ -1,14 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  ArrowLeft,
-  Play,
-  Pause,
-  SkipBack,
-  SkipForward,
-  Volume2,
-} from "lucide-react"
+import { ArrowLeft, Play, Pause, SkipBack, SkipForward, Volume2 } from "lucide-react"
 import { useNavigate } from "@tanstack/react-router"
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -106,30 +99,35 @@ function RouteComponent() {
       }
     }
 
-    audioRef.current.addEventListener("ended", handleEnded)
-    return () => audioRef.current?.removeEventListener("ended", handleEnded)
+    const audio = audioRef.current
+    audio?.addEventListener("ended", handleEnded)
+    return () => audio?.removeEventListener("ended", handleEnded)
   }, [currentSongIndex, playlist.length])
 
   return (
-    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
-      <Card className="w-full max-w-2xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
+    <div className="min-h-[calc(100dvh-4.2rem)] overflow-hidden p-2 sm:p-4 md:p-6 lg:h-[calc(100vh-4.2rem)]">
+      <Card className="mx-auto flex h-full w-full max-w-2xl flex-col dark:border-gray-700 dark:bg-gray-800">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <CardTitle className="dark:text-gray-100">音乐播放器</CardTitle>
-            <Button onClick={ () => navigate({ to: "/" }) } variant="ghost" className="dark:hover:bg-gray-700">
-              <ArrowLeft className="h-4 w-4 mr-2" />
+            <Button
+              onClick={() => navigate({ to: "/" })}
+              variant="ghost"
+              className="dark:hover:bg-gray-700"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
               返回首页
             </Button>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          {/* 文件上传 */ }
+          {/* 文件上传 */}
           <div className="flex items-center gap-4">
             <input
               type="file"
               accept="audio/*"
               multiple
-              onChange={ handleFileUpload }
+              onChange={handleFileUpload}
               className="hidden"
               id="music-upload"
             />
@@ -138,85 +136,72 @@ function RouteComponent() {
                 导入音乐文件
               </label>
             </Button>
-            <span className="text-sm text-muted-foreground">
-              支持MP3, WAV等音频格式
-            </span>
+            <span className="text-muted-foreground text-sm">支持MP3, WAV等音频格式</span>
           </div>
 
-          {/* 播放器控制 */ }
-          { playlist.length > 0 && (
+          {/* 播放器控制 */}
+          {playlist.length > 0 && (
             <div className="space-y-4">
               <audio
-                ref={ audioRef }
-                src={ playlist[currentSongIndex]?.url }
-                onTimeUpdate={ updateProgress }
-                onLoadedMetadata={ (e) => {
+                ref={audioRef}
+                src={playlist[currentSongIndex]?.url}
+                onTimeUpdate={updateProgress}
+                onLoadedMetadata={(e) => {
                   const songs = [...playlist]
                   songs[currentSongIndex].duration = e.currentTarget.duration
                   setPlaylist(songs)
-                } }
+                }}
               />
 
-              {/* 歌曲信息 */ }
+              {/* 歌曲信息 */}
               <div className="text-center">
-                <h3 className="text-lg font-medium">
-                  { playlist[currentSongIndex]?.name }
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  { `${Math.floor(currentTime / 60)}:${Math.floor(
-                    currentTime % 60
-                  )
+                <h3 className="text-lg font-medium">{playlist[currentSongIndex]?.name}</h3>
+                <p className="text-muted-foreground text-sm">
+                  {`${Math.floor(currentTime / 60)}:${Math.floor(currentTime % 60)
                     .toString()
                     .padStart(2, "0")} / 
-                  ${playlist[currentSongIndex]?.duration
+                  ${
+                    playlist[currentSongIndex]?.duration
                       ? `${Math.floor(playlist[currentSongIndex].duration / 60)}:${Math.floor(
-                        playlist[currentSongIndex].duration % 60
-                      )
-                        .toString()
-                        .padStart(2, "0")}`
+                          playlist[currentSongIndex].duration % 60,
+                        )
+                          .toString()
+                          .padStart(2, "0")}`
                       : "0:00"
-                    }` }
+                  }`}
                 </p>
               </div>
 
-              {/* 播放进度条 */ }
+              {/* 播放进度条 */}
               <input
                 type="range"
                 min="0"
-                max={ playlist[currentSongIndex]?.duration || 0 }
-                value={ currentTime }
-                onChange={ seekTime }
-                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                max={playlist[currentSongIndex]?.duration || 0}
+                value={currentTime}
+                onChange={seekTime}
+                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
               />
 
-              {/* 控制按钮 */ }
+              {/* 控制按钮 */}
               <div className="flex items-center justify-center gap-4">
                 <Button
                   variant="ghost"
-                  onClick={ () => changeSong(Math.max(currentSongIndex - 1, 0)) }
+                  onClick={() => changeSong(Math.max(currentSongIndex - 1, 0))}
                 >
                   <SkipBack className="h-6 w-6" />
                 </Button>
-                <Button className="h-12 w-12 rounded-full" onClick={ togglePlay }>
-                  { isPlaying ? (
-                    <Pause className="h-6 w-6" />
-                  ) : (
-                    <Play className="h-6 w-6" />
-                  ) }
+                <Button className="h-12 w-12 rounded-full" onClick={togglePlay}>
+                  {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
                 </Button>
                 <Button
                   variant="ghost"
-                  onClick={ () =>
-                    changeSong(
-                      Math.min(currentSongIndex + 1, playlist.length - 1)
-                    )
-                  }
+                  onClick={() => changeSong(Math.min(currentSongIndex + 1, playlist.length - 1))}
                 >
                   <SkipForward className="h-6 w-6" />
                 </Button>
               </div>
 
-              {/* 音量控制 */ }
+              {/* 音量控制 */}
               <div className="flex items-center gap-2">
                 <Volume2 className="h-5 w-5" />
                 <input
@@ -224,31 +209,31 @@ function RouteComponent() {
                   min="0"
                   max="1"
                   step="0.1"
-                  value={ volume }
-                  onChange={ changeVolume }
-                  className="w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                  value={volume}
+                  onChange={changeVolume}
+                  className="h-2 w-32 cursor-pointer appearance-none rounded-lg bg-gray-200"
                 />
               </div>
             </div>
-          ) }
+          )}
 
-          {/* 播放列表 */ }
-          { playlist.length > 0 && (
+          {/* 播放列表 */}
+          {playlist.length > 0 && (
             <div className="border-t pt-4">
-              <h4 className="text-sm font-medium mb-2">播放列表</h4>
-              <div className="space-y-2 max-h-48 overflow-y-auto">
-                { playlist.map((song, index) => (
+              <h4 className="mb-2 text-sm font-medium">播放列表</h4>
+              <div className="max-h-48 space-y-2 overflow-y-auto">
+                {playlist.map((song, index) => (
                   <div
-                    key={ song.id }
-                    onClick={ () => changeSong(index) }
-                    className={ `p-2 rounded cursor-pointer ${index === currentSongIndex ? "bg-blue-50" : "hover:bg-gray-100"}` }
+                    key={song.id}
+                    onClick={() => changeSong(index)}
+                    className={`cursor-pointer rounded p-2 ${index === currentSongIndex ? "bg-blue-50" : "hover:bg-gray-100"}`}
                   >
-                    <p className="text-sm truncate">{ song.name }</p>
+                    <p className="truncate text-sm">{song.name}</p>
                   </div>
-                )) }
+                ))}
               </div>
             </div>
-          ) }
+          )}
         </CardContent>
       </Card>
     </div>

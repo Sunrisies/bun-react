@@ -1,23 +1,22 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
-import { useNavigate } from "@tanstack/react-router";
-import packageJson from '../../package.json';
+import { createFileRoute } from "@tanstack/react-router"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft } from "lucide-react"
+import { useNavigate } from "@tanstack/react-router"
+import packageJson from "../../package.json"
 
 export const Route = createFileRoute("/about")({
   component: About,
-});
+})
 
 function About() {
-  console.log(packageJson, 'packageJson')
-  const navigate = useNavigate();
+  console.log(packageJson, "packageJson")
+  const navigate = useNavigate()
 
   // 从 package.json 中提取依赖信息
-  const deps = packageJson.dependencies as Record<string, string | undefined>;
-  const devDeps = packageJson.devDependencies as Record<string, string | undefined>;
-  const ver = (v: string | undefined, fallback: string) =>
-    v?.replace(/^[\^~]/, "") || fallback;
+  const deps = packageJson.dependencies as Record<string, string | undefined>
+  const devDeps = packageJson.devDependencies as Record<string, string | undefined>
+  const ver = (v: string | undefined, fallback: string) => v?.replace(/^[\^~]/, "") || fallback
 
   const techStack = [
     {
@@ -50,21 +49,25 @@ function About() {
       version: "latest",
       description: "基于 Radix UI 和 Tailwind 的组件库",
     },
-  ];
+  ]
 
   return (
     <main className="p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-6 flex items-center justify-between">
           <h1 className="text-3xl font-bold">关于项目</h1>
-          <Button onClick={() => navigate({ to: "/" })} variant="ghost" className="dark:hover:bg-gray-700">
-            <ArrowLeft className="h-4 w-4 mr-2" />
+          <Button
+            onClick={() => navigate({ to: "/" })}
+            variant="ghost"
+            className="dark:hover:bg-gray-700"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
             返回首页
           </Button>
         </div>
 
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">作者信息</h2>
+          <h2 className="mb-4 text-2xl font-semibold">作者信息</h2>
           <Card>
             <CardHeader>
               <CardTitle>朝阳</CardTitle>
@@ -78,7 +81,7 @@ function About() {
           </Card>
         </section>
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">项目简介</h2>
+          <h2 className="mb-4 text-2xl font-semibold">项目简介</h2>
           <p className="text-gray-600">
             本项目是一个现代化的前端开发工具库，旨在提供丰富的功能和实用程序，以简化开发过程。
           </p>
@@ -97,7 +100,7 @@ function About() {
         </section>
 
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">更新日志</h2>
+          <h2 className="mb-4 text-2xl font-semibold">更新日志</h2>
           <Card>
             <CardContent className="pt-6">
               <p className="text-gray-600">
@@ -106,7 +109,7 @@ function About() {
                   href="https://github.com/Sunrisies/bun-react/commits/main"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline ml-1"
+                  className="ml-1 text-blue-600 hover:underline"
                 >
                   查看更新记录
                 </a>
@@ -116,14 +119,14 @@ function About() {
         </section>
 
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">贡献指南</h2>
+          <h2 className="mb-4 text-2xl font-semibold">贡献指南</h2>
           <Card>
             <CardContent className="pt-6">
               <div className="space-y-4">
                 <p className="text-gray-600">
                   我们欢迎社区成员为项目做出贡献！以下是参与贡献的基本步骤：
                 </p>
-                <ol className="list-decimal list-inside space-y-2 text-gray-600">
+                <ol className="list-inside list-decimal space-y-2 text-gray-600">
                   <li>Fork 项目到您的 GitHub 账号</li>
                   <li>创建您的特性分支 (git checkout -b feature/AmazingFeature)</li>
                   <li>提交您的更改 (git commit -m 'Add some AmazingFeature')</li>
@@ -136,7 +139,7 @@ function About() {
         </section>
 
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">联系方式</h2>
+          <h2 className="mb-4 text-2xl font-semibold">联系方式</h2>
           <Card>
             <CardContent className="pt-6">
               <div className="space-y-2">
@@ -149,7 +152,7 @@ function About() {
                     href="https://github.com/Sunrisies"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline ml-1"
+                    className="ml-1 text-blue-600 hover:underline"
                   >
                     @Sunrisies
                   </a>
@@ -159,8 +162,8 @@ function About() {
           </Card>
         </section>
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">技术栈</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <h2 className="mb-4 text-2xl font-semibold">技术栈</h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {techStack.map((tech) => (
               <Card key={tech.name}>
                 <CardHeader>
@@ -176,7 +179,7 @@ function About() {
         </section>
 
         <section className="mb-4">
-          <h2 className="text-2xl font-semibold mb-4">项目特点</h2>
+          <h2 className="mb-4 text-2xl font-semibold">项目特点</h2>
           <div className="space-y-4">
             <Card>
               <CardHeader>
@@ -184,7 +187,8 @@ function About() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  采用最新的 React 19、TypeScript 5.7.2 和 Vite 6.2.0，确保最佳的开发体验和性能表现。
+                  采用最新的 React 19、TypeScript 5.7.2 和 Vite
+                  6.2.0，确保最佳的开发体验和性能表现。
                 </p>
               </CardContent>
             </Card>
@@ -214,5 +218,5 @@ function About() {
         </section>
       </div>
     </main>
-  );
+  )
 }

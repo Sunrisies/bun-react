@@ -88,12 +88,7 @@ function CssFormatter() {
             <Copy className="mr-1 h-4 w-4" />
             复制
           </Button>
-          <Button
-            onClick={downloadCss}
-            size="sm"
-            variant="outline"
-            disabled={!output}
-          >
+          <Button onClick={downloadCss} size="sm" variant="outline" disabled={!output}>
             <Download className="mr-1 h-4 w-4" />
             下载
           </Button>
@@ -143,9 +138,7 @@ function CssFormatter() {
           </div>
         </div>
 
-        {error && (
-          <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</div>
-        )}
+        {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</div>}
       </div>
     </ToolPage>
   )

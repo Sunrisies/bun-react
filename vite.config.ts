@@ -1,10 +1,10 @@
-import path from "node:path";
-import tailwindcss from "@tailwindcss/vite";
-import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
-import react from "@vitejs/plugin-react";
-import { visualizer } from "rollup-plugin-visualizer";
-import { defineConfig } from "vite";
-import viteCompression from "vite-plugin-compression";
+import path from "node:path"
+import tailwindcss from "@tailwindcss/vite"
+import { TanStackRouterVite } from "@tanstack/router-plugin/vite"
+import react from "@vitejs/plugin-react"
+import { visualizer } from "rollup-plugin-visualizer"
+import { defineConfig } from "vite"
+import viteCompression from "vite-plugin-compression"
 
 // https://vite.dev/config/
 // `vite build --mode analyze` 时生成 stats.html 第三方库分析
@@ -69,14 +69,14 @@ export default defineConfig(({ mode }) => ({
               // 否则会落到 pdf 等重型包里，被入口静态依赖
               name: "vendor",
               test: (id: string) => {
-                const clean = id.split("?")[0].replace(/^\0/, "");
+                const clean = id.split("?")[0].replace(/^\0/, "")
                 return (
                   id.includes("\0") ||
                   id.includes("commonjs") ||
                   id.includes("preload") ||
                   id.includes("vite/") ||
                   /[/\\]node_modules[/\\]tslib([/\\]|$)/.test(clean)
-                );
+                )
               },
             },
             {
@@ -127,21 +127,26 @@ export default defineConfig(({ mode }) => ({
               // 首屏公共小库
               name: "vendor",
               test: (id: string) => {
-                const clean = id.split("?")[0].replace(/^\0/, "");
+                const clean = id.split("?")[0].replace(/^\0/, "")
                 if (
                   /[/\\]node_modules[/\\](clsx|tailwind-merge|class-variance-authority|sonner|lucide-react|tslib|csstype|style-to-js|inline-style-parser|diff|marked|js-yaml|qrcode|dijkstrajs|pngjs|encode-utf8)([/\\]|$)/.test(
-                    clean
+                    clean,
                   )
                 ) {
-                  return true;
+                  return true
                 }
                 // 虚拟模块 / helper
                 return (
                   id.includes("vite/preload") ||
                   id.includes("commonjsHelpers") ||
                   id.includes("rollupPluginBabelHelpers")
-                );
+                )
               },
+            },
+            {
+              // Only the Markdown PDF exporter needs the text layout engine.
+              name: "markdown-pdf",
+              test: /[/\\]node_modules[/\\](pdfmake|html-to-pdfmake)([/\\]|$)/,
             },
             {
               name: "misc",
@@ -156,4 +161,4 @@ export default defineConfig(({ mode }) => ({
     exclude: ["@ffmpeg/ffmpeg", "@ffmpeg/util"],
     include: ["react", "react-dom"],
   },
-}));
+}))

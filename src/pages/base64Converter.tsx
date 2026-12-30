@@ -19,23 +19,22 @@ function RouteComponent() {
   const [isConverting, setIsConverting] = useState(false)
 
   // 图片转Base64
-  const { getRootProps: getImageRootProps, getInputProps: getImageInputProps } =
-    useDropzone({
-      accept: { "image/*": [".png", ".jpg", ".jpeg", ".gif"] },
-      maxFiles: 1,
-      onDrop: async (acceptedFiles) => {
-        const file = acceptedFiles[0]
-        if (file) {
-          setIsConverting(true)
-          const reader = new FileReader()
-          reader.onload = () => {
-            setBase64String(reader.result as string)
-            setIsConverting(false)
-          }
-          reader.readAsDataURL(file)
+  const { getRootProps: getImageRootProps, getInputProps: getImageInputProps } = useDropzone({
+    accept: { "image/*": [".png", ".jpg", ".jpeg", ".gif"] },
+    maxFiles: 1,
+    onDrop: async (acceptedFiles) => {
+      const file = acceptedFiles[0]
+      if (file) {
+        setIsConverting(true)
+        const reader = new FileReader()
+        reader.onload = () => {
+          setBase64String(reader.result as string)
+          setIsConverting(false)
         }
-      },
-    })
+        reader.readAsDataURL(file)
+      }
+    },
+  })
 
   // Base64转图片
   const handleBase64ToImage = () => {
@@ -59,102 +58,101 @@ function RouteComponent() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
-      <Card className="w-full max-w-screen-xl mx-auto rounded-2xl shadow-xl h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
+    <div className="min-h-[calc(100dvh-4.2rem)] overflow-hidden p-2 sm:p-4 md:p-6 lg:h-[calc(100vh-4.2rem)]">
+      <Card className="mx-auto flex h-full w-full max-w-screen-xl flex-col rounded-2xl shadow-xl dark:border-gray-700 dark:bg-gray-800">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <CardTitle className="text-3xl font-bold text-gray-800 dark:text-gray-100">
               Base64与图片互转工具
             </CardTitle>
             <BackButton />
-
           </div>
         </CardHeader>
 
-        <CardContent className="grid md:grid-cols-2 gap-8 p-8 flex-1 overflow-y-auto min-h-0">
-          {/* 图片转Base64 */ }
+        <CardContent className="grid min-h-0 flex-1 gap-8 overflow-y-auto p-8 md:grid-cols-2">
+          {/* 图片转Base64 */}
           <div className="space-y-6">
             <div
-              { ...getImageRootProps() }
-              className="border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all hover:border-blue-300 dark:border-gray-600 dark:hover:border-blue-500"
+              {...getImageRootProps()}
+              className="cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition-all hover:border-blue-300 dark:border-gray-600 dark:hover:border-blue-500"
             >
-              <input { ...getImageInputProps() } />
-              <Upload className="h-12 w-12 mx-auto mb-4 text-blue-500 dark:text-blue-400" />
-              <p className="text-xl font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <input {...getImageInputProps()} />
+              <Upload className="mx-auto mb-4 h-12 w-12 text-blue-500 dark:text-blue-400" />
+              <p className="mb-2 text-xl font-medium text-gray-700 dark:text-gray-300">
                 拖放图片文件至此或点击选择
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-400">支持 PNG、JPG、GIF 格式</p>
             </div>
 
-            { base64String && (
+            {base64String && (
               <div className="space-y-4">
                 <div className="relative">
                   <textarea
-                    value={ base64String }
+                    value={base64String}
                     readOnly
-                    className="w-full h-32 p-3 border dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-900 dark:text-gray-100 text-sm font-mono"
+                    className="h-32 w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
                   />
                   <Button
                     variant="ghost"
                     className="absolute top-2 right-2 p-2"
-                    onClick={ () => {
+                    onClick={() => {
                       navigator.clipboard.writeText(base64String)
                       toast.success("已复制到剪贴板")
-                    } }
+                    }}
                   >
                     <Copy className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   </Button>
                 </div>
-                <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
+                <p className="text-center text-sm text-gray-500 dark:text-gray-400">
                   已生成Base64字符串，点击上方图标复制
                 </p>
               </div>
-            ) }
+            )}
           </div>
 
-          {/* Base64转图片 */ }
+          {/* Base64转图片 */}
           <div className="space-y-6">
             <div className="space-y-4">
               <textarea
                 placeholder="在此粘贴Base64字符串..."
-                className="w-full h-32 p-3 border dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-900 dark:text-gray-100"
-                value={ base64String }
-                onChange={ (e) => setBase64String(e.target.value) }
+                className="h-32 w-full rounded-lg border bg-gray-50 p-3 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                value={base64String}
+                onChange={(e) => setBase64String(e.target.value)}
               />
               <Button
-                className="w-full py-6 text-base bg-blue-500 hover:bg-blue-600"
-                onClick={ handleBase64ToImage }
-                disabled={ isConverting }
+                className="w-full bg-blue-500 py-6 text-base hover:bg-blue-600"
+                onClick={handleBase64ToImage}
+                disabled={isConverting}
               >
-                { isConverting ? (
+                {isConverting ? (
                   <span className="animate-pulse">转换中...</span>
                 ) : (
                   <>
-                    <Image className="h-5 w-5 mr-2" />
+                    <Image className="mr-2 h-5 w-5" />
                     Base64转图片
                   </>
-                ) }
+                )}
               </Button>
             </div>
 
-            { previewUrl && (
-              <div className="border border-gray-200 dark:border-gray-700 rounded-2xl p-4 shadow-lg dark:bg-gray-800">
+            {previewUrl && (
+              <div className="rounded-2xl border border-gray-200 p-4 shadow-lg dark:border-gray-700 dark:bg-gray-800">
                 <div className="max-h-96 overflow-y-auto rounded-lg">
                   <img
-                    src={ previewUrl }
+                    src={previewUrl}
                     alt="Base64预览"
-                    className="w-full h-auto object-contain rounded-lg"
+                    className="h-auto w-full rounded-lg object-contain"
                   />
                 </div>
                 <Button
-                  className="mt-4 w-full py-4 bg-green-500 hover:bg-green-600"
-                  onClick={ downloadImage }
+                  className="mt-4 w-full bg-green-500 py-4 hover:bg-green-600"
+                  onClick={downloadImage}
                 >
-                  <Download className="h-5 w-5 mr-2" />
+                  <Download className="mr-2 h-5 w-5" />
                   下载图片
                 </Button>
               </div>
-            ) }
+            )}
           </div>
         </CardContent>
       </Card>

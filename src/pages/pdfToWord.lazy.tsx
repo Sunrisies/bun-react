@@ -5,8 +5,8 @@ import { Upload, Download, FileText } from "lucide-react"
 import { toast } from "sonner"
 import { FileToolShell } from "@/components/FileToolShell"
 import { useDropzone } from "react-dropzone"
-import { Document, Packer, Paragraph, TextRun } from 'docx'
-import * as pdfjsLib from 'pdfjs-dist'
+import { Document, Packer, Paragraph, TextRun } from "docx"
+import * as pdfjsLib from "pdfjs-dist"
 
 export const Route = createLazyFileRoute("/pdfToWord")({
   component: PdfToWord,
@@ -19,11 +19,11 @@ function PdfToWord() {
   const [fileSize, setFileSize] = useState<string>("")
 
   const formatFileSize = (bytes: number): string => {
-    if (bytes === 0) return '0 Bytes'
+    if (bytes === 0) return "0 Bytes"
     const k = 1024
-    const sizes = ['Bytes', 'KB', 'MB', 'GB']
+    const sizes = ["Bytes", "KB", "MB", "GB"]
     const i = Math.floor(Math.log(bytes) / Math.log(k))
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i]
   }
 
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
@@ -38,7 +38,7 @@ function PdfToWord() {
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
     accept: {
-      'application/pdf': ['.pdf']
+      "application/pdf": [".pdf"],
     },
     maxFiles: 1,
   })
@@ -69,33 +69,33 @@ function PdfToWord() {
                 text: `第 ${i} 页`,
                 bold: true,
                 size: 28,
-                break: 1
-              })
-            ]
-          })
+                break: 1,
+              }),
+            ],
+          }),
         )
 
         // 处理页面内容
-        let currentText = ''
+        let currentText = ""
         for (const item of content.items) {
-          if ('str' in item) {
-            currentText += item.str + ' '
+          if ("str" in item) {
+            currentText += item.str + " "
 
             // 当遇到换行或段落结束时创建新段落
-            if (currentText.includes('\n') || item.str.endsWith('.')) {
+            if (currentText.includes("\n") || item.str.endsWith(".")) {
               if (currentText.trim()) {
                 paragraphs.push(
                   new Paragraph({
                     children: [
                       new TextRun({
                         text: currentText.trim(),
-                        size: 24
-                      })
-                    ]
-                  })
+                        size: 24,
+                      }),
+                    ],
+                  }),
                 )
               }
-              currentText = ''
+              currentText = ""
             }
           }
         }
@@ -107,33 +107,35 @@ function PdfToWord() {
               children: [
                 new TextRun({
                   text: currentText.trim(),
-                  size: 24
-                })
-              ]
-            })
+                  size: 24,
+                }),
+              ],
+            }),
           )
         }
       }
 
       // 创建Word文档
       const doc = new Document({
-        sections: [{
-          properties: {},
-          children: paragraphs
-        }]
+        sections: [
+          {
+            properties: {},
+            children: paragraphs,
+          },
+        ],
       })
 
       // 生成Word文件
       const buffer = await Packer.toBuffer(doc)
       const blob = new Blob([buffer], {
-        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       })
       const url = URL.createObjectURL(blob)
 
       setConvertedUrl(url)
       toast.success("转换成功")
     } catch (error) {
-      console.error('转换错误:', error)
+      console.error("转换错误:", error)
       toast.error("转换失败：" + (error as Error).message)
     } finally {
       setIsConverting(false)
@@ -143,10 +145,10 @@ function PdfToWord() {
   const downloadWord = () => {
     if (!convertedUrl) return
 
-    const link = document.createElement('a')
+    const link = document.createElement("a")
     link.href = convertedUrl
     const timestamp = Date.now()
-    const originalName = pdfFile?.name.replace('.pdf', '') || 'document'
+    const originalName = pdfFile?.name.replace(".pdf", "") || "document"
     link.download = `${originalName}_${timestamp}.docx`
     document.body.appendChild(link)
     link.click()
@@ -155,99 +157,86 @@ function PdfToWord() {
 
   return (
     <FileToolShell title="PDF转Word工具">
-          <div className="flex flex-col gap-5 lg:flex-row lg:gap-6">
-            {/* 左侧控制面板 */ }
-            <div className="space-y-5 lg:w-1/3">
-              <div
-                { ...getRootProps() }
-                className="min-h-32 touch-manipulation cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors hover:border-blue-300 sm:min-h-40 sm:p-8"
+      <div className="flex flex-col gap-5 lg:flex-row lg:gap-6">
+        {/* 左侧控制面板 */}
+        <div className="space-y-5 lg:w-1/3">
+          <div
+            {...getRootProps()}
+            className="min-h-32 cursor-pointer touch-manipulation rounded-xl border-2 border-dashed p-5 text-center transition-colors hover:border-blue-300 sm:min-h-40 sm:p-8"
+          >
+            <input {...getInputProps()} />
+            <Upload className="mx-auto mb-3 h-10 w-10 text-blue-500" />
+            <p className="mb-1 text-lg font-medium text-gray-700">拖放PDF文件至此或点击选择</p>
+            <p className="text-sm text-gray-500">支持 PDF 格式</p>
+          </div>
+
+          {pdfFile && (
+            <div className="space-y-4">
+              <Button
+                className="min-h-11 w-full"
+                onClick={convertPdfToWord}
+                disabled={isConverting}
               >
-                <input { ...getInputProps() } />
-                <Upload className="h-10 w-10 mx-auto mb-3 text-blue-500" />
-                <p className="text-lg font-medium text-gray-700 mb-1">
-                  拖放PDF文件至此或点击选择
-                </p>
-                <p className="text-sm text-gray-500">
-                  支持 PDF 格式
-                </p>
+                {isConverting ? <span className="animate-pulse">转换中...</span> : "开始转换"}
+              </Button>
+
+              <Button onClick={downloadWord} disabled={!convertedUrl} className="min-h-11 w-full">
+                <Download className="mr-2 h-4 w-4" />
+                下载Word文档
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {/* 右侧预览区域 */}
+        <div className="space-y-5 lg:w-2/3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
+            {/* PDF文件信息 */}
+            <div className="rounded-lg border p-4">
+              <p className="mb-2 text-sm font-medium">PDF文件</p>
+              <div className="flex min-h-48 items-center justify-center p-3 sm:min-h-[300px]">
+                {pdfFile ? (
+                  <div className="text-center">
+                    <FileText className="mx-auto mb-4 h-16 w-16 text-blue-500" />
+                    <p
+                      className="max-w-full truncate font-medium text-gray-700"
+                      title={pdfFile.name}
+                    >
+                      {pdfFile.name}
+                    </p>
+                    <p className="mt-2 text-sm text-gray-500">大小：{fileSize}</p>
+                  </div>
+                ) : (
+                  <div className="text-gray-400">暂无文件</div>
+                )}
               </div>
-
-              { pdfFile && (
-                <div className="space-y-4">
-                  <Button
-                    className="min-h-11 w-full"
-                    onClick={ convertPdfToWord }
-                    disabled={ isConverting }
-                  >
-                    { isConverting ? (
-                      <span className="animate-pulse">转换中...</span>
-                    ) : (
-                      "开始转换"
-                    ) }
-                  </Button>
-
-                  <Button
-                    onClick={ downloadWord }
-                    disabled={ !convertedUrl }
-                    className="min-h-11 w-full"
-                  >
-                    <Download className="h-4 w-4 mr-2" />
-                    下载Word文档
-                  </Button>
-                </div>
-              ) }
             </div>
 
-            {/* 右侧预览区域 */ }
-            <div className="space-y-5 lg:w-2/3">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
-                {/* PDF文件信息 */ }
-                <div className="border rounded-lg p-4">
-                  <p className="text-sm font-medium mb-2">PDF文件</p>
-                  <div className="flex min-h-48 items-center justify-center p-3 sm:min-h-[300px]">
-                    { pdfFile ? (
-                      <div className="text-center">
-                        <FileText className="h-16 w-16 mx-auto mb-4 text-blue-500" />
-                        <p className="max-w-full truncate font-medium text-gray-700" title={pdfFile.name}>{ pdfFile.name }</p>
-                        <p className="text-sm text-gray-500 mt-2">大小：{ fileSize }</p>
-                      </div>
-                    ) : (
-                      <div className="text-gray-400">
-                        暂无文件
-                      </div>
-                    ) }
+            {/* 转换状态 */}
+            <div className="rounded-lg border p-4">
+              <p className="mb-2 text-sm font-medium">转换状态</p>
+              <div className="flex min-h-48 items-center justify-center p-3 sm:min-h-[300px]">
+                {convertedUrl ? (
+                  <div className="text-center">
+                    <FileText className="mx-auto mb-4 h-16 w-16 text-green-500" />
+                    <p className="font-medium text-gray-700">转换完成</p>
+                    <p className="mt-2 text-sm text-gray-500">点击下载按钮获取Word文档</p>
                   </div>
-                </div>
-
-                {/* 转换状态 */ }
-                <div className="border rounded-lg p-4">
-                  <p className="text-sm font-medium mb-2">转换状态</p>
-                  <div className="flex min-h-48 items-center justify-center p-3 sm:min-h-[300px]">
-                    { convertedUrl ? (
-                      <div className="text-center">
-                        <FileText className="h-16 w-16 mx-auto mb-4 text-green-500" />
-                        <p className="font-medium text-gray-700">转换完成</p>
-                        <p className="text-sm text-gray-500 mt-2">
-                          点击下载按钮获取Word文档
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="text-gray-400">
-                        等待转换
-                      </div>
-                    ) }
-                  </div>
-                </div>
-              </div>
-
-              {/* 转换提示 */ }
-              <div className="p-4 bg-blue-50 rounded-lg">
-                <p className="text-sm text-blue-600">
-                  提示：转换过程可能需要一些时间，请耐心等待。转换完成后，文档将保持原有格式，但可能需要微调部分样式。
-                </p>
+                ) : (
+                  <div className="text-gray-400">等待转换</div>
+                )}
               </div>
             </div>
           </div>
+
+          {/* 转换提示 */}
+          <div className="rounded-lg bg-blue-50 p-4">
+            <p className="text-sm text-blue-600">
+              提示：转换过程可能需要一些时间，请耐心等待。转换完成后，文档将保持原有格式，但可能需要微调部分样式。
+            </p>
+          </div>
+        </div>
+      </div>
     </FileToolShell>
   )
 }

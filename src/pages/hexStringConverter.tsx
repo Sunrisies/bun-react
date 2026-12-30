@@ -37,8 +37,8 @@ function RouteComponent() {
             const code = c.charCodeAt(0)
             return code > 0xffff
               ? [(code >>> 10) + 0xd800, (code & 0x3ff) + 0xdc00]
-                .map((n) => n.toString(16).padStart(4, "0"))
-                .join(" ")
+                  .map((n) => n.toString(16).padStart(4, "0"))
+                  .join(" ")
               : code.toString(16).padStart(4, "0")
           })
           .join(format === "spaced" ? " " : "")
@@ -60,12 +60,10 @@ function RouteComponent() {
   const convertToString = (hex: string) => {
     try {
       const cleanedHex = hex.replace(/\s+/g, "")
-      if (!/^[0-9a-fA-F]*$/.test(cleanedHex))
-        throw new Error("无效的十六进制格式")
+      if (!/^[0-9a-fA-F]*$/.test(cleanedHex)) throw new Error("无效的十六进制格式")
 
       if (encoding === "unicode") {
-        if (cleanedHex.length % 4 !== 0)
-          throw new Error("Unicode格式需要4位一组")
+        if (cleanedHex.length % 4 !== 0) throw new Error("Unicode格式需要4位一组")
         return (
           cleanedHex
             .match(/.{4}/g)
@@ -73,11 +71,10 @@ function RouteComponent() {
               const code = parseInt(pair, 16)
               return code >= 0xd800 && code <= 0xdbff
                 ? String.fromCodePoint(
-                  ((code - 0xd800) << 10) +
-                  (parseInt(cleanedHex.substr(pair.length, 4), 16) -
-                    0xdc00) +
-                  0x10000
-                )
+                    ((code - 0xd800) << 10) +
+                      (parseInt(cleanedHex.substr(pair.length, 4), 16) - 0xdc00) +
+                      0x10000,
+                  )
                 : String.fromCharCode(code)
             })
             .join("") || ""
@@ -86,9 +83,7 @@ function RouteComponent() {
 
       // UTF-8 解码
       const decoder = new TextDecoder()
-      const bytes = new Uint8Array(
-        cleanedHex.match(/.{2}/g)?.map((b) => parseInt(b, 16)) || []
-      )
+      const bytes = new Uint8Array(cleanedHex.match(/.{2}/g)?.map((b) => parseInt(b, 16)) || [])
       return decoder.decode(bytes)
     } catch (error) {
       console.error("转换失败", error)
@@ -120,21 +115,17 @@ function RouteComponent() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
-      <Card className="w-full max-w-3xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
+    <div className="min-h-[calc(100dvh-4.2rem)] overflow-hidden p-2 sm:p-4 md:p-6 lg:h-[calc(100vh-4.2rem)]">
+      <Card className="mx-auto flex h-full w-full max-w-3xl flex-col dark:border-gray-700 dark:bg-gray-800">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <CardTitle>十六进制转换器</CardTitle>
             <BackButton />
-
           </div>
         </CardHeader>
-        <CardContent className="space-y-4 flex-1 overflow-y-auto min-h-0 p-6">
+        <CardContent className="min-h-0 flex-1 space-y-4 overflow-y-auto p-6">
           <div className="flex gap-2">
-            <Select
-              value={ encoding }
-              onValueChange={ (v: EncodingType) => setEncoding(v) }
-            >
+            <Select value={encoding} onValueChange={(v: EncodingType) => setEncoding(v)}>
               <SelectTrigger className="w-32">
                 <SelectValue placeholder="编码方式" />
               </SelectTrigger>
@@ -144,10 +135,7 @@ function RouteComponent() {
               </SelectContent>
             </Select>
 
-            <Select
-              value={ format }
-              onValueChange={ (v: FormatType) => setFormat(v) }
-            >
+            <Select value={format} onValueChange={(v: FormatType) => setFormat(v)}>
               <SelectTrigger className="w-32">
                 <SelectValue placeholder="格式" />
               </SelectTrigger>
@@ -158,40 +146,34 @@ function RouteComponent() {
             </Select>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Textarea
-              value={ input }
-              onChange={ (e) => setInput(e.target.value) }
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
               placeholder="输入字符串或十六进制"
-              rows={ 5 }
+              rows={5}
             />
             <div className="relative">
-              <Textarea
-                value={ output }
-                readOnly
-                placeholder="转换结果"
-                rows={ 5 }
-                className="pr-10"
-              />
-              { output && (
+              <Textarea value={output} readOnly placeholder="转换结果" rows={5} className="pr-10" />
+              {output && (
                 <Button
                   size="sm"
                   variant="ghost"
                   className="absolute top-2 right-2 h-8 w-8 p-2"
-                  onClick={ copyToClipboard }
+                  onClick={copyToClipboard}
                 >
                   <Copy className="h-4 w-4" />
                 </Button>
-              ) }
+              )}
             </div>
           </div>
 
-          <div className="flex gap-4 justify-center">
-            <Button onClick={ () => handleConvert("toHex") }>
-              <RotateCw className="h-4 w-4 mr-2" /> 字符串转十六进制
+          <div className="flex justify-center gap-4">
+            <Button onClick={() => handleConvert("toHex")}>
+              <RotateCw className="mr-2 h-4 w-4" /> 字符串转十六进制
             </Button>
-            <Button onClick={ () => handleConvert("toString") }>
-              <RotateCw className="h-4 w-4 mr-2" /> 十六进制转字符串
+            <Button onClick={() => handleConvert("toString")}>
+              <RotateCw className="mr-2 h-4 w-4" /> 十六进制转字符串
             </Button>
           </div>
         </CardContent>

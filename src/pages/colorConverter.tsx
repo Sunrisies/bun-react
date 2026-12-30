@@ -64,8 +64,7 @@ function RouteComponent() {
 
   // RGB转16进制逻辑
   const rgbToHex = (r: number, g: number, b: number) => {
-    const toHex = (c: number) =>
-      Math.min(255, Math.max(0, c)).toString(16).padStart(2, "0")
+    const toHex = (c: number) => Math.min(255, Math.max(0, c)).toString(16).padStart(2, "0")
     return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase()
   }
 
@@ -89,18 +88,14 @@ function RouteComponent() {
   const handleRgbConvert = () => {
     try {
       const rgb = rgbInput.match(/\d+/g)?.map(Number)
-      if (!rgb || rgb.length !== 3 || rgb.some((n) => n > 255 || n < 0))
-        throw new Error()
+      if (!rgb || rgb.length !== 3 || rgb.some((n) => n > 255 || n < 0)) throw new Error()
 
       const hex = rgbToHex(rgb[0], rgb[1], rgb[2])
       setResults({
         ...results,
         hex,
         rgbBg: `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`,
-        textColor:
-          (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000 > 128
-            ? "#000"
-            : "#fff",
+        textColor: (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000 > 128 ? "#000" : "#fff",
       })
     } catch {
       toast.info("无效的RGB颜色代码")
@@ -131,108 +126,89 @@ function RouteComponent() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-4.2rem)] lg:h-[calc(100vh-4.2rem)] p-2 sm:p-4 md:p-6 overflow-hidden">
-      <Card className="w-full max-w-4xl mx-auto h-full flex flex-col dark:bg-gray-800 dark:border-gray-700">
+    <div className="min-h-[calc(100dvh-4.2rem)] overflow-hidden p-2 sm:p-4 md:p-6 lg:h-[calc(100vh-4.2rem)]">
+      <Card className="mx-auto flex h-full w-full max-w-4xl flex-col dark:border-gray-700 dark:bg-gray-800">
         <CardHeader className="flex-shrink-0 border-b dark:border-gray-700">
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <CardTitle className="dark:text-gray-100">颜色转换器</CardTitle>
             <BackButton />
-
           </div>
         </CardHeader>
-        <CardContent className="space-y-6 flex-1 overflow-y-auto min-h-0 p-6">
-          <div className="flex flex-col items-center gap-4 p-4 bg-gray-50 rounded-lg">
+        <CardContent className="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
+          <div className="flex flex-col items-center gap-4 rounded-lg bg-gray-50 p-4">
             <input
               type="color"
-              value={ colorPickerHex }
-              onChange={ (e) => handleColorPick(e.target.value) }
-              className="w-32 h-12 cursor-pointer rounded-lg border-2 border-gray-200"
-              style={ {
+              value={colorPickerHex}
+              onChange={(e) => handleColorPick(e.target.value)}
+              className="h-12 w-32 cursor-pointer rounded-lg border-2 border-gray-200"
+              style={{
                 WebkitAppearance: "none",
                 borderRadius: "8px",
-              } }
+              }}
             />
-            <div className="flex gap-2 items-center">
+            <div className="flex items-center gap-2">
               <span className="text-sm font-medium">选取颜色:</span>
-              <span className="font-mono px-2 py-1 bg-white rounded-md border">
-                { colorPickerHex.toUpperCase() }
+              <span className="rounded-md border bg-white px-2 py-1 font-mono">
+                {colorPickerHex.toUpperCase()}
               </span>
             </div>
           </div>
-          {/* 16进制转RGB */ }
-          <div className="space-y-4 mb-8">
+          {/* 16进制转RGB */}
+          <div className="mb-8 space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-700">
-                16进制颜色代码
-              </label>
+              <label className="mb-2 block text-sm font-medium text-gray-700">16进制颜色代码</label>
               <div className="flex gap-2">
                 <input
-                  value={ hexInput }
-                  onChange={ (e) =>
-                    setHexInput(e.target.value.replace(/[^0-9a-f#]/gi, ""))
-                  }
-                  onKeyUp={ (e) => e.key === "Enter" && handleHexConvert() }
+                  value={hexInput}
+                  onChange={(e) => setHexInput(e.target.value.replace(/[^0-9a-f#]/gi, ""))}
+                  onKeyUp={(e) => e.key === "Enter" && handleHexConvert()}
                   placeholder="#RRGGBB"
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full rounded-lg border px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 />
-                <Button onClick={ handleHexConvert }>转换</Button>
+                <Button onClick={handleHexConvert}>转换</Button>
               </div>
             </div>
 
             <div
-              className="p-4 rounded-lg border-2 border-dashed cursor-pointer transition-colors"
-              style={ {
+              className="cursor-pointer rounded-lg border-2 border-dashed p-4 transition-colors"
+              style={{
                 backgroundColor: results.bgColor,
-                borderColor:
-                  results.bgColor === "transparent"
-                    ? "#e5e7eb"
-                    : results.bgColor,
-              } }
-              onClick={ () => handleCopy(results.rgb) }
+                borderColor: results.bgColor === "transparent" ? "#e5e7eb" : results.bgColor,
+              }}
+              onClick={() => handleCopy(results.rgb)}
             >
-              <p
-                className="text-center font-mono"
-                style={ { color: results.textColor } }
-              >
-                { results.rgb || "RGB结果" }
+              <p className="text-center font-mono" style={{ color: results.textColor }}>
+                {results.rgb || "RGB结果"}
               </p>
             </div>
           </div>
 
-          {/* RGB转16进制 */ }
+          {/* RGB转16进制 */}
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-700">
-                RGB颜色代码
-              </label>
+              <label className="mb-2 block text-sm font-medium text-gray-700">RGB颜色代码</label>
               <div className="flex gap-2">
                 <input
-                  value={ rgbInput }
-                  onChange={ (e) =>
-                    setRgbInput(e.target.value.replace(/[^\d,]/g, ""))
-                  }
-                  onKeyUp={ (e) => e.key === "Enter" && handleRgbConvert() }
+                  value={rgbInput}
+                  onChange={(e) => setRgbInput(e.target.value.replace(/[^\d,]/g, ""))}
+                  onKeyUp={(e) => e.key === "Enter" && handleRgbConvert()}
                   placeholder="r, g, b"
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full rounded-lg border px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 />
-                <Button onClick={ handleRgbConvert }>转换</Button>
+                <Button onClick={handleRgbConvert}>转换</Button>
               </div>
             </div>
 
             <div
-              className="p-4 rounded-lg border-2 border-dashed cursor-pointer transition-colors"
-              style={ {
+              className="cursor-pointer rounded-lg border-2 border-dashed p-4 transition-colors"
+              style={{
                 backgroundColor: results.rgbBg,
-                borderColor:
-                  results.rgbBg === "transparent" ? "#e5e7eb" : results.rgbBg,
-              } }
-              onClick={ () => handleCopy(results.hex) }
+                borderColor: results.rgbBg === "transparent" ? "#e5e7eb" : results.rgbBg,
+              }}
+              onClick={() => handleCopy(results.hex)}
             >
-              <p
-                className="text-center font-mono"
-                style={ { color: results.textColor } }
-              >
-                { results.hex || "16进制结果" }
+              <p className="text-center font-mono" style={{ color: results.textColor }}>
+                {results.hex || "16进制结果"}
               </p>
             </div>
           </div>

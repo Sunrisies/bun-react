@@ -1,12 +1,6 @@
 import { createLazyFileRoute } from "@tanstack/react-router"
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -49,16 +43,16 @@ function RouteComponent() {
       toast.error("文件过大", {
         description: "请上传小于5MB的CSV文件",
       })
-      event.target.value = '' // 清空文件输入
+      event.target.value = "" // 清空文件输入
       return
     }
 
     // 检查文件类型
-    if (!file.name.endsWith('.csv')) {
+    if (!file.name.endsWith(".csv")) {
       toast.error("文件格式错误", {
         description: "请上传CSV文件",
       })
-      event.target.value = '' // 清空文件输入
+      event.target.value = "" // 清空文件输入
       return
     }
 
@@ -66,15 +60,15 @@ function RouteComponent() {
     reader.onload = (e) => {
       try {
         const text = e.target?.result as string
-        const lines = text.split('\n')
+        const lines = text.split("\n")
         const coordinates = lines
-          .map(line => line.trim())
-          .filter(line => line) // 过滤空行
-          .join('\n')
+          .map((line) => line.trim())
+          .filter((line) => line) // 过滤空行
+          .join("\n")
 
         setBatchSourceCoords(coordinates)
         toast.success("CSV文件导入成功", {
-          description: `成功导入 ${lines.filter(line => line.trim()).length} 个坐标点`,
+          description: `成功导入 ${lines.filter((line) => line.trim()).length} 个坐标点`,
         })
       } catch (error) {
         console.error(error)
@@ -92,7 +86,7 @@ function RouteComponent() {
 
     reader.readAsText(file)
     // 清空文件输入，这样用户可以重复上传同一个文件
-    event.target.value = ''
+    event.target.value = ""
   }
 
   // 导出结果为CSV
@@ -105,22 +99,22 @@ function RouteComponent() {
     try {
       // 过滤并验证坐标
       const validCoords = batchTargetCoords
-        .split('\n')
-        .map(line => line.trim())
-        .filter(line => {
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => {
           if (!line) return false
-          const [lng, lat] = line.split(',').map(Number)
+          const [lng, lat] = line.split(",").map(Number)
           return !isNaN(lng) && !isNaN(lat)
         })
-        .join('\n')
+        .join("\n")
 
       if (!validCoords) {
         toast.error("没有有效的坐标数据可导出")
         return
       }
 
-      const blob = new Blob([validCoords], { type: 'text/csv;charset=utf-8;' })
-      const link = document.createElement('a')
+      const blob = new Blob([validCoords], { type: "text/csv;charset=utf-8;" })
+      const link = document.createElement("a")
       link.href = URL.createObjectURL(blob)
       link.download = `coordinate_conversion_result_${new Date().toISOString().slice(0, 10)}.csv`
       document.body.appendChild(link)
@@ -164,8 +158,7 @@ function RouteComponent() {
     } catch (error) {
       console.error("坐标转换失败", error)
       toast.error("坐标格式错误", {
-        description:
-          "请使用 经度,纬度 格式  格式（例如：116.397128,39.916527）",
+        description: "请使用 经度,纬度 格式  格式（例如：116.397128,39.916527）",
       })
     }
   }
@@ -206,9 +199,9 @@ function RouteComponent() {
 
           let convertedLng, convertedLat
           if (fromFormat === "WGS84" && toFormat === "GCJ02") {
-            [convertedLng, convertedLat] = CoordinateTransform.wgs84ToGcj02(lng, lat)
+            ;[convertedLng, convertedLat] = CoordinateTransform.wgs84ToGcj02(lng, lat)
           } else if (fromFormat === "GCJ02" && toFormat === "WGS84") {
-            [convertedLng, convertedLat] = CoordinateTransform.gcj02ToWgs84(lng, lat)
+            ;[convertedLng, convertedLat] = CoordinateTransform.gcj02ToWgs84(lng, lat)
           }
 
           // 限制坐标精度到6位小数
@@ -249,7 +242,7 @@ function RouteComponent() {
     <div className="flex h-full items-center justify-center p-4">
       <Card className="w-full max-w-3xl">
         <CardTitle></CardTitle>
-        <CardHeader className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <CardHeader className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <CardTitle className="text-xl">坐标转换工具</CardTitle>
             <CardDescription>将WGS84/GCJ02坐标转换为其他坐标系</CardDescription>
@@ -257,26 +250,26 @@ function RouteComponent() {
           <BackButton />
         </CardHeader>
         <CardContent className="space-y-4">
-          <Tabs value={ activeTab } onValueChange={ setActiveTab } className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-4">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="mb-4 grid w-full grid-cols-2">
               <TabsTrigger value="single">单个转换</TabsTrigger>
               <TabsTrigger value="batch">批量转换</TabsTrigger>
             </TabsList>
 
             <TabsContent value="single" className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-end">
+              <div className="grid grid-cols-2 items-end gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 <div className="col-span-3 space-y-2">
                   <Label>原始坐标</Label>
                   <Input
-                    value={ sourceCoord }
-                    onChange={ (e) => setSourceCoord(e.target.value) }
+                    value={sourceCoord}
+                    onChange={(e) => setSourceCoord(e.target.value)}
                     placeholder="输入经度,纬度（例如：116.397128,39.916527）"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label>源格式</Label>
-                  <Select value={ fromFormat } onValueChange={ setFromFormat }>
+                  <Select value={fromFormat} onValueChange={setFromFormat}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -289,7 +282,7 @@ function RouteComponent() {
 
                 <div className="space-y-2">
                   <Label>目标格式</Label>
-                  <Select value={ toFormat } onValueChange={ setToFormat }>
+                  <Select value={toFormat} onValueChange={setToFormat}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -301,7 +294,7 @@ function RouteComponent() {
                 </div>
               </div>
 
-              <Button className="w-full" onClick={ handleConvert }>
+              <Button className="w-full" onClick={handleConvert}>
                 立即转换
               </Button>
 
@@ -309,18 +302,18 @@ function RouteComponent() {
                 <Label>转换结果</Label>
                 <div className="flex gap-3">
                   <Input
-                    value={ targetCoord }
+                    value={targetCoord}
                     readOnly
                     placeholder="转换结果将在此显示"
                     className="bg-muted"
                   />
                   <Button
-                    onClick={ () => {
+                    onClick={() => {
                       toast.success("复制成功", {
                         description: "结果已复制到剪贴板",
                       })
                       navigator.clipboard.writeText(targetCoord)
-                    } }
+                    }}
                     className=""
                   >
                     复制结果
@@ -331,50 +324,50 @@ function RouteComponent() {
 
             <TabsContent value="batch" className="space-y-4">
               <div className="space-y-2">
-                <div className="flex justify-between items-center">
+                <div className="flex items-center justify-between">
                   <Label>批量坐标（每行一个坐标点）</Label>
                   <div className="flex gap-2">
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={ () => {
+                      onClick={() => {
                         setBatchSourceCoords("")
                         setBatchTargetCoords("")
-                      } }
+                      }}
                     >
                       清空
                     </Button>
                     <input
                       type="file"
                       accept=".csv"
-                      onChange={ handleFileUpload }
-                      ref={ fileInputRef }
+                      onChange={handleFileUpload}
+                      ref={fileInputRef}
                       className="hidden"
                     />
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={ () => fileInputRef.current?.click() }
+                      onClick={() => fileInputRef.current?.click()}
                     >
                       导入CSV
                     </Button>
                   </div>
                 </div>
                 <Textarea
-                  value={ batchSourceCoords }
-                  onChange={ (e) => setBatchSourceCoords(e.target.value) }
+                  value={batchSourceCoords}
+                  onChange={(e) => setBatchSourceCoords(e.target.value)}
                   placeholder="输入多个坐标，每行一个（例如：
 116.397128,39.916527
 116.398128,39.917527）
 或者点击'导入CSV'按钮导入CSV文件"
-                  rows={ 6 }
+                  rows={6}
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <Label>源格式</Label>
-                  <Select value={ fromFormat } onValueChange={ setFromFormat }>
+                  <Select value={fromFormat} onValueChange={setFromFormat}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -387,7 +380,7 @@ function RouteComponent() {
 
                 <div className="space-y-2">
                   <Label>目标格式</Label>
-                  <Select value={ toFormat } onValueChange={ setToFormat }>
+                  <Select value={toFormat} onValueChange={setToFormat}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -399,44 +392,36 @@ function RouteComponent() {
                 </div>
               </div>
 
-              <Button className="w-full" onClick={ handleBatchConvert }>
+              <Button className="w-full" onClick={handleBatchConvert}>
                 批量转换
               </Button>
 
-              { batchTargetCoords && (
+              {batchTargetCoords && (
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center">
+                  <div className="flex items-center justify-between">
                     <Label>转换结果</Label>
-                    <span className="text-xs text-muted-foreground">
-                      共 { batchTargetCoords.split('\n').filter(line => line.trim()).length } 个坐标
+                    <span className="text-muted-foreground text-xs">
+                      共 {batchTargetCoords.split("\n").filter((line) => line.trim()).length} 个坐标
                     </span>
                   </div>
-                  <Textarea
-                    value={ batchTargetCoords }
-                    readOnly
-                    className="bg-muted"
-                    rows={ 6 }
-                  />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Textarea value={batchTargetCoords} readOnly className="bg-muted" rows={6} />
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Button
-                      onClick={ () => {
+                      onClick={() => {
                         toast.success("复制成功", {
                           description: "批量结果已复制到剪贴板",
                         })
                         navigator.clipboard.writeText(batchTargetCoords)
-                      } }
+                      }}
                     >
                       复制结果
                     </Button>
-                    <Button
-                      variant="outline"
-                      onClick={ handleExportCSV }
-                    >
+                    <Button variant="outline" onClick={handleExportCSV}>
                       导出为CSV
                     </Button>
                   </div>
                 </div>
-              ) }
+              )}
             </TabsContent>
           </Tabs>
         </CardContent>

@@ -1,0 +1,18 @@
+{
+  "threshold": 20,
+  "reporters": ["html", "console"],
+  "absolutePath": false,
+  "ignore": [
+    "node_modules/**",
+    "dist/**",
+    "reports/**",
+    "public/fonts/**",
+    "package-lock.json",
+    "*.lockb",
+    "src/routeTree.gen.ts"
+  ],
+  "output": "reports/jscpd",
+  "minLines": 8,
+  "minTokens": 80,
+  "silent": false
+}

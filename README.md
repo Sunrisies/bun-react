@@ -314,16 +314,16 @@ bun-react/
 项目使用 Vite 作为构建工具，配置文件位于 `vite.config.ts`：
 
 ```typescript
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-import { TanStackRouterPlugin } from "@tanstack/router-plugin/vite";
-import viteCompression from "vite-plugin-compression";
+import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+import { TanStackRouterPlugin } from "@tanstack/router-plugin/vite"
+import viteCompression from "vite-plugin-compression"
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), TanStackRouterPlugin(), viteCompression()],
   // ... 其他配置
-});
+})
 ```
 
 ### TypeScript 配置
