@@ -8,760 +8,758 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router"
 
-import { Route as rootRouteImport } from './pages/__root'
-import { Route as IndexRouteImport } from './pages/index'
-import { Route as AboutRouteImport } from './pages/about'
-import { Route as AsciiTableRouteImport } from './pages/asciiTable'
-import { Route as AudioMd5RouteImport } from './pages/audioMd5'
-import { Route as Base64ConverterRouteImport } from './pages/base64Converter'
-import { Route as BaseConverterRouteImport } from './pages/baseConverter'
-import { Route as BrowserTabsRouteImport } from './pages/browserTabs'
-import { Route as CaseConverterRouteImport } from './pages/caseConverter'
-import { Route as ColorConverterRouteImport } from './pages/colorConverter'
-import { Route as CronParserRouteImport } from './pages/cronParser'
-import { Route as CssFormatterRouteImport } from './pages/cssFormatter'
-import { Route as CsvJsonConverterRouteImport } from './pages/csvJsonConverter'
-import { Route as DateCalculatorRouteImport } from './pages/dateCalculator'
-import { Route as FileUploaderRouteImport } from './pages/fileUploader'
-import { Route as GomokuRouteImport } from './pages/gomoku'
-import { Route as GradientGeneratorRouteImport } from './pages/gradientGenerator'
-import { Route as HashCalculatorRouteImport } from './pages/hashCalculator'
-import { Route as HexStringConverterRouteImport } from './pages/hexStringConverter'
-import { Route as HtmlJsConverterRouteImport } from './pages/htmlJsConverter'
-import { Route as HttpHeadersRouteImport } from './pages/httpHeaders'
-import { Route as HttpStatusRouteImport } from './pages/httpStatus'
-import { Route as ImageCompressorRouteImport } from './pages/imageCompressor'
-import { Route as ImageGalleryRouteImport } from './pages/imageGallery'
-import { Route as ImageMetadataRouteImport } from './pages/imageMetadata'
-import { Route as JsFormatterRouteImport } from './pages/jsFormatter'
-import { Route as JsonFormatterRouteImport } from './pages/jsonFormatter'
-import { Route as JwtDecoderRouteImport } from './pages/jwtDecoder'
-import { Route as JwtGeneratorRouteImport } from './pages/jwtGenerator'
-import { Route as MarkdownToPdfRouteImport } from './pages/markdownToPdf'
-import { Route as MarkdownToWechatRouteImport } from './pages/markdownToWechat'
-import { Route as MusicPlayerRouteImport } from './pages/musicPlayer'
-import { Route as PasswordGeneratorRouteImport } from './pages/passwordGenerator'
-import { Route as PortTableRouteImport } from './pages/portTable'
-import { Route as RandomGeneratorRouteImport } from './pages/randomGenerator'
-import { Route as RsaKeyGeneratorRouteImport } from './pages/rsaKeyGenerator'
-import { Route as StringEncoderRouteImport } from './pages/stringEncoder'
-import { Route as SymmetricCryptoRouteImport } from './pages/symmetricCrypto'
-import { Route as TextDiffRouteImport } from './pages/textDiff'
-import { Route as TimestampConverterRouteImport } from './pages/timestampConverter'
-import { Route as UnitConverterRouteImport } from './pages/unitConverter'
-import { Route as UrlParserRouteImport } from './pages/urlParser'
-import { Route as UuidGeneratorRouteImport } from './pages/uuidGenerator'
-import { Route as WebsocketClientRouteImport } from './pages/websocketClient'
-import { Route as WheelSpinnerRouteImport } from './pages/wheelSpinner'
-import { Route as WordCounterRouteImport } from './pages/wordCounter'
-import { Route as YamlJsonConverterRouteImport } from './pages/yamlJsonConverter'
+import { Route as rootRouteImport } from "./pages/__root"
+import { Route as IndexRouteImport } from "./pages/index"
+import { Route as AboutRouteImport } from "./pages/about"
+import { Route as AsciiTableRouteImport } from "./pages/asciiTable"
+import { Route as AudioMd5RouteImport } from "./pages/audioMd5"
+import { Route as Base64ConverterRouteImport } from "./pages/base64Converter"
+import { Route as BaseConverterRouteImport } from "./pages/baseConverter"
+import { Route as BrowserTabsRouteImport } from "./pages/browserTabs"
+import { Route as CaseConverterRouteImport } from "./pages/caseConverter"
+import { Route as ColorConverterRouteImport } from "./pages/colorConverter"
+import { Route as CronParserRouteImport } from "./pages/cronParser"
+import { Route as CssFormatterRouteImport } from "./pages/cssFormatter"
+import { Route as CsvJsonConverterRouteImport } from "./pages/csvJsonConverter"
+import { Route as DateCalculatorRouteImport } from "./pages/dateCalculator"
+import { Route as FileUploaderRouteImport } from "./pages/fileUploader"
+import { Route as GomokuRouteImport } from "./pages/gomoku"
+import { Route as GradientGeneratorRouteImport } from "./pages/gradientGenerator"
+import { Route as HashCalculatorRouteImport } from "./pages/hashCalculator"
+import { Route as HexStringConverterRouteImport } from "./pages/hexStringConverter"
+import { Route as HtmlJsConverterRouteImport } from "./pages/htmlJsConverter"
+import { Route as HttpHeadersRouteImport } from "./pages/httpHeaders"
+import { Route as HttpStatusRouteImport } from "./pages/httpStatus"
+import { Route as ImageCompressorRouteImport } from "./pages/imageCompressor"
+import { Route as ImageGalleryRouteImport } from "./pages/imageGallery"
+import { Route as ImageMetadataRouteImport } from "./pages/imageMetadata"
+import { Route as JsFormatterRouteImport } from "./pages/jsFormatter"
+import { Route as JsonFormatterRouteImport } from "./pages/jsonFormatter"
+import { Route as JwtDecoderRouteImport } from "./pages/jwtDecoder"
+import { Route as JwtGeneratorRouteImport } from "./pages/jwtGenerator"
+import { Route as MarkdownToPdfRouteImport } from "./pages/markdownToPdf"
+import { Route as MarkdownToWechatRouteImport } from "./pages/markdownToWechat"
+import { Route as MusicPlayerRouteImport } from "./pages/musicPlayer"
+import { Route as PasswordGeneratorRouteImport } from "./pages/passwordGenerator"
+import { Route as PortTableRouteImport } from "./pages/portTable"
+import { Route as RandomGeneratorRouteImport } from "./pages/randomGenerator"
+import { Route as RsaKeyGeneratorRouteImport } from "./pages/rsaKeyGenerator"
+import { Route as StringEncoderRouteImport } from "./pages/stringEncoder"
+import { Route as SymmetricCryptoRouteImport } from "./pages/symmetricCrypto"
+import { Route as TextDiffRouteImport } from "./pages/textDiff"
+import { Route as TimestampConverterRouteImport } from "./pages/timestampConverter"
+import { Route as UnitConverterRouteImport } from "./pages/unitConverter"
+import { Route as UrlParserRouteImport } from "./pages/urlParser"
+import { Route as UuidGeneratorRouteImport } from "./pages/uuidGenerator"
+import { Route as WebsocketClientRouteImport } from "./pages/websocketClient"
+import { Route as WheelSpinnerRouteImport } from "./pages/wheelSpinner"
+import { Route as WordCounterRouteImport } from "./pages/wordCounter"
+import { Route as YamlJsonConverterRouteImport } from "./pages/yamlJsonConverter"
 
-const SpeechToTextLazyRouteImport = createFileRoute('/SpeechToText')()
-const CalculateDistanceLazyRouteImport = createFileRoute('/calculateDistance')()
-const CoordinateLazyRouteImport = createFileRoute('/coordinate')()
-const ImageToPdfLazyRouteImport = createFileRoute('/imageToPdf')()
-const JsonToTsLazyRouteImport = createFileRoute('/jsonToTs')()
-const LeafletMapLazyRouteImport = createFileRoute('/leafletMap')()
-const MqttClientLazyRouteImport = createFileRoute('/mqttClient')()
-const PdfMergerLazyRouteImport = createFileRoute('/pdfMerger')()
-const PdfSplitterLazyRouteImport = createFileRoute('/pdfSplitter')()
-const PdfToWordLazyRouteImport = createFileRoute('/pdfToWord')()
-const QrGeneratorLazyRouteImport = createFileRoute('/qrGenerator')()
-const ScssConverterLazyRouteImport = createFileRoute('/scssConverter')()
-const SignatureLazyRouteImport = createFileRoute('/signature')()
-const VideoToGifLazyRouteImport = createFileRoute('/videoToGif')()
-const WatermarkLazyRouteImport = createFileRoute('/watermark')()
+const SpeechToTextLazyRouteImport = createFileRoute("/SpeechToText")()
+const CalculateDistanceLazyRouteImport = createFileRoute("/calculateDistance")()
+const CoordinateLazyRouteImport = createFileRoute("/coordinate")()
+const ImageToPdfLazyRouteImport = createFileRoute("/imageToPdf")()
+const JsonToTsLazyRouteImport = createFileRoute("/jsonToTs")()
+const LeafletMapLazyRouteImport = createFileRoute("/leafletMap")()
+const MqttClientLazyRouteImport = createFileRoute("/mqttClient")()
+const PdfMergerLazyRouteImport = createFileRoute("/pdfMerger")()
+const PdfSplitterLazyRouteImport = createFileRoute("/pdfSplitter")()
+const PdfToWordLazyRouteImport = createFileRoute("/pdfToWord")()
+const QrGeneratorLazyRouteImport = createFileRoute("/qrGenerator")()
+const ScssConverterLazyRouteImport = createFileRoute("/scssConverter")()
+const SignatureLazyRouteImport = createFileRoute("/signature")()
+const VideoToGifLazyRouteImport = createFileRoute("/videoToGif")()
+const WatermarkLazyRouteImport = createFileRoute("/watermark")()
 
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpeechToTextLazyRoute = SpeechToTextLazyRouteImport.update({
-  id: '/SpeechToText',
-  path: '/SpeechToText',
+  id: "/SpeechToText",
+  path: "/SpeechToText",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/SpeechToText.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/SpeechToText.lazy").then((d) => d.Route))
 const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+  id: "/about",
+  path: "/about",
   getParentRoute: () => rootRouteImport,
 } as any)
 const AsciiTableRoute = AsciiTableRouteImport.update({
-  id: '/asciiTable',
-  path: '/asciiTable',
+  id: "/asciiTable",
+  path: "/asciiTable",
   getParentRoute: () => rootRouteImport,
 } as any)
 const AudioMd5Route = AudioMd5RouteImport.update({
-  id: '/audioMd5',
-  path: '/audioMd5',
+  id: "/audioMd5",
+  path: "/audioMd5",
   getParentRoute: () => rootRouteImport,
 } as any)
 const Base64ConverterRoute = Base64ConverterRouteImport.update({
-  id: '/base64Converter',
-  path: '/base64Converter',
+  id: "/base64Converter",
+  path: "/base64Converter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const BaseConverterRoute = BaseConverterRouteImport.update({
-  id: '/baseConverter',
-  path: '/baseConverter',
+  id: "/baseConverter",
+  path: "/baseConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrowserTabsRoute = BrowserTabsRouteImport.update({
-  id: '/browserTabs',
-  path: '/browserTabs',
+  id: "/browserTabs",
+  path: "/browserTabs",
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculateDistanceLazyRoute = CalculateDistanceLazyRouteImport.update({
-  id: '/calculateDistance',
-  path: '/calculateDistance',
+  id: "/calculateDistance",
+  path: "/calculateDistance",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() =>
-  import('./pages/calculateDistance.lazy').then((d) => d.Route),
-)
+} as any).lazy(() => import("./pages/calculateDistance.lazy").then((d) => d.Route))
 const CaseConverterRoute = CaseConverterRouteImport.update({
-  id: '/caseConverter',
-  path: '/caseConverter',
+  id: "/caseConverter",
+  path: "/caseConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ColorConverterRoute = ColorConverterRouteImport.update({
-  id: '/colorConverter',
-  path: '/colorConverter',
+  id: "/colorConverter",
+  path: "/colorConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoordinateLazyRoute = CoordinateLazyRouteImport.update({
-  id: '/coordinate',
-  path: '/coordinate',
+  id: "/coordinate",
+  path: "/coordinate",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/coordinate.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/coordinate.lazy").then((d) => d.Route))
 const CronParserRoute = CronParserRouteImport.update({
-  id: '/cronParser',
-  path: '/cronParser',
+  id: "/cronParser",
+  path: "/cronParser",
   getParentRoute: () => rootRouteImport,
 } as any)
 const CssFormatterRoute = CssFormatterRouteImport.update({
-  id: '/cssFormatter',
-  path: '/cssFormatter',
+  id: "/cssFormatter",
+  path: "/cssFormatter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const CsvJsonConverterRoute = CsvJsonConverterRouteImport.update({
-  id: '/csvJsonConverter',
-  path: '/csvJsonConverter',
+  id: "/csvJsonConverter",
+  path: "/csvJsonConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const DateCalculatorRoute = DateCalculatorRouteImport.update({
-  id: '/dateCalculator',
-  path: '/dateCalculator',
+  id: "/dateCalculator",
+  path: "/dateCalculator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const FileUploaderRoute = FileUploaderRouteImport.update({
-  id: '/fileUploader',
-  path: '/fileUploader',
+  id: "/fileUploader",
+  path: "/fileUploader",
   getParentRoute: () => rootRouteImport,
 } as any)
 const GomokuRoute = GomokuRouteImport.update({
-  id: '/gomoku',
-  path: '/gomoku',
+  id: "/gomoku",
+  path: "/gomoku",
   getParentRoute: () => rootRouteImport,
 } as any)
 const GradientGeneratorRoute = GradientGeneratorRouteImport.update({
-  id: '/gradientGenerator',
-  path: '/gradientGenerator',
+  id: "/gradientGenerator",
+  path: "/gradientGenerator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const HashCalculatorRoute = HashCalculatorRouteImport.update({
-  id: '/hashCalculator',
-  path: '/hashCalculator',
+  id: "/hashCalculator",
+  path: "/hashCalculator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const HexStringConverterRoute = HexStringConverterRouteImport.update({
-  id: '/hexStringConverter',
-  path: '/hexStringConverter',
+  id: "/hexStringConverter",
+  path: "/hexStringConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const HtmlJsConverterRoute = HtmlJsConverterRouteImport.update({
-  id: '/htmlJsConverter',
-  path: '/htmlJsConverter',
+  id: "/htmlJsConverter",
+  path: "/htmlJsConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const HttpHeadersRoute = HttpHeadersRouteImport.update({
-  id: '/httpHeaders',
-  path: '/httpHeaders',
+  id: "/httpHeaders",
+  path: "/httpHeaders",
   getParentRoute: () => rootRouteImport,
 } as any)
 const HttpStatusRoute = HttpStatusRouteImport.update({
-  id: '/httpStatus',
-  path: '/httpStatus',
+  id: "/httpStatus",
+  path: "/httpStatus",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageCompressorRoute = ImageCompressorRouteImport.update({
-  id: '/imageCompressor',
-  path: '/imageCompressor',
+  id: "/imageCompressor",
+  path: "/imageCompressor",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageGalleryRoute = ImageGalleryRouteImport.update({
-  id: '/imageGallery',
-  path: '/imageGallery',
+  id: "/imageGallery",
+  path: "/imageGallery",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageMetadataRoute = ImageMetadataRouteImport.update({
-  id: '/imageMetadata',
-  path: '/imageMetadata',
+  id: "/imageMetadata",
+  path: "/imageMetadata",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageToPdfLazyRoute = ImageToPdfLazyRouteImport.update({
-  id: '/imageToPdf',
-  path: '/imageToPdf',
+  id: "/imageToPdf",
+  path: "/imageToPdf",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/imageToPdf.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/imageToPdf.lazy").then((d) => d.Route))
 const JsFormatterRoute = JsFormatterRouteImport.update({
-  id: '/jsFormatter',
-  path: '/jsFormatter',
+  id: "/jsFormatter",
+  path: "/jsFormatter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const JsonFormatterRoute = JsonFormatterRouteImport.update({
-  id: '/jsonFormatter',
-  path: '/jsonFormatter',
+  id: "/jsonFormatter",
+  path: "/jsonFormatter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const JsonToTsLazyRoute = JsonToTsLazyRouteImport.update({
-  id: '/jsonToTs',
-  path: '/jsonToTs',
+  id: "/jsonToTs",
+  path: "/jsonToTs",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/jsonToTs.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/jsonToTs.lazy").then((d) => d.Route))
 const JwtDecoderRoute = JwtDecoderRouteImport.update({
-  id: '/jwtDecoder',
-  path: '/jwtDecoder',
+  id: "/jwtDecoder",
+  path: "/jwtDecoder",
   getParentRoute: () => rootRouteImport,
 } as any)
 const JwtGeneratorRoute = JwtGeneratorRouteImport.update({
-  id: '/jwtGenerator',
-  path: '/jwtGenerator',
+  id: "/jwtGenerator",
+  path: "/jwtGenerator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeafletMapLazyRoute = LeafletMapLazyRouteImport.update({
-  id: '/leafletMap',
-  path: '/leafletMap',
+  id: "/leafletMap",
+  path: "/leafletMap",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/leafletMap.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/leafletMap.lazy").then((d) => d.Route))
 const MarkdownToPdfRoute = MarkdownToPdfRouteImport.update({
-  id: '/markdownToPdf',
-  path: '/markdownToPdf',
+  id: "/markdownToPdf",
+  path: "/markdownToPdf",
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarkdownToWechatRoute = MarkdownToWechatRouteImport.update({
-  id: '/markdownToWechat',
-  path: '/markdownToWechat',
+  id: "/markdownToWechat",
+  path: "/markdownToWechat",
   getParentRoute: () => rootRouteImport,
 } as any)
 const MqttClientLazyRoute = MqttClientLazyRouteImport.update({
-  id: '/mqttClient',
-  path: '/mqttClient',
+  id: "/mqttClient",
+  path: "/mqttClient",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/mqttClient.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/mqttClient.lazy").then((d) => d.Route))
 const MusicPlayerRoute = MusicPlayerRouteImport.update({
-  id: '/musicPlayer',
-  path: '/musicPlayer',
+  id: "/musicPlayer",
+  path: "/musicPlayer",
   getParentRoute: () => rootRouteImport,
 } as any)
 const PasswordGeneratorRoute = PasswordGeneratorRouteImport.update({
-  id: '/passwordGenerator',
-  path: '/passwordGenerator',
+  id: "/passwordGenerator",
+  path: "/passwordGenerator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const PdfMergerLazyRoute = PdfMergerLazyRouteImport.update({
-  id: '/pdfMerger',
-  path: '/pdfMerger',
+  id: "/pdfMerger",
+  path: "/pdfMerger",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/pdfMerger.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/pdfMerger.lazy").then((d) => d.Route))
 const PdfSplitterLazyRoute = PdfSplitterLazyRouteImport.update({
-  id: '/pdfSplitter',
-  path: '/pdfSplitter',
+  id: "/pdfSplitter",
+  path: "/pdfSplitter",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/pdfSplitter.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/pdfSplitter.lazy").then((d) => d.Route))
 const PdfToWordLazyRoute = PdfToWordLazyRouteImport.update({
-  id: '/pdfToWord',
-  path: '/pdfToWord',
+  id: "/pdfToWord",
+  path: "/pdfToWord",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/pdfToWord.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/pdfToWord.lazy").then((d) => d.Route))
 const PortTableRoute = PortTableRouteImport.update({
-  id: '/portTable',
-  path: '/portTable',
+  id: "/portTable",
+  path: "/portTable",
   getParentRoute: () => rootRouteImport,
 } as any)
 const QrGeneratorLazyRoute = QrGeneratorLazyRouteImport.update({
-  id: '/qrGenerator',
-  path: '/qrGenerator',
+  id: "/qrGenerator",
+  path: "/qrGenerator",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/qrGenerator.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/qrGenerator.lazy").then((d) => d.Route))
 const RandomGeneratorRoute = RandomGeneratorRouteImport.update({
-  id: '/randomGenerator',
-  path: '/randomGenerator',
+  id: "/randomGenerator",
+  path: "/randomGenerator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const RsaKeyGeneratorRoute = RsaKeyGeneratorRouteImport.update({
-  id: '/rsaKeyGenerator',
-  path: '/rsaKeyGenerator',
+  id: "/rsaKeyGenerator",
+  path: "/rsaKeyGenerator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScssConverterLazyRoute = ScssConverterLazyRouteImport.update({
-  id: '/scssConverter',
-  path: '/scssConverter',
+  id: "/scssConverter",
+  path: "/scssConverter",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/scssConverter.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/scssConverter.lazy").then((d) => d.Route))
 const SignatureLazyRoute = SignatureLazyRouteImport.update({
-  id: '/signature',
-  path: '/signature',
+  id: "/signature",
+  path: "/signature",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/signature.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/signature.lazy").then((d) => d.Route))
 const StringEncoderRoute = StringEncoderRouteImport.update({
-  id: '/stringEncoder',
-  path: '/stringEncoder',
+  id: "/stringEncoder",
+  path: "/stringEncoder",
   getParentRoute: () => rootRouteImport,
 } as any)
 const SymmetricCryptoRoute = SymmetricCryptoRouteImport.update({
-  id: '/symmetricCrypto',
-  path: '/symmetricCrypto',
+  id: "/symmetricCrypto",
+  path: "/symmetricCrypto",
   getParentRoute: () => rootRouteImport,
 } as any)
 const TextDiffRoute = TextDiffRouteImport.update({
-  id: '/textDiff',
-  path: '/textDiff',
+  id: "/textDiff",
+  path: "/textDiff",
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimestampConverterRoute = TimestampConverterRouteImport.update({
-  id: '/timestampConverter',
-  path: '/timestampConverter',
+  id: "/timestampConverter",
+  path: "/timestampConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const UnitConverterRoute = UnitConverterRouteImport.update({
-  id: '/unitConverter',
-  path: '/unitConverter',
+  id: "/unitConverter",
+  path: "/unitConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const UrlParserRoute = UrlParserRouteImport.update({
-  id: '/urlParser',
-  path: '/urlParser',
+  id: "/urlParser",
+  path: "/urlParser",
   getParentRoute: () => rootRouteImport,
 } as any)
 const UuidGeneratorRoute = UuidGeneratorRouteImport.update({
-  id: '/uuidGenerator',
-  path: '/uuidGenerator',
+  id: "/uuidGenerator",
+  path: "/uuidGenerator",
   getParentRoute: () => rootRouteImport,
 } as any)
 const VideoToGifLazyRoute = VideoToGifLazyRouteImport.update({
-  id: '/videoToGif',
-  path: '/videoToGif',
+  id: "/videoToGif",
+  path: "/videoToGif",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/videoToGif.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/videoToGif.lazy").then((d) => d.Route))
 const WatermarkLazyRoute = WatermarkLazyRouteImport.update({
-  id: '/watermark',
-  path: '/watermark',
+  id: "/watermark",
+  path: "/watermark",
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./pages/watermark.lazy').then((d) => d.Route))
+} as any).lazy(() => import("./pages/watermark.lazy").then((d) => d.Route))
 const WebsocketClientRoute = WebsocketClientRouteImport.update({
-  id: '/websocketClient',
-  path: '/websocketClient',
+  id: "/websocketClient",
+  path: "/websocketClient",
   getParentRoute: () => rootRouteImport,
 } as any)
 const WheelSpinnerRoute = WheelSpinnerRouteImport.update({
-  id: '/wheelSpinner',
-  path: '/wheelSpinner',
+  id: "/wheelSpinner",
+  path: "/wheelSpinner",
   getParentRoute: () => rootRouteImport,
 } as any)
 const WordCounterRoute = WordCounterRouteImport.update({
-  id: '/wordCounter',
-  path: '/wordCounter',
+  id: "/wordCounter",
+  path: "/wordCounter",
   getParentRoute: () => rootRouteImport,
 } as any)
 const YamlJsonConverterRoute = YamlJsonConverterRouteImport.update({
-  id: '/yamlJsonConverter',
-  path: '/yamlJsonConverter',
+  id: "/yamlJsonConverter",
+  path: "/yamlJsonConverter",
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/asciiTable': typeof AsciiTableRoute
-  '/audioMd5': typeof AudioMd5Route
-  '/base64Converter': typeof Base64ConverterRoute
-  '/baseConverter': typeof BaseConverterRoute
-  '/browserTabs': typeof BrowserTabsRoute
-  '/caseConverter': typeof CaseConverterRoute
-  '/colorConverter': typeof ColorConverterRoute
-  '/cronParser': typeof CronParserRoute
-  '/cssFormatter': typeof CssFormatterRoute
-  '/csvJsonConverter': typeof CsvJsonConverterRoute
-  '/dateCalculator': typeof DateCalculatorRoute
-  '/fileUploader': typeof FileUploaderRoute
-  '/gomoku': typeof GomokuRoute
-  '/gradientGenerator': typeof GradientGeneratorRoute
-  '/hashCalculator': typeof HashCalculatorRoute
-  '/hexStringConverter': typeof HexStringConverterRoute
-  '/htmlJsConverter': typeof HtmlJsConverterRoute
-  '/httpHeaders': typeof HttpHeadersRoute
-  '/httpStatus': typeof HttpStatusRoute
-  '/imageCompressor': typeof ImageCompressorRoute
-  '/imageGallery': typeof ImageGalleryRoute
-  '/imageMetadata': typeof ImageMetadataRoute
-  '/jsFormatter': typeof JsFormatterRoute
-  '/jsonFormatter': typeof JsonFormatterRoute
-  '/jwtDecoder': typeof JwtDecoderRoute
-  '/jwtGenerator': typeof JwtGeneratorRoute
-  '/markdownToPdf': typeof MarkdownToPdfRoute
-  '/markdownToWechat': typeof MarkdownToWechatRoute
-  '/musicPlayer': typeof MusicPlayerRoute
-  '/passwordGenerator': typeof PasswordGeneratorRoute
-  '/portTable': typeof PortTableRoute
-  '/randomGenerator': typeof RandomGeneratorRoute
-  '/rsaKeyGenerator': typeof RsaKeyGeneratorRoute
-  '/stringEncoder': typeof StringEncoderRoute
-  '/symmetricCrypto': typeof SymmetricCryptoRoute
-  '/textDiff': typeof TextDiffRoute
-  '/timestampConverter': typeof TimestampConverterRoute
-  '/unitConverter': typeof UnitConverterRoute
-  '/urlParser': typeof UrlParserRoute
-  '/uuidGenerator': typeof UuidGeneratorRoute
-  '/websocketClient': typeof WebsocketClientRoute
-  '/wheelSpinner': typeof WheelSpinnerRoute
-  '/wordCounter': typeof WordCounterRoute
-  '/yamlJsonConverter': typeof YamlJsonConverterRoute
-  '/SpeechToText': typeof SpeechToTextLazyRoute
-  '/calculateDistance': typeof CalculateDistanceLazyRoute
-  '/coordinate': typeof CoordinateLazyRoute
-  '/imageToPdf': typeof ImageToPdfLazyRoute
-  '/jsonToTs': typeof JsonToTsLazyRoute
-  '/leafletMap': typeof LeafletMapLazyRoute
-  '/mqttClient': typeof MqttClientLazyRoute
-  '/pdfMerger': typeof PdfMergerLazyRoute
-  '/pdfSplitter': typeof PdfSplitterLazyRoute
-  '/pdfToWord': typeof PdfToWordLazyRoute
-  '/qrGenerator': typeof QrGeneratorLazyRoute
-  '/scssConverter': typeof ScssConverterLazyRoute
-  '/signature': typeof SignatureLazyRoute
-  '/videoToGif': typeof VideoToGifLazyRoute
-  '/watermark': typeof WatermarkLazyRoute
+  "/": typeof IndexRoute
+  "/about": typeof AboutRoute
+  "/asciiTable": typeof AsciiTableRoute
+  "/audioMd5": typeof AudioMd5Route
+  "/base64Converter": typeof Base64ConverterRoute
+  "/baseConverter": typeof BaseConverterRoute
+  "/browserTabs": typeof BrowserTabsRoute
+  "/caseConverter": typeof CaseConverterRoute
+  "/colorConverter": typeof ColorConverterRoute
+  "/cronParser": typeof CronParserRoute
+  "/cssFormatter": typeof CssFormatterRoute
+  "/csvJsonConverter": typeof CsvJsonConverterRoute
+  "/dateCalculator": typeof DateCalculatorRoute
+  "/fileUploader": typeof FileUploaderRoute
+  "/gomoku": typeof GomokuRoute
+  "/gradientGenerator": typeof GradientGeneratorRoute
+  "/hashCalculator": typeof HashCalculatorRoute
+  "/hexStringConverter": typeof HexStringConverterRoute
+  "/htmlJsConverter": typeof HtmlJsConverterRoute
+  "/httpHeaders": typeof HttpHeadersRoute
+  "/httpStatus": typeof HttpStatusRoute
+  "/imageCompressor": typeof ImageCompressorRoute
+  "/imageGallery": typeof ImageGalleryRoute
+  "/imageMetadata": typeof ImageMetadataRoute
+  "/jsFormatter": typeof JsFormatterRoute
+  "/jsonFormatter": typeof JsonFormatterRoute
+  "/jwtDecoder": typeof JwtDecoderRoute
+  "/jwtGenerator": typeof JwtGeneratorRoute
+  "/markdownToPdf": typeof MarkdownToPdfRoute
+  "/markdownToWechat": typeof MarkdownToWechatRoute
+  "/musicPlayer": typeof MusicPlayerRoute
+  "/passwordGenerator": typeof PasswordGeneratorRoute
+  "/portTable": typeof PortTableRoute
+  "/randomGenerator": typeof RandomGeneratorRoute
+  "/rsaKeyGenerator": typeof RsaKeyGeneratorRoute
+  "/stringEncoder": typeof StringEncoderRoute
+  "/symmetricCrypto": typeof SymmetricCryptoRoute
+  "/textDiff": typeof TextDiffRoute
+  "/timestampConverter": typeof TimestampConverterRoute
+  "/unitConverter": typeof UnitConverterRoute
+  "/urlParser": typeof UrlParserRoute
+  "/uuidGenerator": typeof UuidGeneratorRoute
+  "/websocketClient": typeof WebsocketClientRoute
+  "/wheelSpinner": typeof WheelSpinnerRoute
+  "/wordCounter": typeof WordCounterRoute
+  "/yamlJsonConverter": typeof YamlJsonConverterRoute
+  "/SpeechToText": typeof SpeechToTextLazyRoute
+  "/calculateDistance": typeof CalculateDistanceLazyRoute
+  "/coordinate": typeof CoordinateLazyRoute
+  "/imageToPdf": typeof ImageToPdfLazyRoute
+  "/jsonToTs": typeof JsonToTsLazyRoute
+  "/leafletMap": typeof LeafletMapLazyRoute
+  "/mqttClient": typeof MqttClientLazyRoute
+  "/pdfMerger": typeof PdfMergerLazyRoute
+  "/pdfSplitter": typeof PdfSplitterLazyRoute
+  "/pdfToWord": typeof PdfToWordLazyRoute
+  "/qrGenerator": typeof QrGeneratorLazyRoute
+  "/scssConverter": typeof ScssConverterLazyRoute
+  "/signature": typeof SignatureLazyRoute
+  "/videoToGif": typeof VideoToGifLazyRoute
+  "/watermark": typeof WatermarkLazyRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/asciiTable': typeof AsciiTableRoute
-  '/audioMd5': typeof AudioMd5Route
-  '/base64Converter': typeof Base64ConverterRoute
-  '/baseConverter': typeof BaseConverterRoute
-  '/browserTabs': typeof BrowserTabsRoute
-  '/caseConverter': typeof CaseConverterRoute
-  '/colorConverter': typeof ColorConverterRoute
-  '/cronParser': typeof CronParserRoute
-  '/cssFormatter': typeof CssFormatterRoute
-  '/csvJsonConverter': typeof CsvJsonConverterRoute
-  '/dateCalculator': typeof DateCalculatorRoute
-  '/fileUploader': typeof FileUploaderRoute
-  '/gomoku': typeof GomokuRoute
-  '/gradientGenerator': typeof GradientGeneratorRoute
-  '/hashCalculator': typeof HashCalculatorRoute
-  '/hexStringConverter': typeof HexStringConverterRoute
-  '/htmlJsConverter': typeof HtmlJsConverterRoute
-  '/httpHeaders': typeof HttpHeadersRoute
-  '/httpStatus': typeof HttpStatusRoute
-  '/imageCompressor': typeof ImageCompressorRoute
-  '/imageGallery': typeof ImageGalleryRoute
-  '/imageMetadata': typeof ImageMetadataRoute
-  '/jsFormatter': typeof JsFormatterRoute
-  '/jsonFormatter': typeof JsonFormatterRoute
-  '/jwtDecoder': typeof JwtDecoderRoute
-  '/jwtGenerator': typeof JwtGeneratorRoute
-  '/markdownToPdf': typeof MarkdownToPdfRoute
-  '/markdownToWechat': typeof MarkdownToWechatRoute
-  '/musicPlayer': typeof MusicPlayerRoute
-  '/passwordGenerator': typeof PasswordGeneratorRoute
-  '/portTable': typeof PortTableRoute
-  '/randomGenerator': typeof RandomGeneratorRoute
-  '/rsaKeyGenerator': typeof RsaKeyGeneratorRoute
-  '/stringEncoder': typeof StringEncoderRoute
-  '/symmetricCrypto': typeof SymmetricCryptoRoute
-  '/textDiff': typeof TextDiffRoute
-  '/timestampConverter': typeof TimestampConverterRoute
-  '/unitConverter': typeof UnitConverterRoute
-  '/urlParser': typeof UrlParserRoute
-  '/uuidGenerator': typeof UuidGeneratorRoute
-  '/websocketClient': typeof WebsocketClientRoute
-  '/wheelSpinner': typeof WheelSpinnerRoute
-  '/wordCounter': typeof WordCounterRoute
-  '/yamlJsonConverter': typeof YamlJsonConverterRoute
-  '/SpeechToText': typeof SpeechToTextLazyRoute
-  '/calculateDistance': typeof CalculateDistanceLazyRoute
-  '/coordinate': typeof CoordinateLazyRoute
-  '/imageToPdf': typeof ImageToPdfLazyRoute
-  '/jsonToTs': typeof JsonToTsLazyRoute
-  '/leafletMap': typeof LeafletMapLazyRoute
-  '/mqttClient': typeof MqttClientLazyRoute
-  '/pdfMerger': typeof PdfMergerLazyRoute
-  '/pdfSplitter': typeof PdfSplitterLazyRoute
-  '/pdfToWord': typeof PdfToWordLazyRoute
-  '/qrGenerator': typeof QrGeneratorLazyRoute
-  '/scssConverter': typeof ScssConverterLazyRoute
-  '/signature': typeof SignatureLazyRoute
-  '/videoToGif': typeof VideoToGifLazyRoute
-  '/watermark': typeof WatermarkLazyRoute
+  "/": typeof IndexRoute
+  "/about": typeof AboutRoute
+  "/asciiTable": typeof AsciiTableRoute
+  "/audioMd5": typeof AudioMd5Route
+  "/base64Converter": typeof Base64ConverterRoute
+  "/baseConverter": typeof BaseConverterRoute
+  "/browserTabs": typeof BrowserTabsRoute
+  "/caseConverter": typeof CaseConverterRoute
+  "/colorConverter": typeof ColorConverterRoute
+  "/cronParser": typeof CronParserRoute
+  "/cssFormatter": typeof CssFormatterRoute
+  "/csvJsonConverter": typeof CsvJsonConverterRoute
+  "/dateCalculator": typeof DateCalculatorRoute
+  "/fileUploader": typeof FileUploaderRoute
+  "/gomoku": typeof GomokuRoute
+  "/gradientGenerator": typeof GradientGeneratorRoute
+  "/hashCalculator": typeof HashCalculatorRoute
+  "/hexStringConverter": typeof HexStringConverterRoute
+  "/htmlJsConverter": typeof HtmlJsConverterRoute
+  "/httpHeaders": typeof HttpHeadersRoute
+  "/httpStatus": typeof HttpStatusRoute
+  "/imageCompressor": typeof ImageCompressorRoute
+  "/imageGallery": typeof ImageGalleryRoute
+  "/imageMetadata": typeof ImageMetadataRoute
+  "/jsFormatter": typeof JsFormatterRoute
+  "/jsonFormatter": typeof JsonFormatterRoute
+  "/jwtDecoder": typeof JwtDecoderRoute
+  "/jwtGenerator": typeof JwtGeneratorRoute
+  "/markdownToPdf": typeof MarkdownToPdfRoute
+  "/markdownToWechat": typeof MarkdownToWechatRoute
+  "/musicPlayer": typeof MusicPlayerRoute
+  "/passwordGenerator": typeof PasswordGeneratorRoute
+  "/portTable": typeof PortTableRoute
+  "/randomGenerator": typeof RandomGeneratorRoute
+  "/rsaKeyGenerator": typeof RsaKeyGeneratorRoute
+  "/stringEncoder": typeof StringEncoderRoute
+  "/symmetricCrypto": typeof SymmetricCryptoRoute
+  "/textDiff": typeof TextDiffRoute
+  "/timestampConverter": typeof TimestampConverterRoute
+  "/unitConverter": typeof UnitConverterRoute
+  "/urlParser": typeof UrlParserRoute
+  "/uuidGenerator": typeof UuidGeneratorRoute
+  "/websocketClient": typeof WebsocketClientRoute
+  "/wheelSpinner": typeof WheelSpinnerRoute
+  "/wordCounter": typeof WordCounterRoute
+  "/yamlJsonConverter": typeof YamlJsonConverterRoute
+  "/SpeechToText": typeof SpeechToTextLazyRoute
+  "/calculateDistance": typeof CalculateDistanceLazyRoute
+  "/coordinate": typeof CoordinateLazyRoute
+  "/imageToPdf": typeof ImageToPdfLazyRoute
+  "/jsonToTs": typeof JsonToTsLazyRoute
+  "/leafletMap": typeof LeafletMapLazyRoute
+  "/mqttClient": typeof MqttClientLazyRoute
+  "/pdfMerger": typeof PdfMergerLazyRoute
+  "/pdfSplitter": typeof PdfSplitterLazyRoute
+  "/pdfToWord": typeof PdfToWordLazyRoute
+  "/qrGenerator": typeof QrGeneratorLazyRoute
+  "/scssConverter": typeof ScssConverterLazyRoute
+  "/signature": typeof SignatureLazyRoute
+  "/videoToGif": typeof VideoToGifLazyRoute
+  "/watermark": typeof WatermarkLazyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/asciiTable': typeof AsciiTableRoute
-  '/audioMd5': typeof AudioMd5Route
-  '/base64Converter': typeof Base64ConverterRoute
-  '/baseConverter': typeof BaseConverterRoute
-  '/browserTabs': typeof BrowserTabsRoute
-  '/caseConverter': typeof CaseConverterRoute
-  '/colorConverter': typeof ColorConverterRoute
-  '/cronParser': typeof CronParserRoute
-  '/cssFormatter': typeof CssFormatterRoute
-  '/csvJsonConverter': typeof CsvJsonConverterRoute
-  '/dateCalculator': typeof DateCalculatorRoute
-  '/fileUploader': typeof FileUploaderRoute
-  '/gomoku': typeof GomokuRoute
-  '/gradientGenerator': typeof GradientGeneratorRoute
-  '/hashCalculator': typeof HashCalculatorRoute
-  '/hexStringConverter': typeof HexStringConverterRoute
-  '/htmlJsConverter': typeof HtmlJsConverterRoute
-  '/httpHeaders': typeof HttpHeadersRoute
-  '/httpStatus': typeof HttpStatusRoute
-  '/imageCompressor': typeof ImageCompressorRoute
-  '/imageGallery': typeof ImageGalleryRoute
-  '/imageMetadata': typeof ImageMetadataRoute
-  '/jsFormatter': typeof JsFormatterRoute
-  '/jsonFormatter': typeof JsonFormatterRoute
-  '/jwtDecoder': typeof JwtDecoderRoute
-  '/jwtGenerator': typeof JwtGeneratorRoute
-  '/markdownToPdf': typeof MarkdownToPdfRoute
-  '/markdownToWechat': typeof MarkdownToWechatRoute
-  '/musicPlayer': typeof MusicPlayerRoute
-  '/passwordGenerator': typeof PasswordGeneratorRoute
-  '/portTable': typeof PortTableRoute
-  '/randomGenerator': typeof RandomGeneratorRoute
-  '/rsaKeyGenerator': typeof RsaKeyGeneratorRoute
-  '/stringEncoder': typeof StringEncoderRoute
-  '/symmetricCrypto': typeof SymmetricCryptoRoute
-  '/textDiff': typeof TextDiffRoute
-  '/timestampConverter': typeof TimestampConverterRoute
-  '/unitConverter': typeof UnitConverterRoute
-  '/urlParser': typeof UrlParserRoute
-  '/uuidGenerator': typeof UuidGeneratorRoute
-  '/websocketClient': typeof WebsocketClientRoute
-  '/wheelSpinner': typeof WheelSpinnerRoute
-  '/wordCounter': typeof WordCounterRoute
-  '/yamlJsonConverter': typeof YamlJsonConverterRoute
-  '/SpeechToText': typeof SpeechToTextLazyRoute
-  '/calculateDistance': typeof CalculateDistanceLazyRoute
-  '/coordinate': typeof CoordinateLazyRoute
-  '/imageToPdf': typeof ImageToPdfLazyRoute
-  '/jsonToTs': typeof JsonToTsLazyRoute
-  '/leafletMap': typeof LeafletMapLazyRoute
-  '/mqttClient': typeof MqttClientLazyRoute
-  '/pdfMerger': typeof PdfMergerLazyRoute
-  '/pdfSplitter': typeof PdfSplitterLazyRoute
-  '/pdfToWord': typeof PdfToWordLazyRoute
-  '/qrGenerator': typeof QrGeneratorLazyRoute
-  '/scssConverter': typeof ScssConverterLazyRoute
-  '/signature': typeof SignatureLazyRoute
-  '/videoToGif': typeof VideoToGifLazyRoute
-  '/watermark': typeof WatermarkLazyRoute
+  "/": typeof IndexRoute
+  "/about": typeof AboutRoute
+  "/asciiTable": typeof AsciiTableRoute
+  "/audioMd5": typeof AudioMd5Route
+  "/base64Converter": typeof Base64ConverterRoute
+  "/baseConverter": typeof BaseConverterRoute
+  "/browserTabs": typeof BrowserTabsRoute
+  "/caseConverter": typeof CaseConverterRoute
+  "/colorConverter": typeof ColorConverterRoute
+  "/cronParser": typeof CronParserRoute
+  "/cssFormatter": typeof CssFormatterRoute
+  "/csvJsonConverter": typeof CsvJsonConverterRoute
+  "/dateCalculator": typeof DateCalculatorRoute
+  "/fileUploader": typeof FileUploaderRoute
+  "/gomoku": typeof GomokuRoute
+  "/gradientGenerator": typeof GradientGeneratorRoute
+  "/hashCalculator": typeof HashCalculatorRoute
+  "/hexStringConverter": typeof HexStringConverterRoute
+  "/htmlJsConverter": typeof HtmlJsConverterRoute
+  "/httpHeaders": typeof HttpHeadersRoute
+  "/httpStatus": typeof HttpStatusRoute
+  "/imageCompressor": typeof ImageCompressorRoute
+  "/imageGallery": typeof ImageGalleryRoute
+  "/imageMetadata": typeof ImageMetadataRoute
+  "/jsFormatter": typeof JsFormatterRoute
+  "/jsonFormatter": typeof JsonFormatterRoute
+  "/jwtDecoder": typeof JwtDecoderRoute
+  "/jwtGenerator": typeof JwtGeneratorRoute
+  "/markdownToPdf": typeof MarkdownToPdfRoute
+  "/markdownToWechat": typeof MarkdownToWechatRoute
+  "/musicPlayer": typeof MusicPlayerRoute
+  "/passwordGenerator": typeof PasswordGeneratorRoute
+  "/portTable": typeof PortTableRoute
+  "/randomGenerator": typeof RandomGeneratorRoute
+  "/rsaKeyGenerator": typeof RsaKeyGeneratorRoute
+  "/stringEncoder": typeof StringEncoderRoute
+  "/symmetricCrypto": typeof SymmetricCryptoRoute
+  "/textDiff": typeof TextDiffRoute
+  "/timestampConverter": typeof TimestampConverterRoute
+  "/unitConverter": typeof UnitConverterRoute
+  "/urlParser": typeof UrlParserRoute
+  "/uuidGenerator": typeof UuidGeneratorRoute
+  "/websocketClient": typeof WebsocketClientRoute
+  "/wheelSpinner": typeof WheelSpinnerRoute
+  "/wordCounter": typeof WordCounterRoute
+  "/yamlJsonConverter": typeof YamlJsonConverterRoute
+  "/SpeechToText": typeof SpeechToTextLazyRoute
+  "/calculateDistance": typeof CalculateDistanceLazyRoute
+  "/coordinate": typeof CoordinateLazyRoute
+  "/imageToPdf": typeof ImageToPdfLazyRoute
+  "/jsonToTs": typeof JsonToTsLazyRoute
+  "/leafletMap": typeof LeafletMapLazyRoute
+  "/mqttClient": typeof MqttClientLazyRoute
+  "/pdfMerger": typeof PdfMergerLazyRoute
+  "/pdfSplitter": typeof PdfSplitterLazyRoute
+  "/pdfToWord": typeof PdfToWordLazyRoute
+  "/qrGenerator": typeof QrGeneratorLazyRoute
+  "/scssConverter": typeof ScssConverterLazyRoute
+  "/signature": typeof SignatureLazyRoute
+  "/videoToGif": typeof VideoToGifLazyRoute
+  "/watermark": typeof WatermarkLazyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/about'
-    | '/asciiTable'
-    | '/audioMd5'
-    | '/base64Converter'
-    | '/baseConverter'
-    | '/browserTabs'
-    | '/caseConverter'
-    | '/colorConverter'
-    | '/cronParser'
-    | '/cssFormatter'
-    | '/csvJsonConverter'
-    | '/dateCalculator'
-    | '/fileUploader'
-    | '/gomoku'
-    | '/gradientGenerator'
-    | '/hashCalculator'
-    | '/hexStringConverter'
-    | '/htmlJsConverter'
-    | '/httpHeaders'
-    | '/httpStatus'
-    | '/imageCompressor'
-    | '/imageGallery'
-    | '/imageMetadata'
-    | '/jsFormatter'
-    | '/jsonFormatter'
-    | '/jwtDecoder'
-    | '/jwtGenerator'
-    | '/markdownToPdf'
-    | '/markdownToWechat'
-    | '/musicPlayer'
-    | '/passwordGenerator'
-    | '/portTable'
-    | '/randomGenerator'
-    | '/rsaKeyGenerator'
-    | '/stringEncoder'
-    | '/symmetricCrypto'
-    | '/textDiff'
-    | '/timestampConverter'
-    | '/unitConverter'
-    | '/urlParser'
-    | '/uuidGenerator'
-    | '/websocketClient'
-    | '/wheelSpinner'
-    | '/wordCounter'
-    | '/yamlJsonConverter'
-    | '/SpeechToText'
-    | '/calculateDistance'
-    | '/coordinate'
-    | '/imageToPdf'
-    | '/jsonToTs'
-    | '/leafletMap'
-    | '/mqttClient'
-    | '/pdfMerger'
-    | '/pdfSplitter'
-    | '/pdfToWord'
-    | '/qrGenerator'
-    | '/scssConverter'
-    | '/signature'
-    | '/videoToGif'
-    | '/watermark'
+    | "/"
+    | "/about"
+    | "/asciiTable"
+    | "/audioMd5"
+    | "/base64Converter"
+    | "/baseConverter"
+    | "/browserTabs"
+    | "/caseConverter"
+    | "/colorConverter"
+    | "/cronParser"
+    | "/cssFormatter"
+    | "/csvJsonConverter"
+    | "/dateCalculator"
+    | "/fileUploader"
+    | "/gomoku"
+    | "/gradientGenerator"
+    | "/hashCalculator"
+    | "/hexStringConverter"
+    | "/htmlJsConverter"
+    | "/httpHeaders"
+    | "/httpStatus"
+    | "/imageCompressor"
+    | "/imageGallery"
+    | "/imageMetadata"
+    | "/jsFormatter"
+    | "/jsonFormatter"
+    | "/jwtDecoder"
+    | "/jwtGenerator"
+    | "/markdownToPdf"
+    | "/markdownToWechat"
+    | "/musicPlayer"
+    | "/passwordGenerator"
+    | "/portTable"
+    | "/randomGenerator"
+    | "/rsaKeyGenerator"
+    | "/stringEncoder"
+    | "/symmetricCrypto"
+    | "/textDiff"
+    | "/timestampConverter"
+    | "/unitConverter"
+    | "/urlParser"
+    | "/uuidGenerator"
+    | "/websocketClient"
+    | "/wheelSpinner"
+    | "/wordCounter"
+    | "/yamlJsonConverter"
+    | "/SpeechToText"
+    | "/calculateDistance"
+    | "/coordinate"
+    | "/imageToPdf"
+    | "/jsonToTs"
+    | "/leafletMap"
+    | "/mqttClient"
+    | "/pdfMerger"
+    | "/pdfSplitter"
+    | "/pdfToWord"
+    | "/qrGenerator"
+    | "/scssConverter"
+    | "/signature"
+    | "/videoToGif"
+    | "/watermark"
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/about'
-    | '/asciiTable'
-    | '/audioMd5'
-    | '/base64Converter'
-    | '/baseConverter'
-    | '/browserTabs'
-    | '/caseConverter'
-    | '/colorConverter'
-    | '/cronParser'
-    | '/cssFormatter'
-    | '/csvJsonConverter'
-    | '/dateCalculator'
-    | '/fileUploader'
-    | '/gomoku'
-    | '/gradientGenerator'
-    | '/hashCalculator'
-    | '/hexStringConverter'
-    | '/htmlJsConverter'
-    | '/httpHeaders'
-    | '/httpStatus'
-    | '/imageCompressor'
-    | '/imageGallery'
-    | '/imageMetadata'
-    | '/jsFormatter'
-    | '/jsonFormatter'
-    | '/jwtDecoder'
-    | '/jwtGenerator'
-    | '/markdownToPdf'
-    | '/markdownToWechat'
-    | '/musicPlayer'
-    | '/passwordGenerator'
-    | '/portTable'
-    | '/randomGenerator'
-    | '/rsaKeyGenerator'
-    | '/stringEncoder'
-    | '/symmetricCrypto'
-    | '/textDiff'
-    | '/timestampConverter'
-    | '/unitConverter'
-    | '/urlParser'
-    | '/uuidGenerator'
-    | '/websocketClient'
-    | '/wheelSpinner'
-    | '/wordCounter'
-    | '/yamlJsonConverter'
-    | '/SpeechToText'
-    | '/calculateDistance'
-    | '/coordinate'
-    | '/imageToPdf'
-    | '/jsonToTs'
-    | '/leafletMap'
-    | '/mqttClient'
-    | '/pdfMerger'
-    | '/pdfSplitter'
-    | '/pdfToWord'
-    | '/qrGenerator'
-    | '/scssConverter'
-    | '/signature'
-    | '/videoToGif'
-    | '/watermark'
+    | "/"
+    | "/about"
+    | "/asciiTable"
+    | "/audioMd5"
+    | "/base64Converter"
+    | "/baseConverter"
+    | "/browserTabs"
+    | "/caseConverter"
+    | "/colorConverter"
+    | "/cronParser"
+    | "/cssFormatter"
+    | "/csvJsonConverter"
+    | "/dateCalculator"
+    | "/fileUploader"
+    | "/gomoku"
+    | "/gradientGenerator"
+    | "/hashCalculator"
+    | "/hexStringConverter"
+    | "/htmlJsConverter"
+    | "/httpHeaders"
+    | "/httpStatus"
+    | "/imageCompressor"
+    | "/imageGallery"
+    | "/imageMetadata"
+    | "/jsFormatter"
+    | "/jsonFormatter"
+    | "/jwtDecoder"
+    | "/jwtGenerator"
+    | "/markdownToPdf"
+    | "/markdownToWechat"
+    | "/musicPlayer"
+    | "/passwordGenerator"
+    | "/portTable"
+    | "/randomGenerator"
+    | "/rsaKeyGenerator"
+    | "/stringEncoder"
+    | "/symmetricCrypto"
+    | "/textDiff"
+    | "/timestampConverter"
+    | "/unitConverter"
+    | "/urlParser"
+    | "/uuidGenerator"
+    | "/websocketClient"
+    | "/wheelSpinner"
+    | "/wordCounter"
+    | "/yamlJsonConverter"
+    | "/SpeechToText"
+    | "/calculateDistance"
+    | "/coordinate"
+    | "/imageToPdf"
+    | "/jsonToTs"
+    | "/leafletMap"
+    | "/mqttClient"
+    | "/pdfMerger"
+    | "/pdfSplitter"
+    | "/pdfToWord"
+    | "/qrGenerator"
+    | "/scssConverter"
+    | "/signature"
+    | "/videoToGif"
+    | "/watermark"
   id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/asciiTable'
-    | '/audioMd5'
-    | '/base64Converter'
-    | '/baseConverter'
-    | '/browserTabs'
-    | '/caseConverter'
-    | '/colorConverter'
-    | '/cronParser'
-    | '/cssFormatter'
-    | '/csvJsonConverter'
-    | '/dateCalculator'
-    | '/fileUploader'
-    | '/gomoku'
-    | '/gradientGenerator'
-    | '/hashCalculator'
-    | '/hexStringConverter'
-    | '/htmlJsConverter'
-    | '/httpHeaders'
-    | '/httpStatus'
-    | '/imageCompressor'
-    | '/imageGallery'
-    | '/imageMetadata'
-    | '/jsFormatter'
-    | '/jsonFormatter'
-    | '/jwtDecoder'
-    | '/jwtGenerator'
-    | '/markdownToPdf'
-    | '/markdownToWechat'
-    | '/musicPlayer'
-    | '/passwordGenerator'
-    | '/portTable'
-    | '/randomGenerator'
-    | '/rsaKeyGenerator'
-    | '/stringEncoder'
-    | '/symmetricCrypto'
-    | '/textDiff'
-    | '/timestampConverter'
-    | '/unitConverter'
-    | '/urlParser'
-    | '/uuidGenerator'
-    | '/websocketClient'
-    | '/wheelSpinner'
-    | '/wordCounter'
-    | '/yamlJsonConverter'
-    | '/SpeechToText'
-    | '/calculateDistance'
-    | '/coordinate'
-    | '/imageToPdf'
-    | '/jsonToTs'
-    | '/leafletMap'
-    | '/mqttClient'
-    | '/pdfMerger'
-    | '/pdfSplitter'
-    | '/pdfToWord'
-    | '/qrGenerator'
-    | '/scssConverter'
-    | '/signature'
-    | '/videoToGif'
-    | '/watermark'
+    | "__root__"
+    | "/"
+    | "/about"
+    | "/asciiTable"
+    | "/audioMd5"
+    | "/base64Converter"
+    | "/baseConverter"
+    | "/browserTabs"
+    | "/caseConverter"
+    | "/colorConverter"
+    | "/cronParser"
+    | "/cssFormatter"
+    | "/csvJsonConverter"
+    | "/dateCalculator"
+    | "/fileUploader"
+    | "/gomoku"
+    | "/gradientGenerator"
+    | "/hashCalculator"
+    | "/hexStringConverter"
+    | "/htmlJsConverter"
+    | "/httpHeaders"
+    | "/httpStatus"
+    | "/imageCompressor"
+    | "/imageGallery"
+    | "/imageMetadata"
+    | "/jsFormatter"
+    | "/jsonFormatter"
+    | "/jwtDecoder"
+    | "/jwtGenerator"
+    | "/markdownToPdf"
+    | "/markdownToWechat"
+    | "/musicPlayer"
+    | "/passwordGenerator"
+    | "/portTable"
+    | "/randomGenerator"
+    | "/rsaKeyGenerator"
+    | "/stringEncoder"
+    | "/symmetricCrypto"
+    | "/textDiff"
+    | "/timestampConverter"
+    | "/unitConverter"
+    | "/urlParser"
+    | "/uuidGenerator"
+    | "/websocketClient"
+    | "/wheelSpinner"
+    | "/wordCounter"
+    | "/yamlJsonConverter"
+    | "/SpeechToText"
+    | "/calculateDistance"
+    | "/coordinate"
+    | "/imageToPdf"
+    | "/jsonToTs"
+    | "/leafletMap"
+    | "/mqttClient"
+    | "/pdfMerger"
+    | "/pdfSplitter"
+    | "/pdfToWord"
+    | "/qrGenerator"
+    | "/scssConverter"
+    | "/signature"
+    | "/videoToGif"
+    | "/watermark"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -828,432 +826,432 @@ export interface RootRouteChildren {
   WatermarkLazyRoute: typeof WatermarkLazyRoute
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
+    "/": {
+      id: "/"
+      path: "/"
+      fullPath: "/"
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/SpeechToText': {
-      id: '/SpeechToText'
-      path: '/SpeechToText'
-      fullPath: '/SpeechToText'
+    "/SpeechToText": {
+      id: "/SpeechToText"
+      path: "/SpeechToText"
+      fullPath: "/SpeechToText"
       preLoaderRoute: typeof SpeechToTextLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
+    "/about": {
+      id: "/about"
+      path: "/about"
+      fullPath: "/about"
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/asciiTable': {
-      id: '/asciiTable'
-      path: '/asciiTable'
-      fullPath: '/asciiTable'
+    "/asciiTable": {
+      id: "/asciiTable"
+      path: "/asciiTable"
+      fullPath: "/asciiTable"
       preLoaderRoute: typeof AsciiTableRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/audioMd5': {
-      id: '/audioMd5'
-      path: '/audioMd5'
-      fullPath: '/audioMd5'
+    "/audioMd5": {
+      id: "/audioMd5"
+      path: "/audioMd5"
+      fullPath: "/audioMd5"
       preLoaderRoute: typeof AudioMd5RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/base64Converter': {
-      id: '/base64Converter'
-      path: '/base64Converter'
-      fullPath: '/base64Converter'
+    "/base64Converter": {
+      id: "/base64Converter"
+      path: "/base64Converter"
+      fullPath: "/base64Converter"
       preLoaderRoute: typeof Base64ConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/baseConverter': {
-      id: '/baseConverter'
-      path: '/baseConverter'
-      fullPath: '/baseConverter'
+    "/baseConverter": {
+      id: "/baseConverter"
+      path: "/baseConverter"
+      fullPath: "/baseConverter"
       preLoaderRoute: typeof BaseConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/browserTabs': {
-      id: '/browserTabs'
-      path: '/browserTabs'
-      fullPath: '/browserTabs'
+    "/browserTabs": {
+      id: "/browserTabs"
+      path: "/browserTabs"
+      fullPath: "/browserTabs"
       preLoaderRoute: typeof BrowserTabsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/calculateDistance': {
-      id: '/calculateDistance'
-      path: '/calculateDistance'
-      fullPath: '/calculateDistance'
+    "/calculateDistance": {
+      id: "/calculateDistance"
+      path: "/calculateDistance"
+      fullPath: "/calculateDistance"
       preLoaderRoute: typeof CalculateDistanceLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/caseConverter': {
-      id: '/caseConverter'
-      path: '/caseConverter'
-      fullPath: '/caseConverter'
+    "/caseConverter": {
+      id: "/caseConverter"
+      path: "/caseConverter"
+      fullPath: "/caseConverter"
       preLoaderRoute: typeof CaseConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/colorConverter': {
-      id: '/colorConverter'
-      path: '/colorConverter'
-      fullPath: '/colorConverter'
+    "/colorConverter": {
+      id: "/colorConverter"
+      path: "/colorConverter"
+      fullPath: "/colorConverter"
       preLoaderRoute: typeof ColorConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/coordinate': {
-      id: '/coordinate'
-      path: '/coordinate'
-      fullPath: '/coordinate'
+    "/coordinate": {
+      id: "/coordinate"
+      path: "/coordinate"
+      fullPath: "/coordinate"
       preLoaderRoute: typeof CoordinateLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cronParser': {
-      id: '/cronParser'
-      path: '/cronParser'
-      fullPath: '/cronParser'
+    "/cronParser": {
+      id: "/cronParser"
+      path: "/cronParser"
+      fullPath: "/cronParser"
       preLoaderRoute: typeof CronParserRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cssFormatter': {
-      id: '/cssFormatter'
-      path: '/cssFormatter'
-      fullPath: '/cssFormatter'
+    "/cssFormatter": {
+      id: "/cssFormatter"
+      path: "/cssFormatter"
+      fullPath: "/cssFormatter"
       preLoaderRoute: typeof CssFormatterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/csvJsonConverter': {
-      id: '/csvJsonConverter'
-      path: '/csvJsonConverter'
-      fullPath: '/csvJsonConverter'
+    "/csvJsonConverter": {
+      id: "/csvJsonConverter"
+      path: "/csvJsonConverter"
+      fullPath: "/csvJsonConverter"
       preLoaderRoute: typeof CsvJsonConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dateCalculator': {
-      id: '/dateCalculator'
-      path: '/dateCalculator'
-      fullPath: '/dateCalculator'
+    "/dateCalculator": {
+      id: "/dateCalculator"
+      path: "/dateCalculator"
+      fullPath: "/dateCalculator"
       preLoaderRoute: typeof DateCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fileUploader': {
-      id: '/fileUploader'
-      path: '/fileUploader'
-      fullPath: '/fileUploader'
+    "/fileUploader": {
+      id: "/fileUploader"
+      path: "/fileUploader"
+      fullPath: "/fileUploader"
       preLoaderRoute: typeof FileUploaderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gomoku': {
-      id: '/gomoku'
-      path: '/gomoku'
-      fullPath: '/gomoku'
+    "/gomoku": {
+      id: "/gomoku"
+      path: "/gomoku"
+      fullPath: "/gomoku"
       preLoaderRoute: typeof GomokuRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gradientGenerator': {
-      id: '/gradientGenerator'
-      path: '/gradientGenerator'
-      fullPath: '/gradientGenerator'
+    "/gradientGenerator": {
+      id: "/gradientGenerator"
+      path: "/gradientGenerator"
+      fullPath: "/gradientGenerator"
       preLoaderRoute: typeof GradientGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hashCalculator': {
-      id: '/hashCalculator'
-      path: '/hashCalculator'
-      fullPath: '/hashCalculator'
+    "/hashCalculator": {
+      id: "/hashCalculator"
+      path: "/hashCalculator"
+      fullPath: "/hashCalculator"
       preLoaderRoute: typeof HashCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hexStringConverter': {
-      id: '/hexStringConverter'
-      path: '/hexStringConverter'
-      fullPath: '/hexStringConverter'
+    "/hexStringConverter": {
+      id: "/hexStringConverter"
+      path: "/hexStringConverter"
+      fullPath: "/hexStringConverter"
       preLoaderRoute: typeof HexStringConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/htmlJsConverter': {
-      id: '/htmlJsConverter'
-      path: '/htmlJsConverter'
-      fullPath: '/htmlJsConverter'
+    "/htmlJsConverter": {
+      id: "/htmlJsConverter"
+      path: "/htmlJsConverter"
+      fullPath: "/htmlJsConverter"
       preLoaderRoute: typeof HtmlJsConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/httpHeaders': {
-      id: '/httpHeaders'
-      path: '/httpHeaders'
-      fullPath: '/httpHeaders'
+    "/httpHeaders": {
+      id: "/httpHeaders"
+      path: "/httpHeaders"
+      fullPath: "/httpHeaders"
       preLoaderRoute: typeof HttpHeadersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/httpStatus': {
-      id: '/httpStatus'
-      path: '/httpStatus'
-      fullPath: '/httpStatus'
+    "/httpStatus": {
+      id: "/httpStatus"
+      path: "/httpStatus"
+      fullPath: "/httpStatus"
       preLoaderRoute: typeof HttpStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/imageCompressor': {
-      id: '/imageCompressor'
-      path: '/imageCompressor'
-      fullPath: '/imageCompressor'
+    "/imageCompressor": {
+      id: "/imageCompressor"
+      path: "/imageCompressor"
+      fullPath: "/imageCompressor"
       preLoaderRoute: typeof ImageCompressorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/imageGallery': {
-      id: '/imageGallery'
-      path: '/imageGallery'
-      fullPath: '/imageGallery'
+    "/imageGallery": {
+      id: "/imageGallery"
+      path: "/imageGallery"
+      fullPath: "/imageGallery"
       preLoaderRoute: typeof ImageGalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/imageMetadata': {
-      id: '/imageMetadata'
-      path: '/imageMetadata'
-      fullPath: '/imageMetadata'
+    "/imageMetadata": {
+      id: "/imageMetadata"
+      path: "/imageMetadata"
+      fullPath: "/imageMetadata"
       preLoaderRoute: typeof ImageMetadataRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/imageToPdf': {
-      id: '/imageToPdf'
-      path: '/imageToPdf'
-      fullPath: '/imageToPdf'
+    "/imageToPdf": {
+      id: "/imageToPdf"
+      path: "/imageToPdf"
+      fullPath: "/imageToPdf"
       preLoaderRoute: typeof ImageToPdfLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/jsFormatter': {
-      id: '/jsFormatter'
-      path: '/jsFormatter'
-      fullPath: '/jsFormatter'
+    "/jsFormatter": {
+      id: "/jsFormatter"
+      path: "/jsFormatter"
+      fullPath: "/jsFormatter"
       preLoaderRoute: typeof JsFormatterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/jsonFormatter': {
-      id: '/jsonFormatter'
-      path: '/jsonFormatter'
-      fullPath: '/jsonFormatter'
+    "/jsonFormatter": {
+      id: "/jsonFormatter"
+      path: "/jsonFormatter"
+      fullPath: "/jsonFormatter"
       preLoaderRoute: typeof JsonFormatterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/jsonToTs': {
-      id: '/jsonToTs'
-      path: '/jsonToTs'
-      fullPath: '/jsonToTs'
+    "/jsonToTs": {
+      id: "/jsonToTs"
+      path: "/jsonToTs"
+      fullPath: "/jsonToTs"
       preLoaderRoute: typeof JsonToTsLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/jwtDecoder': {
-      id: '/jwtDecoder'
-      path: '/jwtDecoder'
-      fullPath: '/jwtDecoder'
+    "/jwtDecoder": {
+      id: "/jwtDecoder"
+      path: "/jwtDecoder"
+      fullPath: "/jwtDecoder"
       preLoaderRoute: typeof JwtDecoderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/jwtGenerator': {
-      id: '/jwtGenerator'
-      path: '/jwtGenerator'
-      fullPath: '/jwtGenerator'
+    "/jwtGenerator": {
+      id: "/jwtGenerator"
+      path: "/jwtGenerator"
+      fullPath: "/jwtGenerator"
       preLoaderRoute: typeof JwtGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/leafletMap': {
-      id: '/leafletMap'
-      path: '/leafletMap'
-      fullPath: '/leafletMap'
+    "/leafletMap": {
+      id: "/leafletMap"
+      path: "/leafletMap"
+      fullPath: "/leafletMap"
       preLoaderRoute: typeof LeafletMapLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/markdownToPdf': {
-      id: '/markdownToPdf'
-      path: '/markdownToPdf'
-      fullPath: '/markdownToPdf'
+    "/markdownToPdf": {
+      id: "/markdownToPdf"
+      path: "/markdownToPdf"
+      fullPath: "/markdownToPdf"
       preLoaderRoute: typeof MarkdownToPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/markdownToWechat': {
-      id: '/markdownToWechat'
-      path: '/markdownToWechat'
-      fullPath: '/markdownToWechat'
+    "/markdownToWechat": {
+      id: "/markdownToWechat"
+      path: "/markdownToWechat"
+      fullPath: "/markdownToWechat"
       preLoaderRoute: typeof MarkdownToWechatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mqttClient': {
-      id: '/mqttClient'
-      path: '/mqttClient'
-      fullPath: '/mqttClient'
+    "/mqttClient": {
+      id: "/mqttClient"
+      path: "/mqttClient"
+      fullPath: "/mqttClient"
       preLoaderRoute: typeof MqttClientLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/musicPlayer': {
-      id: '/musicPlayer'
-      path: '/musicPlayer'
-      fullPath: '/musicPlayer'
+    "/musicPlayer": {
+      id: "/musicPlayer"
+      path: "/musicPlayer"
+      fullPath: "/musicPlayer"
       preLoaderRoute: typeof MusicPlayerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/passwordGenerator': {
-      id: '/passwordGenerator'
-      path: '/passwordGenerator'
-      fullPath: '/passwordGenerator'
+    "/passwordGenerator": {
+      id: "/passwordGenerator"
+      path: "/passwordGenerator"
+      fullPath: "/passwordGenerator"
       preLoaderRoute: typeof PasswordGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pdfMerger': {
-      id: '/pdfMerger'
-      path: '/pdfMerger'
-      fullPath: '/pdfMerger'
+    "/pdfMerger": {
+      id: "/pdfMerger"
+      path: "/pdfMerger"
+      fullPath: "/pdfMerger"
       preLoaderRoute: typeof PdfMergerLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pdfSplitter': {
-      id: '/pdfSplitter'
-      path: '/pdfSplitter'
-      fullPath: '/pdfSplitter'
+    "/pdfSplitter": {
+      id: "/pdfSplitter"
+      path: "/pdfSplitter"
+      fullPath: "/pdfSplitter"
       preLoaderRoute: typeof PdfSplitterLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pdfToWord': {
-      id: '/pdfToWord'
-      path: '/pdfToWord'
-      fullPath: '/pdfToWord'
+    "/pdfToWord": {
+      id: "/pdfToWord"
+      path: "/pdfToWord"
+      fullPath: "/pdfToWord"
       preLoaderRoute: typeof PdfToWordLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portTable': {
-      id: '/portTable'
-      path: '/portTable'
-      fullPath: '/portTable'
+    "/portTable": {
+      id: "/portTable"
+      path: "/portTable"
+      fullPath: "/portTable"
       preLoaderRoute: typeof PortTableRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/qrGenerator': {
-      id: '/qrGenerator'
-      path: '/qrGenerator'
-      fullPath: '/qrGenerator'
+    "/qrGenerator": {
+      id: "/qrGenerator"
+      path: "/qrGenerator"
+      fullPath: "/qrGenerator"
       preLoaderRoute: typeof QrGeneratorLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/randomGenerator': {
-      id: '/randomGenerator'
-      path: '/randomGenerator'
-      fullPath: '/randomGenerator'
+    "/randomGenerator": {
+      id: "/randomGenerator"
+      path: "/randomGenerator"
+      fullPath: "/randomGenerator"
       preLoaderRoute: typeof RandomGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rsaKeyGenerator': {
-      id: '/rsaKeyGenerator'
-      path: '/rsaKeyGenerator'
-      fullPath: '/rsaKeyGenerator'
+    "/rsaKeyGenerator": {
+      id: "/rsaKeyGenerator"
+      path: "/rsaKeyGenerator"
+      fullPath: "/rsaKeyGenerator"
       preLoaderRoute: typeof RsaKeyGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/scssConverter': {
-      id: '/scssConverter'
-      path: '/scssConverter'
-      fullPath: '/scssConverter'
+    "/scssConverter": {
+      id: "/scssConverter"
+      path: "/scssConverter"
+      fullPath: "/scssConverter"
       preLoaderRoute: typeof ScssConverterLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signature': {
-      id: '/signature'
-      path: '/signature'
-      fullPath: '/signature'
+    "/signature": {
+      id: "/signature"
+      path: "/signature"
+      fullPath: "/signature"
       preLoaderRoute: typeof SignatureLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stringEncoder': {
-      id: '/stringEncoder'
-      path: '/stringEncoder'
-      fullPath: '/stringEncoder'
+    "/stringEncoder": {
+      id: "/stringEncoder"
+      path: "/stringEncoder"
+      fullPath: "/stringEncoder"
       preLoaderRoute: typeof StringEncoderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/symmetricCrypto': {
-      id: '/symmetricCrypto'
-      path: '/symmetricCrypto'
-      fullPath: '/symmetricCrypto'
+    "/symmetricCrypto": {
+      id: "/symmetricCrypto"
+      path: "/symmetricCrypto"
+      fullPath: "/symmetricCrypto"
       preLoaderRoute: typeof SymmetricCryptoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/textDiff': {
-      id: '/textDiff'
-      path: '/textDiff'
-      fullPath: '/textDiff'
+    "/textDiff": {
+      id: "/textDiff"
+      path: "/textDiff"
+      fullPath: "/textDiff"
       preLoaderRoute: typeof TextDiffRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/timestampConverter': {
-      id: '/timestampConverter'
-      path: '/timestampConverter'
-      fullPath: '/timestampConverter'
+    "/timestampConverter": {
+      id: "/timestampConverter"
+      path: "/timestampConverter"
+      fullPath: "/timestampConverter"
       preLoaderRoute: typeof TimestampConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/unitConverter': {
-      id: '/unitConverter'
-      path: '/unitConverter'
-      fullPath: '/unitConverter'
+    "/unitConverter": {
+      id: "/unitConverter"
+      path: "/unitConverter"
+      fullPath: "/unitConverter"
       preLoaderRoute: typeof UnitConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/urlParser': {
-      id: '/urlParser'
-      path: '/urlParser'
-      fullPath: '/urlParser'
+    "/urlParser": {
+      id: "/urlParser"
+      path: "/urlParser"
+      fullPath: "/urlParser"
       preLoaderRoute: typeof UrlParserRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/uuidGenerator': {
-      id: '/uuidGenerator'
-      path: '/uuidGenerator'
-      fullPath: '/uuidGenerator'
+    "/uuidGenerator": {
+      id: "/uuidGenerator"
+      path: "/uuidGenerator"
+      fullPath: "/uuidGenerator"
       preLoaderRoute: typeof UuidGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/videoToGif': {
-      id: '/videoToGif'
-      path: '/videoToGif'
-      fullPath: '/videoToGif'
+    "/videoToGif": {
+      id: "/videoToGif"
+      path: "/videoToGif"
+      fullPath: "/videoToGif"
       preLoaderRoute: typeof VideoToGifLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/watermark': {
-      id: '/watermark'
-      path: '/watermark'
-      fullPath: '/watermark'
+    "/watermark": {
+      id: "/watermark"
+      path: "/watermark"
+      fullPath: "/watermark"
       preLoaderRoute: typeof WatermarkLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/websocketClient': {
-      id: '/websocketClient'
-      path: '/websocketClient'
-      fullPath: '/websocketClient'
+    "/websocketClient": {
+      id: "/websocketClient"
+      path: "/websocketClient"
+      fullPath: "/websocketClient"
       preLoaderRoute: typeof WebsocketClientRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wheelSpinner': {
-      id: '/wheelSpinner'
-      path: '/wheelSpinner'
-      fullPath: '/wheelSpinner'
+    "/wheelSpinner": {
+      id: "/wheelSpinner"
+      path: "/wheelSpinner"
+      fullPath: "/wheelSpinner"
       preLoaderRoute: typeof WheelSpinnerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wordCounter': {
-      id: '/wordCounter'
-      path: '/wordCounter'
-      fullPath: '/wordCounter'
+    "/wordCounter": {
+      id: "/wordCounter"
+      path: "/wordCounter"
+      fullPath: "/wordCounter"
       preLoaderRoute: typeof WordCounterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/yamlJsonConverter': {
-      id: '/yamlJsonConverter'
-      path: '/yamlJsonConverter'
-      fullPath: '/yamlJsonConverter'
+    "/yamlJsonConverter": {
+      id: "/yamlJsonConverter"
+      path: "/yamlJsonConverter"
+      fullPath: "/yamlJsonConverter"
       preLoaderRoute: typeof YamlJsonConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
